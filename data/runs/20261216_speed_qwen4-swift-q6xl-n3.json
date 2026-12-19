@@ -1,0 +1,160 @@
+{
+ "schema": "ailab.run/v1",
+ "run_id": "20261216_speed_qwen4-swift-q6xl-n3",
+ "label": "qwen4-swift-q6xl-n3",
+ "suite": "speed",
+ "date": "2026-12-16T18:01:49",
+ "date_source": "mtime",
+ "status": "ok",
+ "setup_id": "qwen4-35b-a3b/swift-m5-mtp3",
+ "hardware_id": "evo-x2",
+ "hardware_epoch": {
+  "from": "2026-10-09",
+  "gtt_gib": 84
+ },
+ "confidence": "high",
+ "params": {
+  "harness": "bench_speed.py"
+ },
+ "metrics": [
+  {
+   "name": "decode_tps_median",
+   "value": 65.69,
+   "unit": "tok/s"
+  },
+  {
+   "name": "decode_tps_min",
+   "value": 47.9,
+   "unit": "tok/s"
+  },
+  {
+   "name": "decode_tps_max",
+   "value": 72.0,
+   "unit": "tok/s"
+  },
+  {
+   "name": "decode_tps_mean",
+   "value": 62.38,
+   "unit": "tok/s"
+  },
+  {
+   "name": "decode_tps_median",
+   "value": 65.69,
+   "unit": "tok/s",
+   "prompt": "code"
+  },
+  {
+   "name": "decode_tps_median",
+   "value": 49.84,
+   "unit": "tok/s",
+   "prompt": "prose"
+  },
+  {
+   "name": "decode_tps_median",
+   "value": 71.63,
+   "unit": "tok/s",
+   "prompt": "reason"
+  },
+  {
+   "name": "prefill_tps",
+   "value": 1009.4,
+   "unit": "tok/s",
+   "depth": 10921
+  },
+  {
+   "name": "draft_accept_rate",
+   "value": 0.571
+  },
+  {
+   "name": "draft_tokens",
+   "value": 4072
+  },
+  {
+   "name": "sanity_checks_passed",
+   "value": 2,
+   "n": 3
+  }
+ ],
+ "observed_config": null,
+ "items": [
+  {
+   "prompt": "code",
+   "rep": 0,
+   "gen_tok": 700,
+   "decode_tps": 71.26,
+   "draft_n": 658,
+   "draft_acc": 479,
+   "wall_s": 10.07
+  },
+  {
+   "prompt": "code",
+   "rep": 1,
+   "gen_tok": 700,
+   "decode_tps": 60.12,
+   "draft_n": 774,
+   "draft_acc": 440,
+   "wall_s": 11.73
+  },
+  {
+   "prompt": "prose",
+   "rep": 0,
+   "gen_tok": 538,
+   "decode_tps": 51.77,
+   "draft_n": 705,
+   "draft_acc": 303,
+   "wall_s": 10.59
+  },
+  {
+   "prompt": "prose",
+   "rep": 1,
+   "gen_tok": 630,
+   "decode_tps": 47.9,
+   "draft_n": 894,
+   "draft_acc": 332,
+   "wall_s": 13.27
+  },
+  {
+   "prompt": "reason",
+   "rep": 0,
+   "gen_tok": 535,
+   "decode_tps": 72.0,
+   "draft_n": 495,
+   "draft_acc": 370,
+   "wall_s": 7.68
+  },
+  {
+   "prompt": "reason",
+   "rep": 1,
+   "gen_tok": 583,
+   "decode_tps": 71.26,
+   "draft_n": 546,
+   "draft_acc": 400,
+   "wall_s": 8.34
+  },
+  {
+   "check": "What is 17 * 23? Reply with the number only.",
+   "want": "391",
+   "got": "391",
+   "ok": true
+  },
+  {
+   "check": "What is the capital of Australia? One word.",
+   "want": "canberra",
+   "got": "Canberra",
+   "ok": true
+  },
+  {
+   "check": "Reverse the string 'lattice'. Reply with the result only.",
+   "want": "ecittal",
+   "got": "egittal",
+   "ok": false
+  }
+ ],
+ "notes": "Swift-Qwen4 finetune A/B: 65.7 tok/s n3; quality 48/56 at temp 0.6 (quality_suite default, recorded in file), effort xhigh, 56.5K vs 69.2K generated tokens.",
+ "source": {
+  "path": "results/speed-qwen4-swift-q6xl-n3.json",
+  "format": "speed",
+  "sha256": "9c0b23ee1b4a2fb2eb4aa594482262df23d81007973292d6cefa4e1b6fa2d6f6",
+  "rule": "results/speed-qwen4-swift-q6xl-n3.json"
+ }
+}

@@ -1,0 +1,69 @@
+{
+ "schema": "ailab.run/v1",
+ "run_id": "20261122_depth_apexq-ub2048-q8_0",
+ "label": "apexq-ub2048-q8_0",
+ "suite": "depth",
+ "date": "2026-11-22T19:10:25",
+ "date_source": "mtime",
+ "status": "ok",
+ "setup_id": "inkling2-mini/apexq-fa-pr32740-srv-ub2048-q8_0",
+ "hardware_id": "evo-x2",
+ "hardware_epoch": {
+  "from": "2026-10-09",
+  "gtt_gib": 84
+ },
+ "confidence": "high",
+ "params": {
+  "harness": "bench_depth.py"
+ },
+ "metrics": [
+  {
+   "name": "prefill_tps",
+   "value": 315.9,
+   "unit": "tok/s",
+   "depth": 16032
+  },
+  {
+   "name": "decode_tps",
+   "value": 17.61,
+   "unit": "tok/s",
+   "depth": 16032
+  },
+  {
+   "name": "prefill_tps",
+   "value": 271.7,
+   "unit": "tok/s",
+   "depth": 32032
+  },
+  {
+   "name": "decode_tps",
+   "value": 15.27,
+   "unit": "tok/s",
+   "depth": 32032
+  }
+ ],
+ "observed_config": null,
+ "items": [
+  {
+   "target": 16000,
+   "prompt_tok": 16032,
+   "prefill_tps": 315.9,
+   "gen_tok": 300,
+   "decode_tps": 17.61
+  },
+  {
+   "target": 32000,
+   "prompt_tok": 32032,
+   "prefill_tps": 271.7,
+   "gen_tok": 300,
+   "decode_tps": 15.27
+  }
+ ],
+ "notes": "ubatch is monotonic on Inkling: 512 best, 2048 -11% prefill, no decode effect.",
+ "source": {
+  "path": "results/depth-apexq-ub2048-q8_0.json",
+  "format": "depth",
+  "sha256": "51a2dfea1df074a1c0cbb02ec32949c4437ca4eafe9b120705b4acc928d90642",
+  "rule": "results/speed-apexq-ub2048-q8_0.json"
+ }
+}

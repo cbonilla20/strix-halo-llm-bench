@@ -1,0 +1,41 @@
+{
+ "schema": "ailab.run/v1",
+ "run_id": "20261122_op-tests_tbo-flash_attn_ext-pr32740",
+ "label": "tbo-flash_attn_ext-pr32740",
+ "suite": "op-tests",
+ "date": "2026-11-22T01:38:28",
+ "date_source": "mtime",
+ "status": "ok",
+ "setup_id": "inkling2-mini/apexq-fa-pr32740-ops",
+ "hardware_id": "evo-x2",
+ "hardware_epoch": {
+  "from": "2026-10-09",
+  "gtt_gib": 84
+ },
+ "confidence": "medium",
+ "params": {
+  "harness": "test-backend-ops",
+  "op": null
+ },
+ "metrics": [
+  {
+   "name": "backends_passed",
+   "value": 2,
+   "n": 2
+  },
+  {
+   "name": "tests_passed",
+   "value": 4370,
+   "n": 4370
+  }
+ ],
+ "observed_config": null,
+ "items": [],
+ "notes": "FLASH_ATTN_EXT correctness gate for #32740 on ROCm (doc: 4370/4370).",
+ "source": {
+  "path": "results/lab-contrib/inkling2-fa/tbo-flash_attn_ext-pr32740.log",
+  "format": "op_tests",
+  "sha256": "ea4884bbd4c12d48aaa48d8da6202bb431ba63d89722936c736fb48ac8bcaf81",
+  "rule": "results/lab-contrib/inkling2-fa/tbo-flash_attn_ext-pr32740.log"
+ }
+}

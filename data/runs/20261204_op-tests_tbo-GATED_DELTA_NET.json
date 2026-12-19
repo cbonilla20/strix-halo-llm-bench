@@ -1,0 +1,41 @@
+{
+ "schema": "ailab.run/v1",
+ "run_id": "20261204_op-tests_tbo-GATED_DELTA_NET",
+ "label": "tbo-GATED_DELTA_NET",
+ "suite": "op-tests",
+ "date": "2026-12-04T15:11:49",
+ "date_source": "mtime",
+ "status": "ok",
+ "setup_id": "qwen4-35b-a3b/tbo-m1",
+ "hardware_id": "evo-x2",
+ "hardware_epoch": {
+  "from": "2026-10-09",
+  "gtt_gib": 84
+ },
+ "confidence": "low",
+ "params": {
+  "harness": "test-backend-ops",
+  "op": "GATED_DELTA_NET"
+ },
+ "metrics": [
+  {
+   "name": "backends_passed",
+   "value": 2,
+   "n": 2
+  },
+  {
+   "name": "tests_passed",
+   "value": 94,
+   "n": 94
+  }
+ ],
+ "observed_config": null,
+ "items": [],
+ "notes": "Op correctness gate before benchmarking the new qwen4exp arch: ROCm0 vs CPU, all listed ops passed.",
+ "source": {
+  "path": "results/lab-contrib/qwen4/tbo-GATED_DELTA_NET.log",
+  "format": "op_tests",
+  "sha256": "0e32b7f367ad81382dcbf4a0ccaad684ee6fbe72a00a4902a251ac620e12bb5c",
+  "rule": "results/lab-contrib/qwen4/tbo-*.log"
+ }
+}

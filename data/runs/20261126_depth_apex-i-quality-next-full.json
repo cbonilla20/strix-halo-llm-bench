@@ -1,0 +1,73 @@
+{
+ "schema": "ailab.run/v1",
+ "run_id": "20261126_depth_apex-i-quality-next-full",
+ "label": "apex-i-quality-next-full",
+ "suite": "depth",
+ "date": "2026-11-26T13:10:09",
+ "date_source": "mtime",
+ "status": "ok",
+ "setup_id": "inkling2-mini/apexq-next-full-srv-ub512-f16",
+ "hardware_id": "evo-x2",
+ "hardware_epoch": {
+  "from": "2026-10-09",
+  "gtt_gib": 84
+ },
+ "confidence": "high",
+ "params": {
+  "harness": "bench_depth.py"
+ },
+ "metrics": [
+  {
+   "name": "prefill_tps",
+   "value": 483.6,
+   "unit": "tok/s",
+   "depth": 16032
+  },
+  {
+   "name": "decode_tps",
+   "value": 25.21,
+   "unit": "tok/s",
+   "depth": 16032
+  },
+  {
+   "name": "prefill_tps",
+   "value": 351.3,
+   "unit": "tok/s",
+   "depth": 32032
+  },
+  {
+   "name": "decode_tps",
+   "value": 20.65,
+   "unit": "tok/s",
+   "depth": 32032
+  }
+ ],
+ "observed_config": null,
+ "items": [
+  {
+   "target": 16000,
+   "prompt_tok": 16032,
+   "prefill_tps": 483.6,
+   "gen_tok": 300,
+   "decode_tps": 25.21,
+   "draft_n": null,
+   "draft_acc": null
+  },
+  {
+   "target": 32000,
+   "prompt_tok": 32032,
+   "prefill_tps": 351.3,
+   "gen_tok": 300,
+   "decode_tps": 20.65,
+   "draft_n": null,
+   "draft_acc": null
+  }
+ ],
+ "notes": "Server e2e on the full build: decode 33.1 short, 25.2 @16K, 20.7 @32K; prefill 8K 535.",
+ "source": {
+  "path": "results/depth-apex-i-quality-next-full.json",
+  "format": "depth",
+  "sha256": "8fe650c7f5099b42dba302321aa9c9d0c9c318f59e7d54f6e14ff93898cd8d9c",
+  "rule": "results/speed-apex-i-quality-next-full.json"
+ }
+}

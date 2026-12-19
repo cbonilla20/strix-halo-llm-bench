@@ -1,0 +1,73 @@
+{
+ "schema": "ailab.run/v1",
+ "run_id": "20261212_depth_qwen4-ab1212-m4",
+ "label": "qwen4-ab1212-m4",
+ "suite": "depth",
+ "date": "2026-12-12T01:42:14",
+ "date_source": "mtime",
+ "status": "ok",
+ "setup_id": "qwen4-35b-a3b/m4-live-mtp2",
+ "hardware_id": "evo-x2",
+ "hardware_epoch": {
+  "from": "2026-10-09",
+  "gtt_gib": 84
+ },
+ "confidence": "medium",
+ "params": {
+  "harness": "bench_depth.py"
+ },
+ "metrics": [
+  {
+   "name": "prefill_tps",
+   "value": 929.9,
+   "unit": "tok/s",
+   "depth": 16924
+  },
+  {
+   "name": "decode_tps",
+   "value": 52.56,
+   "unit": "tok/s",
+   "depth": 16924
+  },
+  {
+   "name": "prefill_tps",
+   "value": 814.6,
+   "unit": "tok/s",
+   "depth": 34024
+  },
+  {
+   "name": "decode_tps",
+   "value": 46.6,
+   "unit": "tok/s",
+   "depth": 34024
+  }
+ ],
+ "observed_config": null,
+ "items": [
+  {
+   "target": 16000,
+   "prompt_tok": 16924,
+   "prefill_tps": 929.9,
+   "gen_tok": 300,
+   "decode_tps": 52.56,
+   "draft_n": 258,
+   "draft_acc": 170
+  },
+  {
+   "target": 32000,
+   "prompt_tok": 34024,
+   "prefill_tps": 814.6,
+   "gen_tok": 300,
+   "decode_tps": 46.6,
+   "draft_n": 266,
+   "draft_acc": 166
+  }
+ ],
+ "notes": "2026-12-12 A/B, m4-master: decode 52.9, prefill 8K 976 / 16K 930 / 32K 815.",
+ "source": {
+  "path": "results/depth-qwen4-ab1212-m4.json",
+  "format": "depth",
+  "sha256": "06324a3393816d8905f824fd3ead26f1789e4edf03b32ced5981d8c535ae4e9a",
+  "rule": "results/speed-qwen4-ab1212-m4.json"
+ }
+}

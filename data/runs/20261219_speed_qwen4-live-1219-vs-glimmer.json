@@ -1,0 +1,269 @@
+{
+ "schema": "ailab.run/v1",
+ "run_id": "20261219_speed_qwen4-live-1219-vs-glimmer",
+ "label": "qwen4-live-1219-vs-glimmer",
+ "suite": "speed",
+ "date": "2026-12-19T14:04:05",
+ "date_source": "mtime",
+ "status": "ok",
+ "setup_id": "qwen4-35b-a3b/m5-mtp1207-mtp3",
+ "hardware_id": "evo-x2",
+ "hardware_epoch": {
+  "from": "2026-10-09",
+  "gtt_gib": 84
+ },
+ "confidence": "high",
+ "params": {
+  "harness": "bench_speed.py",
+  "reasoning_effort": "xhigh",
+  "temperature": 1.0
+ },
+ "metrics": [
+  {
+   "name": "decode_tps_median",
+   "value": 59.5,
+   "unit": "tok/s"
+  },
+  {
+   "name": "decode_tps_min",
+   "value": 46.59,
+   "unit": "tok/s"
+  },
+  {
+   "name": "decode_tps_max",
+   "value": 76.69,
+   "unit": "tok/s"
+  },
+  {
+   "name": "decode_tps_mean",
+   "value": 60.46,
+   "unit": "tok/s"
+  },
+  {
+   "name": "decode_tps_median",
+   "value": 59.5,
+   "unit": "tok/s",
+   "prompt": "code"
+  },
+  {
+   "name": "decode_tps_median",
+   "value": 48.3,
+   "unit": "tok/s",
+   "prompt": "prose"
+  },
+  {
+   "name": "decode_tps_median",
+   "value": 73.57,
+   "unit": "tok/s",
+   "prompt": "reason"
+  },
+  {
+   "name": "prefill_tps",
+   "value": 1002.5,
+   "unit": "tok/s",
+   "depth": 10921
+  },
+  {
+   "name": "draft_accept_rate",
+   "value": 0.519
+  },
+  {
+   "name": "draft_tokens",
+   "value": 4449
+  },
+  {
+   "name": "sanity_checks_passed",
+   "value": 3,
+   "n": 3
+  }
+ ],
+ "observed_config": [
+  {
+   "source": "stamp.py",
+   "build_commit": "4276af8fc",
+   "build_number": 13211,
+   "model_path": "<models>/qwen4/unsloth-Qwen4-35B-A3B-GGUF/UD-Q6_K_XL-mtp1207/Qwen4-35B-A3B-UD-Q6_K_XL-00001-of-00002.gguf",
+   "n_ctx": 131072,
+   "default_params": {
+    "temperature": 1.0,
+    "top_k": 20,
+    "top_p": 0.949999988079071,
+    "min_p": 0.0,
+    "presence_penalty": 0.0,
+    "repeat_penalty": 1.0,
+    "samplers": [
+     "penalties",
+     "dry",
+     "top_n_sigma",
+     "top_k",
+     "typ_p",
+     "top_p",
+     "min_p",
+     "xtc",
+     "temperature"
+    ],
+    "reasoning_format": "none",
+    "speculative.types": "none",
+    "lora": [],
+    "chat_format": "Content-only",
+    "max_tokens": -1,
+    "n_predict": -1
+   },
+   "lora_adapters": [
+    {
+     "id": 0,
+     "path": "<models>/qwen4/lora/qwen4-35b-a3b-multilingual-fix.gguf",
+     "scale": 0.699999988079071,
+     "task_name": "",
+     "prompt_prefix": ""
+    }
+   ],
+   "argv": [
+    "<contrib>/builds/qwen4/m5-33873-34386/bin/llama-server",
+    "-m",
+    "<models>/qwen4/unsloth-Qwen4-35B-A3B-GGUF/UD-Q6_K_XL-mtp1207/Qwen4-35B-A3B-UD-Q6_K_XL-00001-of-00002.gguf",
+    "--host",
+    "0.0.0.0",
+    "--port",
+    "8999",
+    "-c",
+    "131072",
+    "--temp",
+    "1.0",
+    "-ngl",
+    "999",
+    "--threads",
+    "24",
+    "--threads-batch",
+    "24",
+    "--batch-size",
+    "2048",
+    "--ubatch-size",
+    "1024",
+    "--parallel",
+    "1",
+    "--cont-batching",
+    "--flash-attn",
+    "1",
+    "--cache-type-k",
+    "f16",
+    "--cache-type-v",
+    "f16",
+    "--metrics",
+    "--load-mode",
+    "none",
+    "--no-warmup",
+    "--top-p",
+    "0.95",
+    "--top-k",
+    "20",
+    "--min-p",
+    "0.0",
+    "--jinja",
+    "--spec-type",
+    "draft-mtp",
+    "--spec-draft-n-max",
+    "3",
+    "--reasoning-effort",
+    "xhigh",
+    "--mmproj",
+    "<models>/qwen4/unsloth-Qwen4-35B-A3B-GGUF/mmproj-F16.gguf",
+    "--lora-scaled",
+    "<models>/qwen4/lora/qwen4-35b-a3b-multilingual-fix.gguf:0.7",
+    "--alias",
+    "Qwen4-35B-A3B"
+   ],
+   "toolbox": "llama-build-rocm723",
+   "build_version": "4276af8fc Merge branches 'pr33873' and 'pr34386' into m5-prs\n4276af8fc Merge branches 'pr33873' and 'pr34386' into m5-prs",
+   "host": {
+    "kernel": "7.3.4-300.fc45.x86_64",
+    "cmdline": "amd_iommu=off ttm.pages_limit=22020096 amdgpu.gttsize=86016",
+    "gtt_gib": "84",
+    "firmware": "linux-firmware-20261019-1.fc45.noarch",
+    "toolbox_runtime": "7.2.53211-c2d9476115"
+   },
+   "stamped_at": "2026-12-19T14:02:42"
+  }
+ ],
+ "items": [
+  {
+   "prompt": "code",
+   "rep": 0,
+   "gen_tok": 700,
+   "decode_tps": 62.38,
+   "draft_n": 765,
+   "draft_acc": 444,
+   "wall_s": 11.44
+  },
+  {
+   "prompt": "code",
+   "rep": 1,
+   "gen_tok": 700,
+   "decode_tps": 56.62,
+   "draft_n": 831,
+   "draft_acc": 422,
+   "wall_s": 12.46
+  },
+  {
+   "prompt": "prose",
+   "rep": 0,
+   "gen_tok": 700,
+   "decode_tps": 50.01,
+   "draft_n": 942,
+   "draft_acc": 384,
+   "wall_s": 14.26
+  },
+  {
+   "prompt": "prose",
+   "rep": 1,
+   "gen_tok": 679,
+   "decode_tps": 46.59,
+   "draft_n": 984,
+   "draft_acc": 350,
+   "wall_s": 14.66
+  },
+  {
+   "prompt": "reason",
+   "rep": 0,
+   "gen_tok": 567,
+   "decode_tps": 70.44,
+   "draft_n": 534,
+   "draft_acc": 388,
+   "wall_s": 8.32
+  },
+  {
+   "prompt": "reason",
+   "rep": 1,
+   "gen_tok": 454,
+   "decode_tps": 76.69,
+   "draft_n": 393,
+   "draft_acc": 322,
+   "wall_s": 6.01
+  },
+  {
+   "check": "What is 17 * 23? Reply with the number only.",
+   "want": "391",
+   "got": "391",
+   "ok": true
+  },
+  {
+   "check": "What is the capital of Australia? One word.",
+   "want": "canberra",
+   "got": "Canberra",
+   "ok": true
+  },
+  {
+   "check": "Reverse the string 'lattice'. Reply with the result only.",
+   "want": "ecittal",
+   "got": "ecittal",
+   "ok": true
+  }
+ ],
+ "notes": "Live :8999 config (m5, Dec-7 MTP n3, LoRA 0.7), fresh server after the 13:29 OOM restart; same-day baseline for the Glimmer 1.5 comparison. Speed 59.5 tok/s, prefill 8K 1002.",
+ "source": {
+  "path": "results/speed-qwen4-live-1219-vs-glimmer.json",
+  "format": "speed",
+  "sha256": "6116db826a6216e9e5b4d2d18e2c43d48544e12f048b2a91cc160efbf86cb0a4",
+  "rule": "results/speed-qwen4-live-1219-vs-glimmer.json"
+ }
+}

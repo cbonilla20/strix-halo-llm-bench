@@ -1,0 +1,683 @@
+{
+ "schema": "ailab.run/v1",
+ "run_id": "20261121_bench-suite_20261121-001640-inkling2-mini",
+ "label": "20261121-001640-inkling2-mini",
+ "suite": "bench-suite",
+ "date": "2026-11-21T00:16:40",
+ "date_source": "embedded",
+ "status": "ok",
+ "setup_id": "inkling2-mini/b12600-ggml-q8_0",
+ "hardware_id": "evo-x2",
+ "hardware_epoch": {
+  "from": "2026-10-09",
+  "gtt_gib": 84
+ },
+ "confidence": "medium",
+ "params": {
+  "harness": "bench_suite.py",
+  "subtests": [
+   "cache",
+   "code",
+   "content",
+   "context",
+   "json",
+   "math",
+   "sustained",
+   "tools"
+  ]
+ },
+ "metrics": [
+  {
+   "name": "score",
+   "value": 7,
+   "n": 8,
+   "variant": "code"
+  },
+  {
+   "name": "score",
+   "value": 12,
+   "n": 12,
+   "variant": "math"
+  },
+  {
+   "name": "score",
+   "value": 7,
+   "n": 8,
+   "variant": "tools"
+  },
+  {
+   "name": "score",
+   "value": 0,
+   "n": 2,
+   "variant": "json"
+  },
+  {
+   "name": "score",
+   "value": 0,
+   "n": 3,
+   "variant": "cache"
+  },
+  {
+   "name": "prefill_tps",
+   "value": 350.4,
+   "unit": "tok/s",
+   "depth": 1040
+  },
+  {
+   "name": "decode_tps",
+   "value": 21.13,
+   "unit": "tok/s",
+   "depth": 1040
+  },
+  {
+   "name": "ttft",
+   "value": 3.1,
+   "unit": "s",
+   "depth": 1040
+  },
+  {
+   "name": "prefill_tps",
+   "value": 271.0,
+   "unit": "tok/s",
+   "depth": 8041
+  },
+  {
+   "name": "decode_tps",
+   "value": 20.22,
+   "unit": "tok/s",
+   "depth": 8041
+  },
+  {
+   "name": "ttft",
+   "value": 29.86,
+   "unit": "s",
+   "depth": 8041
+  },
+  {
+   "name": "prefill_tps",
+   "value": 203.7,
+   "unit": "tok/s",
+   "depth": 24108
+  },
+  {
+   "name": "decode_tps",
+   "value": 19.16,
+   "unit": "tok/s",
+   "depth": 24108
+  },
+  {
+   "name": "ttft",
+   "value": 118.63,
+   "unit": "s",
+   "depth": 24108
+  },
+  {
+   "name": "decode_tps",
+   "value": 21.17,
+   "unit": "tok/s",
+   "prompt": "json_records"
+  },
+  {
+   "name": "decode_tps",
+   "value": 21.19,
+   "unit": "tok/s",
+   "prompt": "python"
+  },
+  {
+   "name": "decode_tps",
+   "value": 21.18,
+   "unit": "tok/s",
+   "prompt": "english_prose"
+  },
+  {
+   "name": "decode_tps",
+   "value": 21.12,
+   "unit": "tok/s",
+   "prompt": "english_prose"
+  },
+  {
+   "name": "decode_tps",
+   "value": 21.17,
+   "unit": "tok/s",
+   "prompt": "spanish_prose"
+  },
+  {
+   "name": "decode_tps",
+   "value": 21.21,
+   "unit": "tok/s",
+   "prompt": "creative"
+  },
+  {
+   "name": "decode_tps",
+   "value": 21.41,
+   "unit": "tok/s",
+   "prompt": "random_hex"
+  },
+  {
+   "name": "decode_tps_sustained_first",
+   "value": 21.27,
+   "unit": "tok/s"
+  },
+  {
+   "name": "decode_tps_sustained_last",
+   "value": 21.27,
+   "unit": "tok/s"
+  },
+  {
+   "name": "sustained_duration",
+   "value": 144,
+   "unit": "s"
+  },
+  {
+   "name": "temp_max",
+   "value": 57.0,
+   "unit": "C"
+  },
+  {
+   "name": "power_mean",
+   "value": 43.3,
+   "unit": "W"
+  },
+  {
+   "name": "decode_tps_median",
+   "value": 21.23,
+   "unit": "tok/s",
+   "prompt": "code"
+  }
+ ],
+ "observed_config": null,
+ "items": [
+  {
+   "subtest": "cache",
+   "vault_depth": 0.1,
+   "expected": "amber-4821",
+   "got": "",
+   "hit": false,
+   "prompt_n": 513,
+   "cache_n": 23602,
+   "ttft_s": 3.8759992090053856
+  },
+  {
+   "subtest": "cache",
+   "vault_depth": 0.5,
+   "expected": "cobalt-7390",
+   "got": "",
+   "hit": false,
+   "prompt_n": 513,
+   "cache_n": 23602,
+   "ttft_s": 3.852447749930434
+  },
+  {
+   "subtest": "cache",
+   "vault_depth": 0.9,
+   "expected": "jade-1564",
+   "got": "",
+   "hit": false,
+   "prompt_n": 513,
+   "cache_n": 23602,
+   "ttft_s": 3.865664165932685
+  },
+  {
+   "subtest": "code",
+   "think": false,
+   "fn": "roman_to_int",
+   "pass": true,
+   "err": "",
+   "gen_n": 425,
+   "decode_tps": 21.339645573651698,
+   "accept_%": null,
+   "wall_s": 20.273871417040937
+  },
+  {
+   "subtest": "code",
+   "think": false,
+   "fn": "merge_intervals",
+   "pass": true,
+   "err": "",
+   "gen_n": 420,
+   "decode_tps": 21.345108633357768,
+   "accept_%": null,
+   "wall_s": 20.07340475008823
+  },
+  {
+   "subtest": "code",
+   "think": false,
+   "fn": "edit_distance",
+   "pass": true,
+   "err": "",
+   "gen_n": 562,
+   "decode_tps": 21.277550397926227,
+   "accept_%": null,
+   "wall_s": 26.739576791995205
+  },
+  {
+   "subtest": "code",
+   "think": false,
+   "fn": "parse_duration",
+   "pass": true,
+   "err": "",
+   "gen_n": 788,
+   "decode_tps": 21.186078512053516,
+   "accept_%": null,
+   "wall_s": 37.663597500068136
+  },
+  {
+   "subtest": "code",
+   "think": false,
+   "fn": "topo_sort",
+   "pass": true,
+   "err": "",
+   "gen_n": 613,
+   "decode_tps": 21.244855499227373,
+   "accept_%": null,
+   "wall_s": 29.271701292018406
+  },
+  {
+   "subtest": "code",
+   "think": false,
+   "fn": "eval_rpn",
+   "pass": true,
+   "err": "",
+   "gen_n": 752,
+   "decode_tps": 21.217385192050674,
+   "accept_%": null,
+   "wall_s": 35.801809875061736
+  },
+  {
+   "subtest": "code",
+   "think": false,
+   "fn": "spiral_order",
+   "pass": false,
+   "err": "SyntaxError: invalid syntax",
+   "gen_n": 900,
+   "decode_tps": 21.198788419679605,
+   "accept_%": null,
+   "wall_s": 42.80377466592472
+  },
+  {
+   "subtest": "code",
+   "think": false,
+   "fn": "count_islands",
+   "pass": true,
+   "err": "",
+   "gen_n": 757,
+   "decode_tps": 21.192212187192712,
+   "accept_%": null,
+   "wall_s": 36.135072875069454
+  },
+  {
+   "subtest": "content",
+   "content": "json_records",
+   "temp": 0.2,
+   "gen_n": 200,
+   "decode_tps": 21.16580847644894,
+   "accept_%": null,
+   "tok_per_draft": null
+  },
+  {
+   "subtest": "content",
+   "content": "python",
+   "temp": 0.2,
+   "gen_n": 200,
+   "decode_tps": 21.191722364157066,
+   "accept_%": null,
+   "tok_per_draft": null
+  },
+  {
+   "subtest": "content",
+   "content": "english_prose",
+   "temp": 0.0,
+   "gen_n": 200,
+   "decode_tps": 21.176178140395294,
+   "accept_%": null,
+   "tok_per_draft": null
+  },
+  {
+   "subtest": "content",
+   "content": "english_prose",
+   "temp": 1.0,
+   "gen_n": 200,
+   "decode_tps": 21.11558181386031,
+   "accept_%": null,
+   "tok_per_draft": null
+  },
+  {
+   "subtest": "content",
+   "content": "spanish_prose",
+   "temp": 0.2,
+   "gen_n": 200,
+   "decode_tps": 21.168291856068805,
+   "accept_%": null,
+   "tok_per_draft": null
+  },
+  {
+   "subtest": "content",
+   "content": "creative",
+   "temp": 0.2,
+   "gen_n": 200,
+   "decode_tps": 21.20755837380442,
+   "accept_%": null,
+   "tok_per_draft": null
+  },
+  {
+   "subtest": "content",
+   "content": "random_hex",
+   "temp": 0.2,
+   "gen_n": 200,
+   "decode_tps": 21.4149860565842,
+   "accept_%": null,
+   "tok_per_draft": null
+  },
+  {
+   "subtest": "context",
+   "ctx": 1040,
+   "ttft_s": 3.102867709007114,
+   "prefill_tps": 350.40915322617326,
+   "decode_tps": 21.126957067100015,
+   "gen_n": 160,
+   "accept_%": null
+  },
+  {
+   "subtest": "context",
+   "ctx": 8041,
+   "ttft_s": 29.862466208986007,
+   "prefill_tps": 270.9884351194676,
+   "decode_tps": 20.218311992205653,
+   "gen_n": 160,
+   "accept_%": null
+  },
+  {
+   "subtest": "context",
+   "ctx": 24108,
+   "ttft_s": 118.63222174998373,
+   "prefill_tps": 203.68410886035252,
+   "decode_tps": 19.164544002576484,
+   "gen_n": 160,
+   "accept_%": null
+  },
+  {
+   "subtest": "json",
+   "mode": "free",
+   "valid_json": false,
+   "people_ok": "0/5",
+   "gen_n": 700,
+   "decode_tps": 21.19669954955042,
+   "accept_%": null,
+   "ttft_s": 0.7743009579135105
+  },
+  {
+   "subtest": "json",
+   "mode": "json_schema",
+   "valid_json": false,
+   "people_ok": "0/5",
+   "gen_n": 700,
+   "decode_tps": 21.18818683712841,
+   "accept_%": null,
+   "ttft_s": 0.28129512490704656
+  },
+  {
+   "subtest": "math",
+   "think": false,
+   "q": "How many positive divisors does 2160 have?",
+   "expected": 40,
+   "got": 40,
+   "ok": true,
+   "truncated": false,
+   "reason_chars": 337,
+   "gen_n": 214,
+   "wall_s": 10.440132707939483
+  },
+  {
+   "subtest": "math",
+   "think": false,
+   "q": "What is the remainder when 7^100 is divided b",
+   "expected": 9,
+   "got": 9,
+   "ok": true,
+   "truncated": false,
+   "reason_chars": 349,
+   "gen_n": 269,
+   "wall_s": 12.943920833989978
+  },
+  {
+   "subtest": "math",
+   "think": false,
+   "q": "How many distinct arrangements are there of t",
+   "expected": 34650,
+   "got": 34650,
+   "ok": true,
+   "truncated": false,
+   "reason_chars": 931,
+   "gen_n": 481,
+   "wall_s": 22.86694337509107
+  },
+  {
+   "subtest": "math",
+   "think": false,
+   "q": "How many trailing zeros does 1000! have?",
+   "expected": 249,
+   "got": 249,
+   "ok": true,
+   "truncated": false,
+   "reason_chars": 362,
+   "gen_n": 224,
+   "wall_s": 10.824729458079673
+  },
+  {
+   "subtest": "math",
+   "think": false,
+   "q": "What are the last two digits of 3^2026? Give ",
+   "expected": 29,
+   "got": 29,
+   "ok": true,
+   "truncated": false,
+   "reason_chars": 769,
+   "gen_n": 428,
+   "wall_s": 20.359103791066445
+  },
+  {
+   "subtest": "math",
+   "think": false,
+   "q": "How many integers from 1 to 1000 inclusive ar",
+   "expected": 457,
+   "got": 457,
+   "ok": true,
+   "truncated": false,
+   "reason_chars": 661,
+   "gen_n": 408,
+   "wall_s": 19.456429332960397
+  },
+  {
+   "subtest": "math",
+   "think": false,
+   "q": "What is the sum of the digits of 2^20?",
+   "expected": 31,
+   "got": 31,
+   "ok": true,
+   "truncated": false,
+   "reason_chars": 300,
+   "gen_n": 177,
+   "wall_s": 8.590731290983967
+  },
+  {
+   "subtest": "math",
+   "think": false,
+   "q": "How many shortest lattice paths go from (0,0)",
+   "expected": 210,
+   "got": 210,
+   "ok": true,
+   "truncated": false,
+   "reason_chars": 531,
+   "gen_n": 251,
+   "wall_s": 12.117755209095776
+  },
+  {
+   "subtest": "math",
+   "think": false,
+   "q": "A bat and a ball cost $1.10 in total. The bat",
+   "expected": 5,
+   "got": 5,
+   "ok": true,
+   "truncated": false,
+   "reason_chars": 297,
+   "gen_n": 163,
+   "wall_s": 7.992662625038065
+  },
+  {
+   "subtest": "math",
+   "think": false,
+   "q": "How many prime numbers are less than 100?",
+   "expected": 25,
+   "got": 25,
+   "ok": true,
+   "truncated": false,
+   "reason_chars": 538,
+   "gen_n": 255,
+   "wall_s": 12.254554042010568
+  },
+  {
+   "subtest": "math",
+   "think": false,
+   "q": "Two fair six-sided dice are rolled. Of the 36",
+   "expected": 8,
+   "got": 8,
+   "ok": true,
+   "truncated": false,
+   "reason_chars": 296,
+   "gen_n": 153,
+   "wall_s": 7.506909666000865
+  },
+  {
+   "subtest": "math",
+   "think": false,
+   "q": "What is the smallest positive integer n such ",
+   "expected": 15,
+   "got": 15,
+   "ok": true,
+   "truncated": false,
+   "reason_chars": 487,
+   "gen_n": 300,
+   "wall_s": 14.391867749975063
+  },
+  {
+   "subtest": "sustained",
+   "t_s": 0,
+   "temp_c": 56.0,
+   "power_w": 40.743,
+   "busy_pct": 69
+  },
+  {
+   "subtest": "sustained",
+   "t_s": 29,
+   "decode_tps": 21.273969841750436,
+   "accept_%": null,
+   "gen_n": 600,
+   "temp_c": 56.0,
+   "power_w": 46.19,
+   "busy_pct": 80
+  },
+  {
+   "subtest": "sustained",
+   "t_s": 57,
+   "decode_tps": 21.26583479265243,
+   "accept_%": null,
+   "gen_n": 600,
+   "temp_c": 57.0,
+   "power_w": 46.745,
+   "busy_pct": 82
+  },
+  {
+   "subtest": "sustained",
+   "t_s": 86,
+   "decode_tps": 21.272931749864842,
+   "accept_%": null,
+   "gen_n": 600,
+   "temp_c": 56.0,
+   "power_w": 41.067,
+   "busy_pct": 70
+  },
+  {
+   "subtest": "sustained",
+   "t_s": 115,
+   "decode_tps": 21.286850906078893,
+   "accept_%": null,
+   "gen_n": 600,
+   "temp_c": 56.0,
+   "power_w": 40.899,
+   "busy_pct": 70
+  },
+  {
+   "subtest": "sustained",
+   "t_s": 144,
+   "decode_tps": 21.26967609266037,
+   "accept_%": null,
+   "gen_n": 600,
+   "temp_c": 56.0,
+   "power_w": 44.362,
+   "busy_pct": 73
+  },
+  {
+   "subtest": "tools",
+   "case": "weather_unit",
+   "pass": true,
+   "calls": "get_weather({\"city\":\"Buenos Aires\",\"unit\":\"celsius\"})",
+   "wall_s": 4.524854958988726
+  },
+  {
+   "subtest": "tools",
+   "case": "flights",
+   "pass": true,
+   "calls": "search_flights({\"date\":\"2026-12-03\",\"destination\":\"Tokyo\",\"origin\":\"Madrid\"})",
+   "wall_s": 6.802166959038004
+  },
+  {
+   "subtest": "tools",
+   "case": "calculator",
+   "pass": true,
+   "calls": "calculator({\"expression\":\"0.17 * 2340\"})",
+   "wall_s": 3.077658624970354
+  },
+  {
+   "subtest": "tools",
+   "case": "no_tool",
+   "pass": true,
+   "calls": "Why do penguins wear suits? Because they’re formal birds—and",
+   "wall_s": 5.475671457941644
+  },
+  {
+   "subtest": "tools",
+   "case": "parallel",
+   "pass": true,
+   "calls": "get_weather({\"city\":\"Paris\",\"unit\":\"celsius\"}); get_weather({\"city\":\"Rome\",\"unit\":\"celsius\"})",
+   "wall_s": 6.1527047080453485
+  },
+  {
+   "subtest": "tools",
+   "case": "email",
+   "pass": false,
+   "calls": "I'll send that email now.",
+   "wall_s": 4.645771624986082
+  },
+  {
+   "subtest": "tools",
+   "case": "spanish",
+   "pass": true,
+   "calls": "get_weather({\"city\":\"Lima\",\"unit\":\"fahrenheit\"})",
+   "wall_s": 4.747268750099465
+  },
+  {
+   "subtest": "tools",
+   "case": "ambiguous_no_tool",
+   "pass": true,
+   "calls": "A calculator performs arithmetic calculations—such as additi",
+   "wall_s": 5.702943790936843
+  }
+ ],
+ "notes": "First Inkling behaviour suite (Q8_0, no draft). Needle 0/3 and JSON failures are the reasoning block eating the small token caps; see the headroom rerun.",
+ "source": {
+  "path": "results/20261121-001640-inkling2-mini/",
+  "format": "bench_suite",
+  "sha256": null,
+  "rule": "results/20261121-001640-inkling2-mini/"
+ }
+}

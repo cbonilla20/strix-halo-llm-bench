@@ -1,0 +1,73 @@
+{
+ "schema": "ailab.run/v1",
+ "run_id": "20261122_depth_apexq-dspark-ub2048-pmin0.0",
+ "label": "apexq-dspark-ub2048-pmin0.0",
+ "suite": "depth",
+ "date": "2026-11-22T22:07:02",
+ "date_source": "mtime",
+ "status": "ok",
+ "setup_id": "inkling2-mini/apexq-dspark-ub2048-pmin0.0",
+ "hardware_id": "evo-x2",
+ "hardware_epoch": {
+  "from": "2026-10-09",
+  "gtt_gib": 84
+ },
+ "confidence": "high",
+ "params": {
+  "harness": "bench_depth.py"
+ },
+ "metrics": [
+  {
+   "name": "prefill_tps",
+   "value": 314.5,
+   "unit": "tok/s",
+   "depth": 16032
+  },
+  {
+   "name": "decode_tps",
+   "value": 26.46,
+   "unit": "tok/s",
+   "depth": 16032
+  },
+  {
+   "name": "prefill_tps",
+   "value": 269.9,
+   "unit": "tok/s",
+   "depth": 32032
+  },
+  {
+   "name": "decode_tps",
+   "value": 27.78,
+   "unit": "tok/s",
+   "depth": 32032
+  }
+ ],
+ "observed_config": null,
+ "items": [
+  {
+   "target": 16000,
+   "prompt_tok": 16032,
+   "prefill_tps": 314.5,
+   "gen_tok": 300,
+   "decode_tps": 26.46,
+   "draft_n": 365,
+   "draft_acc": 177
+  },
+  {
+   "target": 32000,
+   "prompt_tok": 32032,
+   "prefill_tps": 269.9,
+   "gen_tok": 300,
+   "decode_tps": 27.78,
+   "draft_n": 324,
+   "draft_acc": 191
+  }
+ ],
+ "notes": "",
+ "source": {
+  "path": "results/depth-apexq-dspark-ub2048-pmin0.0.json",
+  "format": "depth",
+  "sha256": "b5c975969d5f1eb7b55373fbdcaf4c623ee93ab34a844e402d160e7ef86ddd34",
+  "rule": "results/speed-apexq-dspark-ub2048-pmin0.0.json"
+ }
+}

@@ -1,0 +1,41 @@
+{
+ "schema": "ailab.run/v1",
+ "run_id": "20261204_op-tests_tbo-MUL_MAT",
+ "label": "tbo-MUL_MAT",
+ "suite": "op-tests",
+ "date": "2026-12-04T15:11:45",
+ "date_source": "mtime",
+ "status": "ok",
+ "setup_id": "qwen4-35b-a3b/tbo-m1",
+ "hardware_id": "evo-x2",
+ "hardware_epoch": {
+  "from": "2026-10-09",
+  "gtt_gib": 84
+ },
+ "confidence": "low",
+ "params": {
+  "harness": "test-backend-ops",
+  "op": "MUL_MAT"
+ },
+ "metrics": [
+  {
+   "name": "backends_passed",
+   "value": 2,
+   "n": 2
+  },
+  {
+   "name": "tests_passed",
+   "value": 2845,
+   "n": 2845
+  }
+ ],
+ "observed_config": null,
+ "items": [],
+ "notes": "Op correctness gate before benchmarking the new qwen4exp arch: ROCm0 vs CPU, all listed ops passed.",
+ "source": {
+  "path": "results/lab-contrib/qwen4/tbo-MUL_MAT.log",
+  "format": "op_tests",
+  "sha256": "67208f09045f0bc02cbb9da0b78748655a6f86e71f7dbe74c1e71087ca7986a0",
+  "rule": "results/lab-contrib/qwen4/tbo-*.log"
+ }
+}

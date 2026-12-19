@@ -1,0 +1,47 @@
+{
+ "evo-x2": {
+  "id": "evo-x2",
+  "name": "GMKtec EVO-X2",
+  "cpu": "AMD Ryzen AI Max+ 395 (Strix Halo), 16C/32T Zen 5",
+  "gpu": "AMD Radeon 8060S iGPU (RDNA 3.5, gfx1151, 40 CU)",
+  "memory": "96 GB LPDDR5X-8000 unified (CPU and iGPU share the pool), ~256 GB/s theoretical",
+  "os": "Fedora Linux (host); inference runs inside Fedora toolboxes (podman)",
+  "notes": "Decode is memory-bandwidth bound; measured ceiling ~200 GB/s (2026-11-22 ROCm flag sweep).",
+  "epoch": [
+   {
+    "from": "2026-01-01",
+    "to": "2026-10-08",
+    "gtt_gib": 46.5,
+    "notes": "Default GTT limit: models + KV above ~46 GiB do not fit on the iGPU.",
+    "confidence": "medium"
+   },
+   {
+    "from": "2026-10-09",
+    "to": "",
+    "gtt_gib": 84,
+    "kernel_cmdline": "amd_iommu=off ttm.pages_limit=22020096 amdgpu.gttsize=86016",
+    "kernel": "7.3.4-300.fc45 (at 2026-12-19 snapshot)",
+    "host_os": "Fedora 45",
+    "linux_firmware": "20261019-1.fc45 (at 2026-12-19 snapshot)",
+    "notes": "Kernel/firmware listed are the snapshot values; earlier runs in this epoch may have used older ones.",
+    "confidence": "high"
+   }
+  ]
+ },
+ "mac-m4max": {
+  "id": "mac-m4max",
+  "name": "Apple MacBook Pro 14/16\" (Mac16,6, M4 Max)",
+  "cpu": "Apple M4 Max",
+  "gpu": "Apple M4 Max integrated GPU, 32 cores",
+  "memory": "36 GB unified",
+  "os": "macOS",
+  "notes": "Only used for the oMLX comparison run (served on 127.0.0.1).",
+  "epoch": [
+   {
+    "from": "2026-01-01",
+    "to": "",
+    "confidence": "high"
+   }
+  ]
+ }
+}

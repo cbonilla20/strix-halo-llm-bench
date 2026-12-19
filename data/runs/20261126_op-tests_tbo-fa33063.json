@@ -1,0 +1,41 @@
+{
+ "schema": "ailab.run/v1",
+ "run_id": "20261126_op-tests_tbo-fa33063",
+ "label": "tbo-fa33063",
+ "suite": "op-tests",
+ "date": "2026-11-26T12:34:55",
+ "date_source": "mtime",
+ "status": "ok",
+ "setup_id": "inkling2-mini/apexq-next-fa33063-ops",
+ "hardware_id": "evo-x2",
+ "hardware_epoch": {
+  "from": "2026-10-09",
+  "gtt_gib": 84
+ },
+ "confidence": "high",
+ "params": {
+  "harness": "test-backend-ops",
+  "op": null
+ },
+ "metrics": [
+  {
+   "name": "backends_passed",
+   "value": 2,
+   "n": 2
+  },
+  {
+   "name": "tests_passed",
+   "value": 4408,
+   "n": 4408
+  }
+ ],
+ "observed_config": null,
+ "items": [],
+ "notes": "",
+ "source": {
+  "path": "results/lab-contrib/inkling2-next/tbo-fa33063.log",
+  "format": "op_tests",
+  "sha256": "e5864e1ffbbc2a3f66109bc50a8c06d78f8b0bb2ce4a78ef0a47a034315d2065",
+  "rule": "results/lab-contrib/inkling2-next/tbo-fa33063.log"
+ }
+}

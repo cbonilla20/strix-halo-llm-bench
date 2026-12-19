@@ -1,0 +1,160 @@
+{
+ "schema": "ailab.run/v1",
+ "run_id": "20261219_speed_glimmer15-q4k-df15-g1",
+ "label": "glimmer15-q4k-df15-g1",
+ "suite": "speed",
+ "date": "2026-12-19T13:07:33",
+ "date_source": "mtime",
+ "status": "ok",
+ "setup_id": "glimmer-1.5-30b/q4k-dflash15-g1",
+ "hardware_id": "evo-x2",
+ "hardware_epoch": {
+  "from": "2026-10-09",
+  "gtt_gib": 84
+ },
+ "confidence": "medium",
+ "params": {
+  "harness": "bench_speed.py"
+ },
+ "metrics": [
+  {
+   "name": "decode_tps_median",
+   "value": 36.43,
+   "unit": "tok/s"
+  },
+  {
+   "name": "decode_tps_min",
+   "value": 19.77,
+   "unit": "tok/s"
+  },
+  {
+   "name": "decode_tps_max",
+   "value": 53.15,
+   "unit": "tok/s"
+  },
+  {
+   "name": "decode_tps_mean",
+   "value": 36.64,
+   "unit": "tok/s"
+  },
+  {
+   "name": "decode_tps_median",
+   "value": 36.43,
+   "unit": "tok/s",
+   "prompt": "code"
+  },
+  {
+   "name": "decode_tps_median",
+   "value": 22.75,
+   "unit": "tok/s",
+   "prompt": "prose"
+  },
+  {
+   "name": "decode_tps_median",
+   "value": 50.75,
+   "unit": "tok/s",
+   "prompt": "reason"
+  },
+  {
+   "name": "prefill_tps",
+   "value": 311.0,
+   "unit": "tok/s",
+   "depth": 8865
+  },
+  {
+   "name": "draft_accept_rate",
+   "value": 0.208
+  },
+  {
+   "name": "draft_tokens",
+   "value": 13762
+  },
+  {
+   "name": "sanity_checks_passed",
+   "value": 3,
+   "n": 3
+  }
+ ],
+ "observed_config": null,
+ "items": [
+  {
+   "prompt": "code",
+   "rep": 0,
+   "gen_tok": 700,
+   "decode_tps": 38.42,
+   "draft_n": 2164,
+   "draft_acc": 554,
+   "wall_s": 18.48
+  },
+  {
+   "prompt": "code",
+   "rep": 1,
+   "gen_tok": 700,
+   "decode_tps": 34.44,
+   "draft_n": 2396,
+   "draft_acc": 538,
+   "wall_s": 20.54
+  },
+  {
+   "prompt": "prose",
+   "rep": 0,
+   "gen_tok": 558,
+   "decode_tps": 19.77,
+   "draft_n": 3360,
+   "draft_acc": 333,
+   "wall_s": 28.47
+  },
+  {
+   "prompt": "prose",
+   "rep": 1,
+   "gen_tok": 700,
+   "decode_tps": 25.73,
+   "draft_n": 3217,
+   "draft_acc": 484,
+   "wall_s": 27.48
+  },
+  {
+   "prompt": "reason",
+   "rep": 0,
+   "gen_tok": 561,
+   "decode_tps": 48.34,
+   "draft_n": 1365,
+   "draft_acc": 469,
+   "wall_s": 11.95
+  },
+  {
+   "prompt": "reason",
+   "rep": 1,
+   "gen_tok": 576,
+   "decode_tps": 53.15,
+   "draft_n": 1260,
+   "draft_acc": 491,
+   "wall_s": 11.09
+  },
+  {
+   "check": "What is 17 * 23? Reply with the number only.",
+   "want": "391",
+   "got": "391",
+   "ok": true
+  },
+  {
+   "check": "What is the capital of Australia? One word.",
+   "want": "canberra",
+   "got": "Canberra",
+   "ok": true
+  },
+  {
+   "check": "Reverse the string 'lattice'. Reply with the result only.",
+   "want": "ecittal",
+   "got": "ecittal",
+   "ok": true
+  }
+ ],
+ "notes": "First Glimmer speed run (2026-12-19): decode median 36.4 (19.8-53.2) tok/s, accept 21%, prefill 8K 311. Setup tied to the run by the label + same-day config; an n-max sweep (_ab-glimmer-n*.sh) was running afterwards.",
+ "source": {
+  "path": "results/speed-glimmer15-q4k-df15-g1.json",
+  "format": "speed",
+  "sha256": "5aadb0795d8bbf30466409fd91786280ddcdc2227a498b5628d4d806b9c77740",
+  "rule": "results/speed-glimmer15-q4k-df15-g1.json"
+ }
+}

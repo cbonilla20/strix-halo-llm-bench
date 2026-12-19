@@ -1,0 +1,4 @@
+# Local model files never belong in the repo
+*.gguf
+__pycache__/
+.DS_Store

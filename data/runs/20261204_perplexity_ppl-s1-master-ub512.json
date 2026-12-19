@@ -1,0 +1,38 @@
+{
+ "schema": "ailab.run/v1",
+ "run_id": "20261204_perplexity_ppl-s1-master-ub512",
+ "label": "ppl-s1-master-ub512",
+ "suite": "perplexity",
+ "date": "2026-12-04T00:50:17",
+ "date_source": "mtime",
+ "status": "ok",
+ "setup_id": "inkling2-mini/apexq-next3-s1-master-ppl",
+ "hardware_id": "evo-x2",
+ "hardware_epoch": {
+  "from": "2026-10-09",
+  "gtt_gib": 84
+ },
+ "confidence": "high",
+ "params": {
+  "harness": "llama-perplexity",
+  "chunks": 16,
+  "n_ctx": 512,
+  "ubatch": 512
+ },
+ "metrics": [
+  {
+   "name": "perplexity",
+   "value": 4.539,
+   "stddev": 0.16915
+  }
+ ],
+ "observed_config": null,
+ "items": [],
+ "notes": "",
+ "source": {
+  "path": "results/lab-contrib/inkling2-next3/ppl-s1-master-ub512.log",
+  "format": "perplexity",
+  "sha256": "46e3d2a1f25b4174b5234ec95e04a535c3b518888106bcbb9a2968b17149ee5d",
+  "rule": "results/lab-contrib/inkling2-next3/ppl-s1-master-ub*.log"
+ }
+}

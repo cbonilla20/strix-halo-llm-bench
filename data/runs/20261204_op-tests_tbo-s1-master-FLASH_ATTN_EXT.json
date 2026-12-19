@@ -1,0 +1,41 @@
+{
+ "schema": "ailab.run/v1",
+ "run_id": "20261204_op-tests_tbo-s1-master-FLASH_ATTN_EXT",
+ "label": "tbo-s1-master-FLASH_ATTN_EXT",
+ "suite": "op-tests",
+ "date": "2026-12-04T00:48:17",
+ "date_source": "mtime",
+ "status": "ok",
+ "setup_id": "inkling2-mini/apexq-next3-s1-master-ops",
+ "hardware_id": "evo-x2",
+ "hardware_epoch": {
+  "from": "2026-10-09",
+  "gtt_gib": 84
+ },
+ "confidence": "high",
+ "params": {
+  "harness": "test-backend-ops",
+  "op": "FLASH_ATTN_EXT"
+ },
+ "metrics": [
+  {
+   "name": "backends_passed",
+   "value": 2,
+   "n": 2
+  },
+  {
+   "name": "tests_passed",
+   "value": 4466,
+   "n": 4466
+  }
+ ],
+ "observed_config": null,
+ "items": [],
+ "notes": "",
+ "source": {
+  "path": "results/lab-contrib/inkling2-next3/tbo-s1-master-FLASH_ATTN_EXT.log",
+  "format": "op_tests",
+  "sha256": "2003d57e8c4ff6203cda179cd0cfa0ca21010f58378162166ca2dc01d61b1128",
+  "rule": "results/lab-contrib/inkling2-next3/tbo-s1-master-*.log"
+ }
+}

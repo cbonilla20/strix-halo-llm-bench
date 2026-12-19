@@ -1,0 +1,41 @@
+{
+ "schema": "ailab.run/v1",
+ "run_id": "20261204_op-tests_tbo-TOP_K_MASK",
+ "label": "tbo-TOP_K_MASK",
+ "suite": "op-tests",
+ "date": "2026-12-04T15:12:04",
+ "date_source": "mtime",
+ "status": "ok",
+ "setup_id": "qwen4-35b-a3b/tbo-m1",
+ "hardware_id": "evo-x2",
+ "hardware_epoch": {
+  "from": "2026-10-09",
+  "gtt_gib": 84
+ },
+ "confidence": "low",
+ "params": {
+  "harness": "test-backend-ops",
+  "op": "TOP_K_MASK"
+ },
+ "metrics": [
+  {
+   "name": "backends_passed",
+   "value": 2,
+   "n": 2
+  },
+  {
+   "name": "tests_passed",
+   "value": 38,
+   "n": 38
+  }
+ ],
+ "observed_config": null,
+ "items": [],
+ "notes": "Op correctness gate before benchmarking the new qwen4exp arch: ROCm0 vs CPU, all listed ops passed.",
+ "source": {
+  "path": "results/lab-contrib/qwen4/tbo-TOP_K_MASK.log",
+  "format": "op_tests",
+  "sha256": "ae2238c768b44954eb18e1b30a4966d8de531f109aab9df8fc1a6c0888dc96ca",
+  "rule": "results/lab-contrib/qwen4/tbo-*.log"
+ }
+}

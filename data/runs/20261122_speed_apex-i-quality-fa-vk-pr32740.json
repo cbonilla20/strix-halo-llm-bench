@@ -1,0 +1,152 @@
+{
+ "schema": "ailab.run/v1",
+ "run_id": "20261122_speed_apex-i-quality-fa-vk-pr32740",
+ "label": "apex-i-quality-fa-vk-pr32740",
+ "suite": "speed",
+ "date": "2026-11-22T03:09:55",
+ "date_source": "mtime",
+ "status": "ok",
+ "setup_id": "inkling2-mini/apexq-vk-pr32740-srv-ub512-q8_0",
+ "hardware_id": "evo-x2",
+ "hardware_epoch": {
+  "from": "2026-10-09",
+  "gtt_gib": 84
+ },
+ "confidence": "high",
+ "params": {
+  "harness": "bench_speed.py"
+ },
+ "metrics": [
+  {
+   "name": "decode_tps_median",
+   "value": 20.3,
+   "unit": "tok/s"
+  },
+  {
+   "name": "decode_tps_min",
+   "value": 20.22,
+   "unit": "tok/s"
+  },
+  {
+   "name": "decode_tps_max",
+   "value": 20.94,
+   "unit": "tok/s"
+  },
+  {
+   "name": "decode_tps_mean",
+   "value": 20.4,
+   "unit": "tok/s"
+  },
+  {
+   "name": "decode_tps_median",
+   "value": 20.68,
+   "unit": "tok/s",
+   "prompt": "code"
+  },
+  {
+   "name": "decode_tps_median",
+   "value": 20.3,
+   "unit": "tok/s",
+   "prompt": "prose"
+  },
+  {
+   "name": "decode_tps_median",
+   "value": 20.24,
+   "unit": "tok/s",
+   "prompt": "reason"
+  },
+  {
+   "name": "prefill_tps",
+   "value": 283.3,
+   "unit": "tok/s",
+   "depth": 10423
+  },
+  {
+   "name": "sanity_checks_passed",
+   "value": 2,
+   "n": 3
+  }
+ ],
+ "observed_config": null,
+ "items": [
+  {
+   "prompt": "code",
+   "rep": 0,
+   "gen_tok": 700,
+   "decode_tps": 20.94,
+   "draft_n": null,
+   "draft_acc": null,
+   "wall_s": 33.83
+  },
+  {
+   "prompt": "code",
+   "rep": 1,
+   "gen_tok": 700,
+   "decode_tps": 20.42,
+   "draft_n": null,
+   "draft_acc": null,
+   "wall_s": 34.37
+  },
+  {
+   "prompt": "prose",
+   "rep": 0,
+   "gen_tok": 678,
+   "decode_tps": 20.25,
+   "draft_n": null,
+   "draft_acc": null,
+   "wall_s": 33.93
+  },
+  {
+   "prompt": "prose",
+   "rep": 1,
+   "gen_tok": 574,
+   "decode_tps": 20.34,
+   "draft_n": null,
+   "draft_acc": null,
+   "wall_s": 28.34
+  },
+  {
+   "prompt": "reason",
+   "rep": 0,
+   "gen_tok": 541,
+   "decode_tps": 20.26,
+   "draft_n": null,
+   "draft_acc": null,
+   "wall_s": 27.16
+  },
+  {
+   "prompt": "reason",
+   "rep": 1,
+   "gen_tok": 578,
+   "decode_tps": 20.22,
+   "draft_n": null,
+   "draft_acc": null,
+   "wall_s": 28.65
+  },
+  {
+   "check": "What is 17 * 23? Reply with the number only.",
+   "want": "391",
+   "got": "391",
+   "ok": true
+  },
+  {
+   "check": "What is the capital of Australia? One word.",
+   "want": "canberra",
+   "got": "Canberra",
+   "ok": true
+  },
+  {
+   "check": "Reverse the string 'lattice'. Reply with the result only.",
+   "want": "ecittal",
+   "got": "",
+   "ok": false
+  }
+ ],
+ "notes": "A/B Vulkan +#32740: no change vs Vulkan master.",
+ "source": {
+  "path": "results/speed-apex-i-quality-fa-vk-pr32740.json",
+  "format": "speed",
+  "sha256": "341535b98705f018e57b5672cb00f431c81e92682f84be3a776fb54a4be18387",
+  "rule": "results/speed-apex-i-quality-fa-vk-pr32740.json"
+ }
+}

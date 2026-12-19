@@ -1,0 +1,4092 @@
+{
+ "inkling2-mini/b12600-ggml-q8_0": {
+  "id": "inkling2-mini/b12600-ggml-q8_0",
+  "hardware": "evo-x2",
+  "evidence": [
+   "archive/inkling-configs-2026-11-26.tar.gz:lab-configs/inkling2-mini.sh",
+   "docs/inkling2-mini.md#Behaviour suite (`bench_suite.py`)",
+   "memory:project_inkling2_speed"
+  ],
+  "model": {
+   "name": "Inkling 2 Mini",
+   "family": "Inkling 2",
+   "arch": "inkling2_loop looped MoE: 24 layers, 128 experts / 8 active, layers 6-17 run 3x per token; layers 5/11/17/23 global attention, rest 1024-token SWA",
+   "repo": "ggml-org/Inkling-2-Mini-GGUF",
+   "quant": "Q8_0",
+   "file": "Inkling-2-Mini-Q8_0.gguf",
+   "mods": [
+    "mmproj-Inkling-2-Mini-Q8_0.gguf vision projector loaded (--mmproj)"
+   ]
+  },
+  "engine": {
+   "name": "llama.cpp",
+   "commit": "29b52d398",
+   "build_number": 12600,
+   "backend": "ROCm",
+   "backend_version": "ROCm 7.2.3",
+   "toolbox": "llama-rocm-7.2.3-inkling2"
+  },
+  "confirmed_by_user": "2026-12-19: Nov-21 runs used KV q8_0/q8_0 and ubatch 512",
+  "notes": "ggml-org Q8_0 (27.8 GB, KLD 0.0030) + vision projector; the first Inkling config on the lab.",
+  "server": {
+   "ctx_size": 131072,
+   "batch": 2048,
+   "ubatch": 512,
+   "cache_k": "q8_0",
+   "cache_v": "q8_0",
+   "flash_attn": true,
+   "threads": 24,
+   "parallel": 1,
+   "load_mode": "none",
+   "sampling": {
+    "temp": 1.0,
+    "top_p": 1.0,
+    "top_k": 0,
+    "min_p": 0.0
+   },
+   "extra_args": "--jinja --threads-batch 24 -ngl 999"
+  },
+  "confidence": "high"
+ },
+ "inkling2-mini/b12600-ggml-iq4nl": {
+  "id": "inkling2-mini/b12600-ggml-iq4nl",
+  "hardware": "evo-x2",
+  "evidence": [
+   "archive/inkling-configs-2026-11-26.tar.gz:lab-configs/inkling2-mini-iq4nl.sh",
+   "memory:project_inkling2_speed"
+  ],
+  "model": {
+   "name": "Inkling 2 Mini",
+   "family": "Inkling 2",
+   "arch": "inkling2_loop looped MoE: 24 layers, 128 experts / 8 active, layers 6-17 run 3x per token; layers 5/11/17/23 global attention, rest 1024-token SWA",
+   "repo": "ggml-org/Inkling-2-Mini-GGUF",
+   "quant": "IQ4_NL",
+   "file": "Inkling-2-Mini-IQ4_NL.gguf",
+   "mods": [
+    "mmproj-Inkling-2-Mini-Q8_0.gguf vision projector loaded (--mmproj)"
+   ]
+  },
+  "engine": {
+   "name": "llama.cpp",
+   "commit": "29b52d398",
+   "build_number": 12600,
+   "backend": "ROCm",
+   "backend_version": "ROCm 7.2.3",
+   "toolbox": "llama-rocm-7.2.3-inkling2"
+  },
+  "confirmed_by_user": "2026-12-19: Nov-21 runs used KV q8_0/q8_0 and ubatch 512",
+  "notes": "ggml-org IQ4_NL (17.6 GB, KLD 0.0095) + vision projector.",
+  "server": {
+   "ctx_size": 131072,
+   "batch": 2048,
+   "ubatch": 512,
+   "cache_k": "q8_0",
+   "cache_v": "q8_0",
+   "flash_attn": true,
+   "threads": 24,
+   "parallel": 1,
+   "load_mode": "none",
+   "sampling": {
+    "temp": 1.0,
+    "top_p": 1.0,
+    "top_k": 0,
+    "min_p": 0.0
+   },
+   "extra_args": "--jinja --threads-batch 24 -ngl 999"
+  },
+  "confidence": "high"
+ },
+ "inkling2-mini/b12600-apex-i-compact": {
+  "id": "inkling2-mini/b12600-apex-i-compact",
+  "hardware": "evo-x2",
+  "evidence": [
+   "archive/inkling-configs-2026-11-26.tar.gz:lab-configs/inkling2-mini-apex-compact.sh",
+   "memory:project_inkling2_speed"
+  ],
+  "model": {
+   "name": "Inkling 2 Mini",
+   "family": "Inkling 2",
+   "arch": "inkling2_loop looped MoE: 24 layers, 128 experts / 8 active, layers 6-17 run 3x per token; layers 5/11/17/23 global attention, rest 1024-token SWA",
+   "repo": "mudler/Inkling-2-Mini-APEX-GGUF",
+   "quant": "APEX-I-Compact",
+   "file": "Inkling-2-Mini-APEX-I-Compact.gguf"
+  },
+  "engine": {
+   "name": "llama.cpp",
+   "commit": "29b52d398",
+   "build_number": 12600,
+   "backend": "ROCm",
+   "backend_version": "ROCm 7.2.3",
+   "toolbox": "llama-rocm-7.2.3-inkling2"
+  },
+  "confirmed_by_user": "2026-12-19: Nov-21 runs used KV q8_0/q8_0 and ubatch 512",
+  "notes": "mudler APEX-I-Compact (14.1 GB, KLD 0.0245), text only.",
+  "server": {
+   "ctx_size": 131072,
+   "batch": 2048,
+   "ubatch": 512,
+   "cache_k": "q8_0",
+   "cache_v": "q8_0",
+   "flash_attn": true,
+   "threads": 24,
+   "parallel": 1,
+   "load_mode": "none",
+   "sampling": {
+    "temp": 1.0,
+    "top_p": 1.0,
+    "top_k": 0,
+    "min_p": 0.0
+   },
+   "extra_args": "--jinja --threads-batch 24 -ngl 999"
+  },
+  "confidence": "high"
+ },
+ "inkling2-mini/b12600-apexq": {
+  "id": "inkling2-mini/b12600-apexq",
+  "hardware": "evo-x2",
+  "evidence": [
+   "run_fa_ab.sh",
+   "docs/inkling2-mini.md#Attention PRs #32740 / #32752 (2026-11-22): ROCm + #32740 is the default",
+   "archive/inkling-configs-2026-11-26.tar.gz:lab-configs/inkling2-mini-apex-quality.sh",
+   "observed:results/lab-contrib/inkling2-fa/tg-depth-master.json"
+  ],
+  "model": {
+   "name": "Inkling 2 Mini",
+   "family": "Inkling 2",
+   "arch": "inkling2_loop looped MoE: 24 layers, 128 experts / 8 active, layers 6-17 run 3x per token; layers 5/11/17/23 global attention, rest 1024-token SWA",
+   "repo": "mudler/Inkling-2-Mini-APEX-GGUF",
+   "quant": "APEX-I-Quality",
+   "file": "Inkling-2-Mini-APEX-I-Quality.gguf",
+   "sha256": "b0c7689b9b37fc9cc2ed385b488aeb63b73abec25f9debf6fe5aeac31043ecfc",
+   "size_gib": 18.68
+  },
+  "engine": {
+   "name": "llama.cpp",
+   "commit": "29b52d398",
+   "build_number": 12600,
+   "backend": "ROCm",
+   "backend_version": "ROCm 7.2.3",
+   "toolbox": "llama-rocm-7.2.3-inkling2"
+  },
+  "confirmed_by_user": "2026-12-19: Nov-21 runs used KV q8_0/q8_0 and ubatch 512",
+  "notes": "APEX-I-Quality on the b12600 toolbox: the baseline of the attention-PR A/B (run_fa_ab.sh names these files as the b12600 baseline). Text only.",
+  "server": {
+   "ctx_size": 131072,
+   "batch": 2048,
+   "ubatch": 512,
+   "cache_k": "q8_0",
+   "cache_v": "q8_0",
+   "flash_attn": true,
+   "threads": 24,
+   "parallel": 1,
+   "load_mode": "none",
+   "sampling": {
+    "temp": 1.0,
+    "top_p": 1.0,
+    "top_k": 0,
+    "min_p": 0.0
+   },
+   "extra_args": "--jinja --threads-batch 24 -ngl 999"
+  },
+  "confidence": "high"
+ },
+ "inkling2-mini/unsloth-b12588-udq8-nodraft": {
+  "id": "inkling2-mini/unsloth-b12588-udq8-nodraft",
+  "hardware": "evo-x2",
+  "evidence": [
+   "archive/inkling-configs-2026-11-26.tar.gz:lab-configs/inkling2-mini-unsloth.sh",
+   "memory:project_inkling2_speed"
+  ],
+  "model": {
+   "name": "Inkling 2 Mini",
+   "family": "Inkling 2",
+   "arch": "inkling2 (unsloth fork naming of the looped MoE; same model)",
+   "repo": "unsloth/Inkling-2-Mini-GGUF",
+   "quant": "UD-Q8_K_XL",
+   "file": "Inkling-2-Mini-UD-Q8_K_XL.gguf",
+   "mods": [
+    "mmproj-BF16.gguf vision projector loaded (--mmproj)"
+   ]
+  },
+  "engine": {
+   "name": "llama.cpp (unsloth fork, prebuilt release)",
+   "build_tag": "b12588-mix-c0c3de8",
+   "backend": "ROCm",
+   "toolbox": "llama-rocm-7.2.3-inkling2"
+  },
+  "confirmed_by_user": "2026-12-19: Nov-21 runs used KV q8_0/q8_0 and ubatch 512",
+  "notes": "Control for the DSpark test: same fork build, no drafter.",
+  "server": {
+   "ctx_size": 131072,
+   "batch": 2048,
+   "ubatch": 512,
+   "cache_k": "q8_0",
+   "cache_v": "q8_0",
+   "flash_attn": true,
+   "threads": 24,
+   "parallel": 1,
+   "load_mode": "none",
+   "sampling": {
+    "temp": 1.0,
+    "top_p": 1.0,
+    "top_k": 0,
+    "min_p": 0.0
+   },
+   "extra_args": "--jinja --threads-batch 24 -ngl 999"
+  },
+  "confidence": "high"
+ },
+ "inkling2-mini/unsloth-b12588-udq8-dspark3": {
+  "id": "inkling2-mini/unsloth-b12588-udq8-dspark3",
+  "hardware": "evo-x2",
+  "evidence": [
+   "archive/inkling-configs-2026-11-26.tar.gz:lab-configs/inkling2-mini-dspark.sh",
+   "memory:project_inkling2_speed"
+  ],
+  "model": {
+   "name": "Inkling 2 Mini",
+   "family": "Inkling 2",
+   "arch": "inkling2 (unsloth fork naming of the looped MoE; same model)",
+   "repo": "unsloth/Inkling-2-Mini-GGUF",
+   "quant": "UD-Q8_K_XL",
+   "file": "Inkling-2-Mini-UD-Q8_K_XL.gguf",
+   "mods": [
+    "mmproj-BF16.gguf vision projector loaded (--mmproj)"
+   ]
+  },
+  "engine": {
+   "name": "llama.cpp (unsloth fork, prebuilt release)",
+   "build_tag": "b12588-mix-c0c3de8",
+   "backend": "ROCm",
+   "toolbox": "llama-rocm-7.2.3-inkling2"
+  },
+  "confirmed_by_user": "2026-12-19: Nov-21 runs used KV q8_0/q8_0 and ubatch 512",
+  "notes": "unsloth DSpark block drafter, n_max 3. Accepted ~40% at temp 1.0 and was slower than no-draft.",
+  "server": {
+   "ctx_size": 131072,
+   "batch": 2048,
+   "ubatch": 512,
+   "cache_k": "q8_0",
+   "cache_v": "q8_0",
+   "flash_attn": true,
+   "threads": 24,
+   "parallel": 1,
+   "load_mode": "none",
+   "sampling": {
+    "temp": 1.0,
+    "top_p": 1.0,
+    "top_k": 0,
+    "min_p": 0.0
+   },
+   "extra_args": "--jinja --threads-batch 24 -ngl 999 -ngld 99",
+   "spec": {
+    "type": "draft-dspark",
+    "n_max": 3,
+    "drafter": "unsloth/Inkling-2-Mini-GGUF dspark-Inkling-2-Mini-Q8_0.gguf"
+   }
+  },
+  "confidence": "high"
+ },
+ "inkling2-mini/unsloth-b12588-udq4-nodraft": {
+  "id": "inkling2-mini/unsloth-b12588-udq4-nodraft",
+  "hardware": "evo-x2",
+  "evidence": [
+   "archive/inkling-configs-2026-11-26.tar.gz:lab-configs/inkling2-mini-ud-q4-nodraft.sh",
+   "memory:project_inkling2_speed"
+  ],
+  "model": {
+   "name": "Inkling 2 Mini",
+   "family": "Inkling 2",
+   "arch": "inkling2 (unsloth fork naming of the looped MoE; same model)",
+   "repo": "unsloth/Inkling-2-Mini-GGUF",
+   "quant": "UD-Q4_K_XL",
+   "file": "Inkling-2-Mini-UD-Q4_K_XL.gguf",
+   "mods": [
+    "mmproj-BF16.gguf vision projector loaded (--mmproj)"
+   ]
+  },
+  "engine": {
+   "name": "llama.cpp (unsloth fork, prebuilt release)",
+   "build_tag": "b12588-mix-c0c3de8",
+   "backend": "ROCm",
+   "toolbox": "llama-rocm-7.2.3-inkling2"
+  },
+  "confirmed_by_user": "2026-12-19: Nov-21 runs used KV q8_0/q8_0 and ubatch 512",
+  "notes": "Control for the DSpark test: same fork build, no drafter.",
+  "server": {
+   "ctx_size": 131072,
+   "batch": 2048,
+   "ubatch": 512,
+   "cache_k": "q8_0",
+   "cache_v": "q8_0",
+   "flash_attn": true,
+   "threads": 24,
+   "parallel": 1,
+   "load_mode": "none",
+   "sampling": {
+    "temp": 1.0,
+    "top_p": 1.0,
+    "top_k": 0,
+    "min_p": 0.0
+   },
+   "extra_args": "--jinja --threads-batch 24 -ngl 999"
+  },
+  "confidence": "high"
+ },
+ "inkling2-mini/unsloth-b12588-udq4-dspark3": {
+  "id": "inkling2-mini/unsloth-b12588-udq4-dspark3",
+  "hardware": "evo-x2",
+  "evidence": [
+   "archive/inkling-configs-2026-11-26.tar.gz:lab-configs/inkling2-mini-ud-q4-dspark.sh",
+   "memory:project_inkling2_speed"
+  ],
+  "model": {
+   "name": "Inkling 2 Mini",
+   "family": "Inkling 2",
+   "arch": "inkling2 (unsloth fork naming of the looped MoE; same model)",
+   "repo": "unsloth/Inkling-2-Mini-GGUF",
+   "quant": "UD-Q4_K_XL",
+   "file": "Inkling-2-Mini-UD-Q4_K_XL.gguf",
+   "mods": [
+    "mmproj-BF16.gguf vision projector loaded (--mmproj)"
+   ]
+  },
+  "engine": {
+   "name": "llama.cpp (unsloth fork, prebuilt release)",
+   "build_tag": "b12588-mix-c0c3de8",
+   "backend": "ROCm",
+   "toolbox": "llama-rocm-7.2.3-inkling2"
+  },
+  "confirmed_by_user": "2026-12-19: Nov-21 runs used KV q8_0/q8_0 and ubatch 512",
+  "notes": "unsloth DSpark block drafter, n_max 3. Slower than no-draft.",
+  "server": {
+   "ctx_size": 131072,
+   "batch": 2048,
+   "ubatch": 512,
+   "cache_k": "q8_0",
+   "cache_v": "q8_0",
+   "flash_attn": true,
+   "threads": 24,
+   "parallel": 1,
+   "load_mode": "none",
+   "sampling": {
+    "temp": 1.0,
+    "top_p": 1.0,
+    "top_k": 0,
+    "min_p": 0.0
+   },
+   "extra_args": "--jinja --threads-batch 24 -ngl 999 -ngld 99",
+   "spec": {
+    "type": "draft-dspark",
+    "n_max": 3,
+    "drafter": "unsloth/Inkling-2-Mini-GGUF dspark-Inkling-2-Mini-Q8_0.gguf"
+   }
+  },
+  "confidence": "high"
+ },
+ "inkling2-mini/apexq-fa-master-srv-ub512-q8_0": {
+  "id": "inkling2-mini/apexq-fa-master-srv-ub512-q8_0",
+  "hardware": "evo-x2",
+  "evidence": [
+   "archive/inkling-configs-2026-11-26.tar.gz:lab-configs/inkling2-mini-apex-quality-fa-master.sh",
+   "results/fa-ab-run.log",
+   "run_fa_ab.sh"
+  ],
+  "model": {
+   "name": "Inkling 2 Mini",
+   "family": "Inkling 2",
+   "arch": "inkling2_loop looped MoE: 24 layers, 128 experts / 8 active, layers 6-17 run 3x per token; layers 5/11/17/23 global attention, rest 1024-token SWA",
+   "repo": "mudler/Inkling-2-Mini-APEX-GGUF",
+   "quant": "APEX-I-Quality",
+   "file": "Inkling-2-Mini-APEX-I-Quality.gguf",
+   "sha256": "b0c7689b9b37fc9cc2ed385b488aeb63b73abec25f9debf6fe5aeac31043ecfc",
+   "size_gib": 18.68
+  },
+  "engine": {
+   "name": "llama.cpp",
+   "commit": "cbb1c1c50",
+   "build_number": 12625,
+   "build_tag": "/opt/variants/master",
+   "backend": "ROCm",
+   "backend_version": "ROCm 7.2.3",
+   "toolbox": "llama-rocm-7.2.3-inkling2-fa"
+  },
+  "notes": "Attention-PR A/B, plain master arm.",
+  "confidence": "high",
+  "server": {
+   "ctx_size": 131072,
+   "batch": 2048,
+   "ubatch": 512,
+   "cache_k": "q8_0",
+   "cache_v": "q8_0",
+   "flash_attn": true,
+   "threads": 24,
+   "parallel": 1,
+   "load_mode": "none",
+   "sampling": {
+    "temp": 1.0,
+    "top_p": 1.0,
+    "top_k": 0,
+    "min_p": 0.0
+   },
+   "extra_args": "--jinja --threads-batch 24 -ngl 999"
+  }
+ },
+ "inkling2-mini/apexq-fa-pr32752-srv-ub512-q8_0": {
+  "id": "inkling2-mini/apexq-fa-pr32752-srv-ub512-q8_0",
+  "hardware": "evo-x2",
+  "evidence": [
+   "archive/inkling-configs-2026-11-26.tar.gz:lab-configs/inkling2-mini-apex-quality-fa-pr32752.sh",
+   "results/fa-ab-speed.log"
+  ],
+  "model": {
+   "name": "Inkling 2 Mini",
+   "family": "Inkling 2",
+   "arch": "inkling2_loop looped MoE: 24 layers, 128 experts / 8 active, layers 6-17 run 3x per token; layers 5/11/17/23 global attention, rest 1024-token SWA",
+   "repo": "mudler/Inkling-2-Mini-APEX-GGUF",
+   "quant": "APEX-I-Quality",
+   "file": "Inkling-2-Mini-APEX-I-Quality.gguf",
+   "sha256": "b0c7689b9b37fc9cc2ed385b488aeb63b73abec25f9debf6fe5aeac31043ecfc",
+   "size_gib": 18.68
+  },
+  "engine": {
+   "name": "llama.cpp",
+   "commit": "74cc9a52c",
+   "base_commit": "cbb1c1c50",
+   "prs": [
+    32752
+   ],
+   "build_tag": "/opt/variants/pr32752",
+   "backend": "ROCm",
+   "backend_version": "ROCm 7.2.3",
+   "toolbox": "llama-rocm-7.2.3-inkling2-fa"
+  },
+  "notes": "Attention-PR A/B, #32752 arm: +6% prefill, decode flat.",
+  "confidence": "high",
+  "server": {
+   "ctx_size": 131072,
+   "batch": 2048,
+   "ubatch": 512,
+   "cache_k": "q8_0",
+   "cache_v": "q8_0",
+   "flash_attn": true,
+   "threads": 24,
+   "parallel": 1,
+   "load_mode": "none",
+   "sampling": {
+    "temp": 1.0,
+    "top_p": 1.0,
+    "top_k": 0,
+    "min_p": 0.0
+   },
+   "extra_args": "--jinja --threads-batch 24 -ngl 999"
+  }
+ },
+ "inkling2-mini/apexq-fa-pr32740-srv-ub512-q8_0": {
+  "id": "inkling2-mini/apexq-fa-pr32740-srv-ub512-q8_0",
+  "hardware": "evo-x2",
+  "evidence": [
+   "archive/inkling-configs-2026-11-26.tar.gz:lab-configs/inkling2-mini-apex-quality-fa-pr32740.sh",
+   "results/fa-ab-speed.log",
+   "results/ab-tuned-2026-11-22.log"
+  ],
+  "model": {
+   "name": "Inkling 2 Mini",
+   "family": "Inkling 2",
+   "arch": "inkling2_loop looped MoE: 24 layers, 128 experts / 8 active, layers 6-17 run 3x per token; layers 5/11/17/23 global attention, rest 1024-token SWA",
+   "repo": "mudler/Inkling-2-Mini-APEX-GGUF",
+   "quant": "APEX-I-Quality",
+   "file": "Inkling-2-Mini-APEX-I-Quality.gguf",
+   "sha256": "b0c7689b9b37fc9cc2ed385b488aeb63b73abec25f9debf6fe5aeac31043ecfc",
+   "size_gib": 18.68
+  },
+  "engine": {
+   "name": "llama.cpp",
+   "commit": "27d0e46b8",
+   "base_commit": "cbb1c1c50",
+   "prs": [
+    32740
+   ],
+   "build_number": 12629,
+   "build_tag": "/opt/variants/pr32740",
+   "backend": "ROCm",
+   "backend_version": "ROCm 7.2.3",
+   "toolbox": "llama-rocm-7.2.3-inkling2-fa"
+  },
+  "notes": "Default Inkling server 2026-11-22 before the KV sweep: #32740 build, ub 512, q8_0 KV.",
+  "server": {
+   "ctx_size": 131072,
+   "batch": 2048,
+   "flash_attn": true,
+   "threads": 24,
+   "parallel": 1,
+   "load_mode": "none",
+   "sampling": {
+    "temp": 1.0,
+    "top_p": 1.0,
+    "top_k": 0,
+    "min_p": 0.0
+   },
+   "extra_args": "--jinja --threads-batch 24 -ngl 999",
+   "ubatch": 512,
+   "cache_k": "q8_0",
+   "cache_v": "q8_0"
+  },
+  "confidence": "high"
+ },
+ "inkling2-mini/apexq-fa-pr32740-srv-ub768-q8_0": {
+  "id": "inkling2-mini/apexq-fa-pr32740-srv-ub768-q8_0",
+  "hardware": "evo-x2",
+  "evidence": [
+   "results/ub-kv-sweep-2026-11-22.log",
+   "memory:project_inkling_ubatch_kv_sweep"
+  ],
+  "model": {
+   "name": "Inkling 2 Mini",
+   "family": "Inkling 2",
+   "arch": "inkling2_loop looped MoE: 24 layers, 128 experts / 8 active, layers 6-17 run 3x per token; layers 5/11/17/23 global attention, rest 1024-token SWA",
+   "repo": "mudler/Inkling-2-Mini-APEX-GGUF",
+   "quant": "APEX-I-Quality",
+   "file": "Inkling-2-Mini-APEX-I-Quality.gguf",
+   "sha256": "b0c7689b9b37fc9cc2ed385b488aeb63b73abec25f9debf6fe5aeac31043ecfc",
+   "size_gib": 18.68
+  },
+  "engine": {
+   "name": "llama.cpp",
+   "commit": "27d0e46b8",
+   "base_commit": "cbb1c1c50",
+   "prs": [
+    32740
+   ],
+   "build_number": 12629,
+   "build_tag": "/opt/variants/pr32740",
+   "backend": "ROCm",
+   "backend_version": "ROCm 7.2.3",
+   "toolbox": "llama-rocm-7.2.3-inkling2-fa"
+  },
+  "notes": "master cbb1c1c50 + PR #32740 (compact rel-pos bias in FLASH_ATTN_EXT) at PR head ff91e4f84d. llama-server on PATH in this toolbox.",
+  "server": {
+   "ctx_size": 131072,
+   "batch": 2048,
+   "flash_attn": true,
+   "threads": 24,
+   "parallel": 1,
+   "load_mode": "none",
+   "sampling": {
+    "temp": 1.0,
+    "top_p": 1.0,
+    "top_k": 0,
+    "min_p": 0.0
+   },
+   "extra_args": "--jinja --threads-batch 24 -ngl 999",
+   "ubatch": 768,
+   "cache_k": "q8_0",
+   "cache_v": "q8_0"
+  },
+  "confidence": "high"
+ },
+ "inkling2-mini/apexq-fa-pr32740-srv-ub1024-q8_0": {
+  "id": "inkling2-mini/apexq-fa-pr32740-srv-ub1024-q8_0",
+  "hardware": "evo-x2",
+  "evidence": [
+   "results/ub-kv-sweep-2026-11-22.log",
+   "memory:project_inkling_ubatch_kv_sweep"
+  ],
+  "model": {
+   "name": "Inkling 2 Mini",
+   "family": "Inkling 2",
+   "arch": "inkling2_loop looped MoE: 24 layers, 128 experts / 8 active, layers 6-17 run 3x per token; layers 5/11/17/23 global attention, rest 1024-token SWA",
+   "repo": "mudler/Inkling-2-Mini-APEX-GGUF",
+   "quant": "APEX-I-Quality",
+   "file": "Inkling-2-Mini-APEX-I-Quality.gguf",
+   "sha256": "b0c7689b9b37fc9cc2ed385b488aeb63b73abec25f9debf6fe5aeac31043ecfc",
+   "size_gib": 18.68
+  },
+  "engine": {
+   "name": "llama.cpp",
+   "commit": "27d0e46b8",
+   "base_commit": "cbb1c1c50",
+   "prs": [
+    32740
+   ],
+   "build_number": 12629,
+   "build_tag": "/opt/variants/pr32740",
+   "backend": "ROCm",
+   "backend_version": "ROCm 7.2.3",
+   "toolbox": "llama-rocm-7.2.3-inkling2-fa"
+  },
+  "notes": "master cbb1c1c50 + PR #32740 (compact rel-pos bias in FLASH_ATTN_EXT) at PR head ff91e4f84d. llama-server on PATH in this toolbox.",
+  "server": {
+   "ctx_size": 131072,
+   "batch": 2048,
+   "flash_attn": true,
+   "threads": 24,
+   "parallel": 1,
+   "load_mode": "none",
+   "sampling": {
+    "temp": 1.0,
+    "top_p": 1.0,
+    "top_k": 0,
+    "min_p": 0.0
+   },
+   "extra_args": "--jinja --threads-batch 24 -ngl 999",
+   "ubatch": 1024,
+   "cache_k": "q8_0",
+   "cache_v": "q8_0"
+  },
+  "confidence": "high"
+ },
+ "inkling2-mini/apexq-fa-pr32740-srv-ub1536-q8_0": {
+  "id": "inkling2-mini/apexq-fa-pr32740-srv-ub1536-q8_0",
+  "hardware": "evo-x2",
+  "evidence": [
+   "results/ub-kv-sweep-2026-11-22.log",
+   "memory:project_inkling_ubatch_kv_sweep"
+  ],
+  "model": {
+   "name": "Inkling 2 Mini",
+   "family": "Inkling 2",
+   "arch": "inkling2_loop looped MoE: 24 layers, 128 experts / 8 active, layers 6-17 run 3x per token; layers 5/11/17/23 global attention, rest 1024-token SWA",
+   "repo": "mudler/Inkling-2-Mini-APEX-GGUF",
+   "quant": "APEX-I-Quality",
+   "file": "Inkling-2-Mini-APEX-I-Quality.gguf",
+   "sha256": "b0c7689b9b37fc9cc2ed385b488aeb63b73abec25f9debf6fe5aeac31043ecfc",
+   "size_gib": 18.68
+  },
+  "engine": {
+   "name": "llama.cpp",
+   "commit": "27d0e46b8",
+   "base_commit": "cbb1c1c50",
+   "prs": [
+    32740
+   ],
+   "build_number": 12629,
+   "build_tag": "/opt/variants/pr32740",
+   "backend": "ROCm",
+   "backend_version": "ROCm 7.2.3",
+   "toolbox": "llama-rocm-7.2.3-inkling2-fa"
+  },
+  "notes": "master cbb1c1c50 + PR #32740 (compact rel-pos bias in FLASH_ATTN_EXT) at PR head ff91e4f84d. llama-server on PATH in this toolbox.",
+  "server": {
+   "ctx_size": 131072,
+   "batch": 2048,
+   "flash_attn": true,
+   "threads": 24,
+   "parallel": 1,
+   "load_mode": "none",
+   "sampling": {
+    "temp": 1.0,
+    "top_p": 1.0,
+    "top_k": 0,
+    "min_p": 0.0
+   },
+   "extra_args": "--jinja --threads-batch 24 -ngl 999",
+   "ubatch": 1536,
+   "cache_k": "q8_0",
+   "cache_v": "q8_0"
+  },
+  "confidence": "high"
+ },
+ "inkling2-mini/apexq-fa-pr32740-srv-ub2048-q8_0": {
+  "id": "inkling2-mini/apexq-fa-pr32740-srv-ub2048-q8_0",
+  "hardware": "evo-x2",
+  "evidence": [
+   "results/ub-kv-sweep-2026-11-22.log",
+   "memory:project_inkling_ubatch_kv_sweep"
+  ],
+  "model": {
+   "name": "Inkling 2 Mini",
+   "family": "Inkling 2",
+   "arch": "inkling2_loop looped MoE: 24 layers, 128 experts / 8 active, layers 6-17 run 3x per token; layers 5/11/17/23 global attention, rest 1024-token SWA",
+   "repo": "mudler/Inkling-2-Mini-APEX-GGUF",
+   "quant": "APEX-I-Quality",
+   "file": "Inkling-2-Mini-APEX-I-Quality.gguf",
+   "sha256": "b0c7689b9b37fc9cc2ed385b488aeb63b73abec25f9debf6fe5aeac31043ecfc",
+   "size_gib": 18.68
+  },
+  "engine": {
+   "name": "llama.cpp",
+   "commit": "27d0e46b8",
+   "base_commit": "cbb1c1c50",
+   "prs": [
+    32740
+   ],
+   "build_number": 12629,
+   "build_tag": "/opt/variants/pr32740",
+   "backend": "ROCm",
+   "backend_version": "ROCm 7.2.3",
+   "toolbox": "llama-rocm-7.2.3-inkling2-fa"
+  },
+  "notes": "master cbb1c1c50 + PR #32740 (compact rel-pos bias in FLASH_ATTN_EXT) at PR head ff91e4f84d. llama-server on PATH in this toolbox.",
+  "server": {
+   "ctx_size": 131072,
+   "batch": 2048,
+   "flash_attn": true,
+   "threads": 24,
+   "parallel": 1,
+   "load_mode": "none",
+   "sampling": {
+    "temp": 1.0,
+    "top_p": 1.0,
+    "top_k": 0,
+    "min_p": 0.0
+   },
+   "extra_args": "--jinja --threads-batch 24 -ngl 999",
+   "ubatch": 2048,
+   "cache_k": "q8_0",
+   "cache_v": "q8_0"
+  },
+  "confidence": "high"
+ },
+ "inkling2-mini/apexq-fa-pr32740-srv-ub512-f16": {
+  "id": "inkling2-mini/apexq-fa-pr32740-srv-ub512-f16",
+  "hardware": "evo-x2",
+  "evidence": [
+   "results/ub-kv-sweep-2026-11-22.log",
+   "memory:project_inkling_ubatch_kv_sweep"
+  ],
+  "model": {
+   "name": "Inkling 2 Mini",
+   "family": "Inkling 2",
+   "arch": "inkling2_loop looped MoE: 24 layers, 128 experts / 8 active, layers 6-17 run 3x per token; layers 5/11/17/23 global attention, rest 1024-token SWA",
+   "repo": "mudler/Inkling-2-Mini-APEX-GGUF",
+   "quant": "APEX-I-Quality",
+   "file": "Inkling-2-Mini-APEX-I-Quality.gguf",
+   "sha256": "b0c7689b9b37fc9cc2ed385b488aeb63b73abec25f9debf6fe5aeac31043ecfc",
+   "size_gib": 18.68
+  },
+  "engine": {
+   "name": "llama.cpp",
+   "commit": "27d0e46b8",
+   "base_commit": "cbb1c1c50",
+   "prs": [
+    32740
+   ],
+   "build_number": 12629,
+   "build_tag": "/opt/variants/pr32740",
+   "backend": "ROCm",
+   "backend_version": "ROCm 7.2.3",
+   "toolbox": "llama-rocm-7.2.3-inkling2-fa"
+  },
+  "notes": "Sweep winner, made the default config on 2026-11-22.",
+  "server": {
+   "ctx_size": 131072,
+   "batch": 2048,
+   "flash_attn": true,
+   "threads": 24,
+   "parallel": 1,
+   "load_mode": "none",
+   "sampling": {
+    "temp": 1.0,
+    "top_p": 1.0,
+    "top_k": 0,
+    "min_p": 0.0
+   },
+   "extra_args": "--jinja --threads-batch 24 -ngl 999",
+   "ubatch": 512,
+   "cache_k": "f16",
+   "cache_v": "f16"
+  },
+  "confidence": "high"
+ },
+ "inkling2-mini/apexq-fa-pr32740-srv-ub768-f16": {
+  "id": "inkling2-mini/apexq-fa-pr32740-srv-ub768-f16",
+  "hardware": "evo-x2",
+  "evidence": [
+   "results/ub-kv-sweep-2026-11-22.log",
+   "memory:project_inkling_ubatch_kv_sweep"
+  ],
+  "model": {
+   "name": "Inkling 2 Mini",
+   "family": "Inkling 2",
+   "arch": "inkling2_loop looped MoE: 24 layers, 128 experts / 8 active, layers 6-17 run 3x per token; layers 5/11/17/23 global attention, rest 1024-token SWA",
+   "repo": "mudler/Inkling-2-Mini-APEX-GGUF",
+   "quant": "APEX-I-Quality",
+   "file": "Inkling-2-Mini-APEX-I-Quality.gguf",
+   "sha256": "b0c7689b9b37fc9cc2ed385b488aeb63b73abec25f9debf6fe5aeac31043ecfc",
+   "size_gib": 18.68
+  },
+  "engine": {
+   "name": "llama.cpp",
+   "commit": "27d0e46b8",
+   "base_commit": "cbb1c1c50",
+   "prs": [
+    32740
+   ],
+   "build_number": 12629,
+   "build_tag": "/opt/variants/pr32740",
+   "backend": "ROCm",
+   "backend_version": "ROCm 7.2.3",
+   "toolbox": "llama-rocm-7.2.3-inkling2-fa"
+  },
+  "notes": "master cbb1c1c50 + PR #32740 (compact rel-pos bias in FLASH_ATTN_EXT) at PR head ff91e4f84d. llama-server on PATH in this toolbox.",
+  "server": {
+   "ctx_size": 131072,
+   "batch": 2048,
+   "flash_attn": true,
+   "threads": 24,
+   "parallel": 1,
+   "load_mode": "none",
+   "sampling": {
+    "temp": 1.0,
+    "top_p": 1.0,
+    "top_k": 0,
+    "min_p": 0.0
+   },
+   "extra_args": "--jinja --threads-batch 24 -ngl 999",
+   "ubatch": 768,
+   "cache_k": "f16",
+   "cache_v": "f16"
+  },
+  "confidence": "high"
+ },
+ "inkling2-mini/apexq-fa-pr32740-srv-ub1024-f16": {
+  "id": "inkling2-mini/apexq-fa-pr32740-srv-ub1024-f16",
+  "hardware": "evo-x2",
+  "evidence": [
+   "results/ub-kv-sweep-2026-11-22.log",
+   "memory:project_inkling_ubatch_kv_sweep"
+  ],
+  "model": {
+   "name": "Inkling 2 Mini",
+   "family": "Inkling 2",
+   "arch": "inkling2_loop looped MoE: 24 layers, 128 experts / 8 active, layers 6-17 run 3x per token; layers 5/11/17/23 global attention, rest 1024-token SWA",
+   "repo": "mudler/Inkling-2-Mini-APEX-GGUF",
+   "quant": "APEX-I-Quality",
+   "file": "Inkling-2-Mini-APEX-I-Quality.gguf",
+   "sha256": "b0c7689b9b37fc9cc2ed385b488aeb63b73abec25f9debf6fe5aeac31043ecfc",
+   "size_gib": 18.68
+  },
+  "engine": {
+   "name": "llama.cpp",
+   "commit": "27d0e46b8",
+   "base_commit": "cbb1c1c50",
+   "prs": [
+    32740
+   ],
+   "build_number": 12629,
+   "build_tag": "/opt/variants/pr32740",
+   "backend": "ROCm",
+   "backend_version": "ROCm 7.2.3",
+   "toolbox": "llama-rocm-7.2.3-inkling2-fa"
+  },
+  "notes": "master cbb1c1c50 + PR #32740 (compact rel-pos bias in FLASH_ATTN_EXT) at PR head ff91e4f84d. llama-server on PATH in this toolbox.",
+  "server": {
+   "ctx_size": 131072,
+   "batch": 2048,
+   "flash_attn": true,
+   "threads": 24,
+   "parallel": 1,
+   "load_mode": "none",
+   "sampling": {
+    "temp": 1.0,
+    "top_p": 1.0,
+    "top_k": 0,
+    "min_p": 0.0
+   },
+   "extra_args": "--jinja --threads-batch 24 -ngl 999",
+   "ubatch": 1024,
+   "cache_k": "f16",
+   "cache_v": "f16"
+  },
+  "confidence": "high"
+ },
+ "inkling2-mini/apexq-fa-pr32740-srv-ub1536-f16": {
+  "id": "inkling2-mini/apexq-fa-pr32740-srv-ub1536-f16",
+  "hardware": "evo-x2",
+  "evidence": [
+   "results/ub-kv-sweep-2026-11-22.log",
+   "memory:project_inkling_ubatch_kv_sweep"
+  ],
+  "model": {
+   "name": "Inkling 2 Mini",
+   "family": "Inkling 2",
+   "arch": "inkling2_loop looped MoE: 24 layers, 128 experts / 8 active, layers 6-17 run 3x per token; layers 5/11/17/23 global attention, rest 1024-token SWA",
+   "repo": "mudler/Inkling-2-Mini-APEX-GGUF",
+   "quant": "APEX-I-Quality",
+   "file": "Inkling-2-Mini-APEX-I-Quality.gguf",
+   "sha256": "b0c7689b9b37fc9cc2ed385b488aeb63b73abec25f9debf6fe5aeac31043ecfc",
+   "size_gib": 18.68
+  },
+  "engine": {
+   "name": "llama.cpp",
+   "commit": "27d0e46b8",
+   "base_commit": "cbb1c1c50",
+   "prs": [
+    32740
+   ],
+   "build_number": 12629,
+   "build_tag": "/opt/variants/pr32740",
+   "backend": "ROCm",
+   "backend_version": "ROCm 7.2.3",
+   "toolbox": "llama-rocm-7.2.3-inkling2-fa"
+  },
+  "notes": "master cbb1c1c50 + PR #32740 (compact rel-pos bias in FLASH_ATTN_EXT) at PR head ff91e4f84d. llama-server on PATH in this toolbox.",
+  "server": {
+   "ctx_size": 131072,
+   "batch": 2048,
+   "flash_attn": true,
+   "threads": 24,
+   "parallel": 1,
+   "load_mode": "none",
+   "sampling": {
+    "temp": 1.0,
+    "top_p": 1.0,
+    "top_k": 0,
+    "min_p": 0.0
+   },
+   "extra_args": "--jinja --threads-batch 24 -ngl 999",
+   "ubatch": 1536,
+   "cache_k": "f16",
+   "cache_v": "f16"
+  },
+  "confidence": "high"
+ },
+ "inkling2-mini/apexq-fa-pr32740-srv-ub2048-f16": {
+  "id": "inkling2-mini/apexq-fa-pr32740-srv-ub2048-f16",
+  "hardware": "evo-x2",
+  "evidence": [
+   "results/ab-tuned-2026-11-22.log",
+   "memory:project_inkling_ubatch_kv_sweep"
+  ],
+  "model": {
+   "name": "Inkling 2 Mini",
+   "family": "Inkling 2",
+   "arch": "inkling2_loop looped MoE: 24 layers, 128 experts / 8 active, layers 6-17 run 3x per token; layers 5/11/17/23 global attention, rest 1024-token SWA",
+   "repo": "mudler/Inkling-2-Mini-APEX-GGUF",
+   "quant": "APEX-I-Quality",
+   "file": "Inkling-2-Mini-APEX-I-Quality.gguf",
+   "sha256": "b0c7689b9b37fc9cc2ed385b488aeb63b73abec25f9debf6fe5aeac31043ecfc",
+   "size_gib": 18.68
+  },
+  "engine": {
+   "name": "llama.cpp",
+   "commit": "27d0e46b8",
+   "base_commit": "cbb1c1c50",
+   "prs": [
+    32740
+   ],
+   "build_number": 12629,
+   "build_tag": "/opt/variants/pr32740",
+   "backend": "ROCm",
+   "backend_version": "ROCm 7.2.3",
+   "toolbox": "llama-rocm-7.2.3-inkling2-fa"
+  },
+  "notes": "The 'tuned' config (Qwen3.8 ROCm-sweep settings ported: ub 2048 + f16 KV); deleted after the sweep.",
+  "server": {
+   "ctx_size": 131072,
+   "batch": 2048,
+   "flash_attn": true,
+   "threads": 24,
+   "parallel": 1,
+   "load_mode": "none",
+   "sampling": {
+    "temp": 1.0,
+    "top_p": 1.0,
+    "top_k": 0,
+    "min_p": 0.0
+   },
+   "extra_args": "--jinja --threads-batch 24 -ngl 999",
+   "ubatch": 2048,
+   "cache_k": "f16",
+   "cache_v": "f16"
+  },
+  "confidence": "high"
+ },
+ "inkling2-mini/apexq-fa-master-bench-q8_0-lm-auto": {
+  "id": "inkling2-mini/apexq-fa-master-bench-q8_0-lm-auto",
+  "hardware": "evo-x2",
+  "evidence": [
+   "observed:results/lab-contrib/inkling2-fa/tg-depth-master.json"
+  ],
+  "model": {
+   "name": "Inkling 2 Mini",
+   "family": "Inkling 2",
+   "arch": "inkling2_loop looped MoE: 24 layers, 128 experts / 8 active, layers 6-17 run 3x per token; layers 5/11/17/23 global attention, rest 1024-token SWA",
+   "repo": "mudler/Inkling-2-Mini-APEX-GGUF",
+   "quant": "APEX-I-Quality",
+   "file": "Inkling-2-Mini-APEX-I-Quality.gguf",
+   "sha256": "b0c7689b9b37fc9cc2ed385b488aeb63b73abec25f9debf6fe5aeac31043ecfc",
+   "size_gib": 18.68
+  },
+  "engine": {
+   "name": "llama.cpp",
+   "commit": "cbb1c1c50",
+   "build_number": 12625,
+   "build_tag": "/opt/variants/master",
+   "backend": "ROCm",
+   "backend_version": "ROCm 7.2.3",
+   "toolbox": "llama-rocm-7.2.3-inkling2-fa"
+  },
+  "notes": "llama-bench tg128 at depth 0/4K/16K (flags as recorded in the JSON).",
+  "confidence": "high",
+  "server": {
+   "batch": 2048,
+   "ubatch": 512,
+   "cache_k": "q8_0",
+   "cache_v": "q8_0",
+   "flash_attn": true,
+   "threads": 16,
+   "load_mode": "auto",
+   "extra_args": "llama-bench -p 0 -n 128 -d 0,4096,16384 -ngl 999"
+  }
+ },
+ "inkling2-mini/apexq-fa-pr32740-bench-q8_0-lm-auto": {
+  "id": "inkling2-mini/apexq-fa-pr32740-bench-q8_0-lm-auto",
+  "hardware": "evo-x2",
+  "evidence": [
+   "observed:results/lab-contrib/inkling2-fa/tg-depth-pr32740.json"
+  ],
+  "model": {
+   "name": "Inkling 2 Mini",
+   "family": "Inkling 2",
+   "arch": "inkling2_loop looped MoE: 24 layers, 128 experts / 8 active, layers 6-17 run 3x per token; layers 5/11/17/23 global attention, rest 1024-token SWA",
+   "repo": "mudler/Inkling-2-Mini-APEX-GGUF",
+   "quant": "APEX-I-Quality",
+   "file": "Inkling-2-Mini-APEX-I-Quality.gguf",
+   "sha256": "b0c7689b9b37fc9cc2ed385b488aeb63b73abec25f9debf6fe5aeac31043ecfc",
+   "size_gib": 18.68
+  },
+  "engine": {
+   "name": "llama.cpp",
+   "commit": "27d0e46b8",
+   "base_commit": "cbb1c1c50",
+   "prs": [
+    32740
+   ],
+   "build_number": 12629,
+   "build_tag": "/opt/variants/pr32740",
+   "backend": "ROCm",
+   "backend_version": "ROCm 7.2.3",
+   "toolbox": "llama-rocm-7.2.3-inkling2-fa"
+  },
+  "notes": "llama-bench tg128 at depth 0/4K/16K: #32740 loses 13% @4K and 23% @16K vs master.",
+  "confidence": "high",
+  "server": {
+   "batch": 2048,
+   "ubatch": 512,
+   "cache_k": "q8_0",
+   "cache_v": "q8_0",
+   "flash_attn": true,
+   "threads": 16,
+   "load_mode": "auto",
+   "extra_args": "llama-bench -p 0 -n 128 -d 0,4096,16384 -ngl 999"
+  }
+ },
+ "inkling2-mini/apexq-fa-pr32740-bench-f16": {
+  "id": "inkling2-mini/apexq-fa-pr32740-bench-f16",
+  "hardware": "evo-x2",
+  "evidence": [
+   "observed:results/lab-contrib/inkling2-next/tg-cur-r1.json",
+   "provenance/lab-contrib/bench/run_next_ab.sh"
+  ],
+  "model": {
+   "name": "Inkling 2 Mini",
+   "family": "Inkling 2",
+   "arch": "inkling2_loop looped MoE: 24 layers, 128 experts / 8 active, layers 6-17 run 3x per token; layers 5/11/17/23 global attention, rest 1024-token SWA",
+   "repo": "mudler/Inkling-2-Mini-APEX-GGUF",
+   "quant": "APEX-I-Quality",
+   "file": "Inkling-2-Mini-APEX-I-Quality.gguf",
+   "sha256": "b0c7689b9b37fc9cc2ed385b488aeb63b73abec25f9debf6fe5aeac31043ecfc",
+   "size_gib": 18.68
+  },
+  "engine": {
+   "name": "llama.cpp",
+   "commit": "27d0e46b8",
+   "base_commit": "cbb1c1c50",
+   "prs": [
+    32740
+   ],
+   "build_number": 12629,
+   "build_tag": "/opt/variants/pr32740",
+   "backend": "ROCm",
+   "backend_version": "ROCm 7.2.3",
+   "toolbox": "llama-rocm-7.2.3-inkling2-fa"
+  },
+  "notes": "'cur' arm of the 2026-11-26 next A/B: production flags (f16 KV, ub 512) under llama-bench.",
+  "confidence": "high",
+  "server": {
+   "batch": 2048,
+   "ubatch": 512,
+   "cache_k": "f16",
+   "cache_v": "f16",
+   "flash_attn": true,
+   "threads": 16,
+   "load_mode": "none",
+   "extra_args": "llama-bench -r 2 -ngl 999"
+  }
+ },
+ "inkling2-mini/apexq-fa-pr32740-ops": {
+  "id": "inkling2-mini/apexq-fa-pr32740-ops",
+  "hardware": "evo-x2",
+  "evidence": [
+   "results/lab-contrib/inkling2-fa/tbo-flash_attn_ext-pr32740.log",
+   "docs/inkling2-mini.md#Attention PRs #32740 / #32752 (2026-11-22): ROCm + #32740 is the default"
+  ],
+  "model": {
+   "name": "Inkling 2 Mini",
+   "family": "Inkling 2",
+   "arch": "inkling2_loop looped MoE: 24 layers, 128 experts / 8 active, layers 6-17 run 3x per token; layers 5/11/17/23 global attention, rest 1024-token SWA",
+   "repo": "mudler/Inkling-2-Mini-APEX-GGUF",
+   "quant": "APEX-I-Quality",
+   "file": "Inkling-2-Mini-APEX-I-Quality.gguf",
+   "sha256": "b0c7689b9b37fc9cc2ed385b488aeb63b73abec25f9debf6fe5aeac31043ecfc",
+   "size_gib": 18.68
+  },
+  "engine": {
+   "name": "llama.cpp",
+   "commit": "27d0e46b8",
+   "base_commit": "cbb1c1c50",
+   "prs": [
+    32740
+   ],
+   "build_number": 12629,
+   "build_tag": "/opt/variants/pr32740",
+   "backend": "ROCm",
+   "backend_version": "ROCm 7.2.3",
+   "toolbox": "llama-rocm-7.2.3-inkling2-fa"
+  },
+  "notes": "test-backend-ops -o FLASH_ATTN_EXT on ROCm0 (model and server flags not used). Binary variant from the file name + doc.",
+  "confidence": "medium"
+ },
+ "inkling2-mini/apexq-vk-master-srv-ub512-q8_0": {
+  "id": "inkling2-mini/apexq-vk-master-srv-ub512-q8_0",
+  "hardware": "evo-x2",
+  "evidence": [
+   "archive/inkling-configs-2026-11-26.tar.gz:lab-configs/inkling2-mini-apex-quality-fa-vk-master.sh",
+   "results/fa-ab-vk-speed.log"
+  ],
+  "model": {
+   "name": "Inkling 2 Mini",
+   "family": "Inkling 2",
+   "arch": "inkling2_loop looped MoE: 24 layers, 128 experts / 8 active, layers 6-17 run 3x per token; layers 5/11/17/23 global attention, rest 1024-token SWA",
+   "repo": "mudler/Inkling-2-Mini-APEX-GGUF",
+   "quant": "APEX-I-Quality",
+   "file": "Inkling-2-Mini-APEX-I-Quality.gguf",
+   "sha256": "b0c7689b9b37fc9cc2ed385b488aeb63b73abec25f9debf6fe5aeac31043ecfc",
+   "size_gib": 18.68
+  },
+  "engine": {
+   "name": "llama.cpp",
+   "backend": "Vulkan (RADV)",
+   "backend_version": "Mesa 26.2.7",
+   "toolbox": "llama-dev-vulkan",
+   "commit": "cbb1c1c50",
+   "build_number": 12625,
+   "build_tag": "worktrees/master/build-vulkan"
+  },
+  "notes": "Attention-PR A/B on Vulkan: neither PR changes Vulkan speed.",
+  "server": {
+   "flash_attn": true,
+   "ctx_size": 131072,
+   "batch": 2048,
+   "ubatch": 512,
+   "cache_k": "q8_0",
+   "cache_v": "q8_0",
+   "threads": 24,
+   "parallel": 1,
+   "load_mode": "none",
+   "sampling": {
+    "temp": 1.0,
+    "top_p": 1.0,
+    "top_k": 0,
+    "min_p": 0.0
+   },
+   "extra_args": "--jinja --threads-batch 24 -ngl 999"
+  },
+  "confidence": "high"
+ },
+ "inkling2-mini/apexq-vk-pr32740-srv-ub512-q8_0": {
+  "id": "inkling2-mini/apexq-vk-pr32740-srv-ub512-q8_0",
+  "hardware": "evo-x2",
+  "evidence": [
+   "archive/inkling-configs-2026-11-26.tar.gz:lab-configs/inkling2-mini-apex-quality-fa-vk-pr32740.sh",
+   "results/fa-ab-vk-speed.log"
+  ],
+  "model": {
+   "name": "Inkling 2 Mini",
+   "family": "Inkling 2",
+   "arch": "inkling2_loop looped MoE: 24 layers, 128 experts / 8 active, layers 6-17 run 3x per token; layers 5/11/17/23 global attention, rest 1024-token SWA",
+   "repo": "mudler/Inkling-2-Mini-APEX-GGUF",
+   "quant": "APEX-I-Quality",
+   "file": "Inkling-2-Mini-APEX-I-Quality.gguf",
+   "sha256": "b0c7689b9b37fc9cc2ed385b488aeb63b73abec25f9debf6fe5aeac31043ecfc",
+   "size_gib": 18.68
+  },
+  "engine": {
+   "name": "llama.cpp",
+   "backend": "Vulkan (RADV)",
+   "backend_version": "Mesa 26.2.7",
+   "toolbox": "llama-dev-vulkan",
+   "commit": "ac5ba9228",
+   "base_commit": "cbb1c1c50",
+   "prs": [
+    32740
+   ],
+   "build_number": 12630,
+   "build_tag": "worktrees/pr32740/build-vulkan"
+  },
+  "notes": "Merge of PR #32740 head 808fd1c4e (one fixup newer than the ff91e4f84d used in the ROCm image).",
+  "server": {
+   "flash_attn": true,
+   "ctx_size": 131072,
+   "batch": 2048,
+   "ubatch": 512,
+   "cache_k": "q8_0",
+   "cache_v": "q8_0",
+   "threads": 24,
+   "parallel": 1,
+   "load_mode": "none",
+   "sampling": {
+    "temp": 1.0,
+    "top_p": 1.0,
+    "top_k": 0,
+    "min_p": 0.0
+   },
+   "extra_args": "--jinja --threads-batch 24 -ngl 999"
+  },
+  "confidence": "high"
+ },
+ "inkling2-mini/apexq-vk-pr32752-srv-ub512-q8_0": {
+  "id": "inkling2-mini/apexq-vk-pr32752-srv-ub512-q8_0",
+  "hardware": "evo-x2",
+  "evidence": [
+   "archive/inkling-configs-2026-11-26.tar.gz:lab-configs/inkling2-mini-apex-quality-fa-vk-pr32752.sh",
+   "results/fa-ab-vk-speed.log"
+  ],
+  "model": {
+   "name": "Inkling 2 Mini",
+   "family": "Inkling 2",
+   "arch": "inkling2_loop looped MoE: 24 layers, 128 experts / 8 active, layers 6-17 run 3x per token; layers 5/11/17/23 global attention, rest 1024-token SWA",
+   "repo": "mudler/Inkling-2-Mini-APEX-GGUF",
+   "quant": "APEX-I-Quality",
+   "file": "Inkling-2-Mini-APEX-I-Quality.gguf",
+   "sha256": "b0c7689b9b37fc9cc2ed385b488aeb63b73abec25f9debf6fe5aeac31043ecfc",
+   "size_gib": 18.68
+  },
+  "engine": {
+   "name": "llama.cpp",
+   "backend": "Vulkan (RADV)",
+   "backend_version": "Mesa 26.2.7",
+   "toolbox": "llama-dev-vulkan",
+   "commit": "8c15162d6",
+   "base_commit": "cbb1c1c50",
+   "prs": [
+    32752
+   ],
+   "build_number": 12628,
+   "build_tag": "worktrees/pr32752/build-vulkan"
+  },
+  "notes": "Merge of PR #32752 head 56a4ac9ee.",
+  "server": {
+   "flash_attn": true,
+   "ctx_size": 131072,
+   "batch": 2048,
+   "ubatch": 512,
+   "cache_k": "q8_0",
+   "cache_v": "q8_0",
+   "threads": 24,
+   "parallel": 1,
+   "load_mode": "none",
+   "sampling": {
+    "temp": 1.0,
+    "top_p": 1.0,
+    "top_k": 0,
+    "min_p": 0.0
+   },
+   "extra_args": "--jinja --threads-batch 24 -ngl 999"
+  },
+  "confidence": "high"
+ },
+ "inkling2-mini/apexq-vk-master-bench": {
+  "id": "inkling2-mini/apexq-vk-master-bench",
+  "hardware": "evo-x2",
+  "evidence": [
+   "observed:results/lab-contrib/inkling2-fa/tg-depth-vk-master.json"
+  ],
+  "model": {
+   "name": "Inkling 2 Mini",
+   "family": "Inkling 2",
+   "arch": "inkling2_loop looped MoE: 24 layers, 128 experts / 8 active, layers 6-17 run 3x per token; layers 5/11/17/23 global attention, rest 1024-token SWA",
+   "repo": "mudler/Inkling-2-Mini-APEX-GGUF",
+   "quant": "APEX-I-Quality",
+   "file": "Inkling-2-Mini-APEX-I-Quality.gguf",
+   "sha256": "b0c7689b9b37fc9cc2ed385b488aeb63b73abec25f9debf6fe5aeac31043ecfc",
+   "size_gib": 18.68
+  },
+  "engine": {
+   "name": "llama.cpp",
+   "backend": "Vulkan (RADV)",
+   "backend_version": "Mesa 26.2.7",
+   "toolbox": "llama-dev-vulkan",
+   "commit": "cbb1c1c50",
+   "build_number": 12625,
+   "build_tag": "worktrees/master/build-vulkan"
+  },
+  "notes": "mudler APEX-I-Quality (MoE-aware mixed precision + imatrix, KLD 0.0063 vs BF16 per config). File size 20054233344 B; all three lab snapshots resolve to the same blob.",
+  "server": {
+   "flash_attn": true,
+   "batch": 2048,
+   "ubatch": 512,
+   "cache_k": "q8_0",
+   "cache_v": "q8_0",
+   "threads": 16,
+   "load_mode": "auto",
+   "extra_args": "llama-bench -p 0 -n 128 -d 0,4096,16384 -ngl 999"
+  },
+  "confidence": "high"
+ },
+ "inkling2-mini/apexq-vk-pr32740-bench": {
+  "id": "inkling2-mini/apexq-vk-pr32740-bench",
+  "hardware": "evo-x2",
+  "evidence": [
+   "observed:results/lab-contrib/inkling2-fa/tg-depth-vk-pr32740.json"
+  ],
+  "model": {
+   "name": "Inkling 2 Mini",
+   "family": "Inkling 2",
+   "arch": "inkling2_loop looped MoE: 24 layers, 128 experts / 8 active, layers 6-17 run 3x per token; layers 5/11/17/23 global attention, rest 1024-token SWA",
+   "repo": "mudler/Inkling-2-Mini-APEX-GGUF",
+   "quant": "APEX-I-Quality",
+   "file": "Inkling-2-Mini-APEX-I-Quality.gguf",
+   "sha256": "b0c7689b9b37fc9cc2ed385b488aeb63b73abec25f9debf6fe5aeac31043ecfc",
+   "size_gib": 18.68
+  },
+  "engine": {
+   "name": "llama.cpp",
+   "backend": "Vulkan (RADV)",
+   "backend_version": "Mesa 26.2.7",
+   "toolbox": "llama-dev-vulkan",
+   "commit": "ac5ba9228",
+   "base_commit": "cbb1c1c50",
+   "prs": [
+    32740
+   ],
+   "build_number": 12630,
+   "build_tag": "worktrees/pr32740/build-vulkan"
+  },
+  "notes": "Merge of PR #32740 head 808fd1c4e (one fixup newer than the ff91e4f84d used in the ROCm image).",
+  "server": {
+   "flash_attn": true,
+   "batch": 2048,
+   "ubatch": 512,
+   "cache_k": "q8_0",
+   "cache_v": "q8_0",
+   "threads": 16,
+   "load_mode": "auto",
+   "extra_args": "llama-bench -p 0 -n 128 -d 0,4096,16384 -ngl 999"
+  },
+  "confidence": "high"
+ },
+ "inkling2-mini/apexq-vk-pr32752-bench": {
+  "id": "inkling2-mini/apexq-vk-pr32752-bench",
+  "hardware": "evo-x2",
+  "evidence": [
+   "observed:results/lab-contrib/inkling2-fa/tg-depth-vk-pr32752.json"
+  ],
+  "model": {
+   "name": "Inkling 2 Mini",
+   "family": "Inkling 2",
+   "arch": "inkling2_loop looped MoE: 24 layers, 128 experts / 8 active, layers 6-17 run 3x per token; layers 5/11/17/23 global attention, rest 1024-token SWA",
+   "repo": "mudler/Inkling-2-Mini-APEX-GGUF",
+   "quant": "APEX-I-Quality",
+   "file": "Inkling-2-Mini-APEX-I-Quality.gguf",
+   "sha256": "b0c7689b9b37fc9cc2ed385b488aeb63b73abec25f9debf6fe5aeac31043ecfc",
+   "size_gib": 18.68
+  },
+  "engine": {
+   "name": "llama.cpp",
+   "backend": "Vulkan (RADV)",
+   "backend_version": "Mesa 26.2.7",
+   "toolbox": "llama-dev-vulkan",
+   "commit": "8c15162d6",
+   "base_commit": "cbb1c1c50",
+   "prs": [
+    32752
+   ],
+   "build_number": 12628,
+   "build_tag": "worktrees/pr32752/build-vulkan"
+  },
+  "notes": "Merge of PR #32752 head 56a4ac9ee.",
+  "server": {
+   "flash_attn": true,
+   "batch": 2048,
+   "ubatch": 512,
+   "cache_k": "q8_0",
+   "cache_v": "q8_0",
+   "threads": 16,
+   "load_mode": "auto",
+   "extra_args": "llama-bench -p 0 -n 128 -d 0,4096,16384 -ngl 999"
+  },
+  "confidence": "high"
+ },
+ "inkling2-mini/apexq-dspark-ub512-pmin0.0": {
+  "id": "inkling2-mini/apexq-dspark-ub512-pmin0.0",
+  "hardware": "evo-x2",
+  "evidence": [
+   "lab:~/builds/inkling2-dspark/Dockerfile",
+   "lab:~/builds/inkling2-dspark/build.log",
+   "archive/inkling-configs-2026-11-26.tar.gz:lab-configs/inkling2-mini-apex-quality-dspark.sh",
+   "memory:project_inkling_dspark_mainline",
+   "results/dspark-pmin-sweep-2026-11-22.log"
+  ],
+  "model": {
+   "name": "Inkling 2 Mini",
+   "family": "Inkling 2",
+   "arch": "inkling2_loop looped MoE: 24 layers, 128 experts / 8 active, layers 6-17 run 3x per token; layers 5/11/17/23 global attention, rest 1024-token SWA",
+   "repo": "mudler/Inkling-2-Mini-APEX-GGUF",
+   "quant": "APEX-I-Quality",
+   "file": "Inkling-2-Mini-APEX-I-Quality.gguf",
+   "sha256": "b0c7689b9b37fc9cc2ed385b488aeb63b73abec25f9debf6fe5aeac31043ecfc",
+   "size_gib": 18.68
+  },
+  "engine": {
+   "name": "llama.cpp",
+   "commit": "5818d9863",
+   "base_commit": "cbb1c1c50",
+   "prs": [
+    32740,
+    32218
+   ],
+   "build_tag": "/opt/variants/dspark",
+   "backend": "ROCm",
+   "backend_version": "ROCm 7.2.3",
+   "toolbox": "llama-rocm-7.2.3-inkling2-dspark"
+  },
+  "notes": "DSpark n_max 3, p_min 0: +7% short / +38% @16K / +20% @32K decode vs no-draft, but quality 45/56 with duplicated tokens; rejected for real use.",
+  "server": {
+   "ctx_size": 131072,
+   "batch": 2048,
+   "cache_k": "f16",
+   "cache_v": "f16",
+   "flash_attn": true,
+   "threads": 24,
+   "parallel": 1,
+   "load_mode": "none",
+   "sampling": {
+    "temp": 1.0,
+    "top_p": 1.0,
+    "top_k": 0,
+    "min_p": 0.0
+   },
+   "extra_args": "--jinja --threads-batch 24 -ngl 999 -ngld 99",
+   "ubatch": 512,
+   "spec": {
+    "type": "draft-dspark",
+    "n_max": 3,
+    "drafter": "dspark-pr32218-Inkling-2-Mini-Q8_0.gguf (reconverted, q8_0)",
+    "p_min": 0.0
+   }
+  },
+  "confidence": "high"
+ },
+ "inkling2-mini/apexq-dspark-ub2048-pmin0.0": {
+  "id": "inkling2-mini/apexq-dspark-ub2048-pmin0.0",
+  "hardware": "evo-x2",
+  "evidence": [
+   "lab:~/builds/inkling2-dspark/Dockerfile",
+   "lab:~/builds/inkling2-dspark/build.log",
+   "archive/inkling-configs-2026-11-26.tar.gz:lab-configs/inkling2-mini-apex-quality-dspark.sh",
+   "memory:project_inkling_dspark_mainline",
+   "results/dspark-pmin-sweep-2026-11-22.log"
+  ],
+  "model": {
+   "name": "Inkling 2 Mini",
+   "family": "Inkling 2",
+   "arch": "inkling2_loop looped MoE: 24 layers, 128 experts / 8 active, layers 6-17 run 3x per token; layers 5/11/17/23 global attention, rest 1024-token SWA",
+   "repo": "mudler/Inkling-2-Mini-APEX-GGUF",
+   "quant": "APEX-I-Quality",
+   "file": "Inkling-2-Mini-APEX-I-Quality.gguf",
+   "sha256": "b0c7689b9b37fc9cc2ed385b488aeb63b73abec25f9debf6fe5aeac31043ecfc",
+   "size_gib": 18.68
+  },
+  "engine": {
+   "name": "llama.cpp",
+   "commit": "5818d9863",
+   "base_commit": "cbb1c1c50",
+   "prs": [
+    32740,
+    32218
+   ],
+   "build_tag": "/opt/variants/dspark",
+   "backend": "ROCm",
+   "backend_version": "ROCm 7.2.3",
+   "toolbox": "llama-rocm-7.2.3-inkling2-dspark"
+  },
+  "notes": "ub 2048: same decode band as ub 512, -11% prefill.",
+  "server": {
+   "ctx_size": 131072,
+   "batch": 2048,
+   "cache_k": "f16",
+   "cache_v": "f16",
+   "flash_attn": true,
+   "threads": 24,
+   "parallel": 1,
+   "load_mode": "none",
+   "sampling": {
+    "temp": 1.0,
+    "top_p": 1.0,
+    "top_k": 0,
+    "min_p": 0.0
+   },
+   "extra_args": "--jinja --threads-batch 24 -ngl 999 -ngld 99",
+   "ubatch": 2048,
+   "spec": {
+    "type": "draft-dspark",
+    "n_max": 3,
+    "drafter": "dspark-pr32218-Inkling-2-Mini-Q8_0.gguf (reconverted, q8_0)",
+    "p_min": 0.0
+   }
+  },
+  "confidence": "high"
+ },
+ "inkling2-mini/apexq-next-full-srv-ub512-f16": {
+  "id": "inkling2-mini/apexq-next-full-srv-ub512-f16",
+  "hardware": "evo-x2",
+  "evidence": [
+   "archive/inkling2-mini-apex-quality-next-full.2026-11-26.sh",
+   "results/next-full-speed.log",
+   "results/next-full-quality.log",
+   "memory:project_inkling2_next_toolbox"
+  ],
+  "model": {
+   "name": "Inkling 2 Mini",
+   "family": "Inkling 2",
+   "arch": "inkling2_loop looped MoE: 24 layers, 128 experts / 8 active, layers 6-17 run 3x per token; layers 5/11/17/23 global attention, rest 1024-token SWA",
+   "repo": "mudler/Inkling-2-Mini-APEX-GGUF",
+   "quant": "APEX-I-Quality",
+   "file": "Inkling-2-Mini-APEX-I-Quality.gguf",
+   "sha256": "b0c7689b9b37fc9cc2ed385b488aeb63b73abec25f9debf6fe5aeac31043ecfc",
+   "size_gib": 18.68,
+   "mods": [
+    "mmproj-F16 from the APEX repo auto-loaded by this newer llama-server (no longer text-only)"
+   ]
+  },
+  "engine": {
+   "name": "llama.cpp",
+   "commit": "6381f8d38",
+   "base_commit": "28148b5f06",
+   "prs": [
+    33063,
+    33060,
+    32224
+   ],
+   "build_number": 12792,
+   "build_tag": "/opt/variants/full",
+   "backend": "ROCm",
+   "backend_version": "ROCm 7.2.3",
+   "toolbox": "llama-rocm-7.2.3-inkling2-next"
+  },
+  "notes": "Server e2e of the full build: decode 33.1 short, 25.2 @16K, 20.7 @32K; quality 48/56 (all truncations + 1 ifeval slip). mmproj auto-load per memory note.",
+  "confidence": "high",
+  "server": {
+   "ctx_size": 131072,
+   "batch": 2048,
+   "ubatch": 512,
+   "cache_k": "f16",
+   "cache_v": "f16",
+   "flash_attn": true,
+   "threads": 24,
+   "parallel": 1,
+   "load_mode": "none",
+   "sampling": {
+    "temp": 1.0,
+    "top_p": 1.0,
+    "top_k": 0,
+    "min_p": 0.0
+   },
+   "extra_args": "--jinja --threads-batch 24 -ngl 999"
+  }
+ },
+ "inkling2-mini/apexq-next-fa33063-bench": {
+  "id": "inkling2-mini/apexq-next-fa33063-bench",
+  "hardware": "evo-x2",
+  "evidence": [
+   "observed:results/lab-contrib/inkling2-next/tg-fa33063-r1.json",
+   "provenance/lab-contrib/bench/run_next_ab.sh"
+  ],
+  "model": {
+   "name": "Inkling 2 Mini",
+   "family": "Inkling 2",
+   "arch": "inkling2_loop looped MoE: 24 layers, 128 experts / 8 active, layers 6-17 run 3x per token; layers 5/11/17/23 global attention, rest 1024-token SWA",
+   "repo": "mudler/Inkling-2-Mini-APEX-GGUF",
+   "quant": "APEX-I-Quality",
+   "file": "Inkling-2-Mini-APEX-I-Quality.gguf",
+   "sha256": "b0c7689b9b37fc9cc2ed385b488aeb63b73abec25f9debf6fe5aeac31043ecfc",
+   "size_gib": 18.68
+  },
+  "engine": {
+   "name": "llama.cpp",
+   "commit": "e893f593a",
+   "base_commit": "28148b5f06",
+   "prs": [
+    33063
+   ],
+   "build_number": 12785,
+   "build_tag": "/opt/variants/fa33063",
+   "backend": "ROCm",
+   "backend_version": "ROCm 7.2.3",
+   "toolbox": "llama-rocm-7.2.3-inkling2-next"
+  },
+  "notes": "base + PR #33063 (CUDA/HIP FA with indexed bias) at head a5e1731110.",
+  "confidence": "high",
+  "server": {
+   "batch": 2048,
+   "ubatch": 512,
+   "cache_k": "f16",
+   "cache_v": "f16",
+   "flash_attn": true,
+   "threads": 16,
+   "load_mode": "none",
+   "extra_args": "llama-bench -r 2 -ngl 999"
+  }
+ },
+ "inkling2-mini/apexq-next-full-bench": {
+  "id": "inkling2-mini/apexq-next-full-bench",
+  "hardware": "evo-x2",
+  "evidence": [
+   "observed:results/lab-contrib/inkling2-next/tg-full-r1.json",
+   "provenance/lab-contrib/bench/run_next_ab.sh",
+   "provenance/lab-contrib/bench/run_next2_quick.sh",
+   "provenance/lab-contrib/bench/run_next3_step.sh"
+  ],
+  "model": {
+   "name": "Inkling 2 Mini",
+   "family": "Inkling 2",
+   "arch": "inkling2_loop looped MoE: 24 layers, 128 experts / 8 active, layers 6-17 run 3x per token; layers 5/11/17/23 global attention, rest 1024-token SWA",
+   "repo": "mudler/Inkling-2-Mini-APEX-GGUF",
+   "quant": "APEX-I-Quality",
+   "file": "Inkling-2-Mini-APEX-I-Quality.gguf",
+   "sha256": "b0c7689b9b37fc9cc2ed385b488aeb63b73abec25f9debf6fe5aeac31043ecfc",
+   "size_gib": 18.68
+  },
+  "engine": {
+   "name": "llama.cpp",
+   "commit": "6381f8d38",
+   "base_commit": "28148b5f06",
+   "prs": [
+    33063,
+    33060,
+    32224
+   ],
+   "build_number": 12792,
+   "build_tag": "/opt/variants/full",
+   "backend": "ROCm",
+   "backend_version": "ROCm 7.2.3",
+   "toolbox": "llama-rocm-7.2.3-inkling2-next"
+  },
+  "notes": "Reference arm, re-measured in the next2 (2026-11-28) and next3 (2026-12-04) sessions.",
+  "confidence": "high",
+  "server": {
+   "batch": 2048,
+   "ubatch": 512,
+   "cache_k": "f16",
+   "cache_v": "f16",
+   "flash_attn": true,
+   "threads": 16,
+   "load_mode": "none",
+   "extra_args": "llama-bench -r 2 -ngl 999"
+  }
+ },
+ "inkling2-mini/apexq-next2-bench": {
+  "id": "inkling2-mini/apexq-next2-bench",
+  "hardware": "evo-x2",
+  "evidence": [
+   "observed:results/lab-contrib/inkling2-next2/tg-next2.json",
+   "provenance/lab-contrib/bench/run_next2_quick.sh"
+  ],
+  "model": {
+   "name": "Inkling 2 Mini",
+   "family": "Inkling 2",
+   "arch": "inkling2_loop looped MoE: 24 layers, 128 experts / 8 active, layers 6-17 run 3x per token; layers 5/11/17/23 global attention, rest 1024-token SWA",
+   "repo": "mudler/Inkling-2-Mini-APEX-GGUF",
+   "quant": "APEX-I-Quality",
+   "file": "Inkling-2-Mini-APEX-I-Quality.gguf",
+   "sha256": "b0c7689b9b37fc9cc2ed385b488aeb63b73abec25f9debf6fe5aeac31043ecfc",
+   "size_gib": 18.68
+  },
+  "engine": {
+   "name": "llama.cpp",
+   "commit": "436fddcc1",
+   "base_commit": "8e23278c7",
+   "prs": [
+    32224,
+    33186,
+    33167,
+    33193
+   ],
+   "build_number": 12840,
+   "build_tag": "/opt/variants/next2",
+   "backend": "ROCm",
+   "backend_version": "ROCm 7.2.3",
+   "toolbox": "llama-rocm-7.2.3-inkling2-next2"
+  },
+  "notes": "base (has #33063 final + #33060 merged) + #32224 (99a4438bc4) + #33186 (7b2463b429) + #33167 (9384a12815) + #33193 (0eb0fe5c0d). +11.5% pp8192 but -6% tg vs full.",
+  "confidence": "high",
+  "server": {
+   "batch": 2048,
+   "ubatch": 512,
+   "cache_k": "f16",
+   "cache_v": "f16",
+   "flash_attn": true,
+   "threads": 16,
+   "load_mode": "none",
+   "extra_args": "llama-bench -r 2 -ngl 999"
+  }
+ },
+ "inkling2-mini/apexq-next3-s1-master-bench": {
+  "id": "inkling2-mini/apexq-next3-s1-master-bench",
+  "hardware": "evo-x2",
+  "evidence": [
+   "observed:results/lab-contrib/inkling2-next3/tg-s1-master.json",
+   "provenance/lab-contrib/bench/run_next3_step.sh"
+  ],
+  "model": {
+   "name": "Inkling 2 Mini",
+   "family": "Inkling 2",
+   "arch": "inkling2_loop looped MoE: 24 layers, 128 experts / 8 active, layers 6-17 run 3x per token; layers 5/11/17/23 global attention, rest 1024-token SWA",
+   "repo": "mudler/Inkling-2-Mini-APEX-GGUF",
+   "quant": "APEX-I-Quality",
+   "file": "Inkling-2-Mini-APEX-I-Quality.gguf",
+   "sha256": "b0c7689b9b37fc9cc2ed385b488aeb63b73abec25f9debf6fe5aeac31043ecfc",
+   "size_gib": 18.68
+  },
+  "engine": {
+   "name": "llama.cpp",
+   "commit": "59b716523",
+   "build_number": 12973,
+   "build_tag": "next3/s1-master",
+   "backend": "ROCm",
+   "backend_version": "ROCm 7.2.3",
+   "toolbox": "llama-build-rocm723"
+  },
+  "notes": "Plain master 59b716523.",
+  "confidence": "high",
+  "server": {
+   "batch": 2048,
+   "ubatch": 512,
+   "cache_k": "f16",
+   "cache_v": "f16",
+   "flash_attn": true,
+   "threads": 16,
+   "load_mode": "none",
+   "extra_args": "llama-bench -r 2 -ngl 999"
+  }
+ },
+ "inkling2-mini/apexq-next3-s2-33582-bench": {
+  "id": "inkling2-mini/apexq-next3-s2-33582-bench",
+  "hardware": "evo-x2",
+  "evidence": [
+   "observed:results/lab-contrib/inkling2-next3/tg-s2-33582.json",
+   "provenance/lab-contrib/bench/run_next3_step.sh"
+  ],
+  "model": {
+   "name": "Inkling 2 Mini",
+   "family": "Inkling 2",
+   "arch": "inkling2_loop looped MoE: 24 layers, 128 experts / 8 active, layers 6-17 run 3x per token; layers 5/11/17/23 global attention, rest 1024-token SWA",
+   "repo": "mudler/Inkling-2-Mini-APEX-GGUF",
+   "quant": "APEX-I-Quality",
+   "file": "Inkling-2-Mini-APEX-I-Quality.gguf",
+   "sha256": "b0c7689b9b37fc9cc2ed385b488aeb63b73abec25f9debf6fe5aeac31043ecfc",
+   "size_gib": 18.68
+  },
+  "engine": {
+   "name": "llama.cpp",
+   "commit": "0767f1578",
+   "base_commit": "59b716523",
+   "prs": [
+    33582
+   ],
+   "build_number": 12975,
+   "build_tag": "next3/s2-33582",
+   "backend": "ROCm",
+   "backend_version": "ROCm 7.2.3",
+   "toolbox": "llama-build-rocm723"
+  },
+  "notes": "59b716523 + #33582 (MMVQ n=1 unroll on RDNA3_5, head 9a6760ae0).",
+  "confidence": "high",
+  "server": {
+   "batch": 2048,
+   "ubatch": 512,
+   "cache_k": "f16",
+   "cache_v": "f16",
+   "flash_attn": true,
+   "threads": 16,
+   "load_mode": "none",
+   "extra_args": "llama-bench -r 2 -ngl 999"
+  }
+ },
+ "inkling2-mini/apexq-next3-s3-33595-bench": {
+  "id": "inkling2-mini/apexq-next3-s3-33595-bench",
+  "hardware": "evo-x2",
+  "evidence": [
+   "observed:results/lab-contrib/inkling2-next3/tg-s3-33595.json",
+   "provenance/lab-contrib/bench/run_next3_step.sh"
+  ],
+  "model": {
+   "name": "Inkling 2 Mini",
+   "family": "Inkling 2",
+   "arch": "inkling2_loop looped MoE: 24 layers, 128 experts / 8 active, layers 6-17 run 3x per token; layers 5/11/17/23 global attention, rest 1024-token SWA",
+   "repo": "mudler/Inkling-2-Mini-APEX-GGUF",
+   "quant": "APEX-I-Quality",
+   "file": "Inkling-2-Mini-APEX-I-Quality.gguf",
+   "sha256": "b0c7689b9b37fc9cc2ed385b488aeb63b73abec25f9debf6fe5aeac31043ecfc",
+   "size_gib": 18.68
+  },
+  "engine": {
+   "name": "llama.cpp",
+   "commit": "698a7d572",
+   "base_commit": "59b716523",
+   "prs": [
+    33582,
+    33595
+   ],
+   "build_number": 12978,
+   "build_tag": "next3/s3-33595",
+   "backend": "ROCm",
+   "backend_version": "ROCm 7.2.3",
+   "toolbox": "llama-build-rocm723"
+  },
+  "notes": "59b716523 + #33582 + #33595 (short conv fusion at prefill, head a133d47a9). :8999 Inkling build since 2026-12-04 (config inkling2-mini-apex-quality-next-full.sh).",
+  "confidence": "high",
+  "server": {
+   "batch": 2048,
+   "ubatch": 512,
+   "cache_k": "f16",
+   "cache_v": "f16",
+   "flash_attn": true,
+   "threads": 16,
+   "load_mode": "none",
+   "extra_args": "llama-bench -r 2 -ngl 999"
+  }
+ },
+ "inkling2-mini/apexq-next2-ppl": {
+  "id": "inkling2-mini/apexq-next2-ppl",
+  "hardware": "evo-x2",
+  "evidence": [
+   "provenance/lab-contrib/bench/run_next2_quick.sh",
+   "results/lab-contrib/inkling2-next2/quick.log"
+  ],
+  "model": {
+   "name": "Inkling 2 Mini",
+   "family": "Inkling 2",
+   "arch": "inkling2_loop looped MoE: 24 layers, 128 experts / 8 active, layers 6-17 run 3x per token; layers 5/11/17/23 global attention, rest 1024-token SWA",
+   "repo": "mudler/Inkling-2-Mini-APEX-GGUF",
+   "quant": "APEX-I-Quality",
+   "file": "Inkling-2-Mini-APEX-I-Quality.gguf",
+   "sha256": "b0c7689b9b37fc9cc2ed385b488aeb63b73abec25f9debf6fe5aeac31043ecfc",
+   "size_gib": 18.68
+  },
+  "engine": {
+   "name": "llama.cpp",
+   "commit": "436fddcc1",
+   "base_commit": "8e23278c7",
+   "prs": [
+    32224,
+    33186,
+    33167,
+    33193
+   ],
+   "build_number": 12840,
+   "build_tag": "/opt/variants/next2",
+   "backend": "ROCm",
+   "backend_version": "ROCm 7.2.3",
+   "toolbox": "llama-rocm-7.2.3-inkling2-next2"
+  },
+  "notes": "PPL gate (ub 12 exercises the few-row MMQ path, ub 512 the normal path). Text file /tmp/ppl-text.txt is not preserved.",
+  "confidence": "high",
+  "server": {
+   "ctx_size": 512,
+   "batch": 512,
+   "cache_k": "f16",
+   "cache_v": "f16",
+   "flash_attn": true,
+   "threads": 16,
+   "load_mode": "none",
+   "extra_args": "llama-perplexity --chunks 16 -ngl 999"
+  }
+ },
+ "inkling2-mini/apexq-next3-s1-master-ppl": {
+  "id": "inkling2-mini/apexq-next3-s1-master-ppl",
+  "hardware": "evo-x2",
+  "evidence": [
+   "provenance/lab-contrib/bench/run_next3_step.sh",
+   "results/lab-contrib/inkling2-next3-s1.out"
+  ],
+  "model": {
+   "name": "Inkling 2 Mini",
+   "family": "Inkling 2",
+   "arch": "inkling2_loop looped MoE: 24 layers, 128 experts / 8 active, layers 6-17 run 3x per token; layers 5/11/17/23 global attention, rest 1024-token SWA",
+   "repo": "mudler/Inkling-2-Mini-APEX-GGUF",
+   "quant": "APEX-I-Quality",
+   "file": "Inkling-2-Mini-APEX-I-Quality.gguf",
+   "sha256": "b0c7689b9b37fc9cc2ed385b488aeb63b73abec25f9debf6fe5aeac31043ecfc",
+   "size_gib": 18.68
+  },
+  "engine": {
+   "name": "llama.cpp",
+   "commit": "59b716523",
+   "build_number": 12973,
+   "build_tag": "next3/s1-master",
+   "backend": "ROCm",
+   "backend_version": "ROCm 7.2.3",
+   "toolbox": "llama-build-rocm723"
+  },
+  "notes": "PPL gate. Text file /tmp/ppl-text.txt is not preserved.",
+  "confidence": "high",
+  "server": {
+   "ctx_size": 512,
+   "batch": 512,
+   "cache_k": "f16",
+   "cache_v": "f16",
+   "flash_attn": true,
+   "threads": 16,
+   "load_mode": "none",
+   "extra_args": "llama-perplexity --chunks 16 -ngl 999"
+  }
+ },
+ "inkling2-mini/apexq-next3-s2-33582-ppl": {
+  "id": "inkling2-mini/apexq-next3-s2-33582-ppl",
+  "hardware": "evo-x2",
+  "evidence": [
+   "provenance/lab-contrib/bench/run_next3_step.sh",
+   "results/lab-contrib/inkling2-next3-s2.out"
+  ],
+  "model": {
+   "name": "Inkling 2 Mini",
+   "family": "Inkling 2",
+   "arch": "inkling2_loop looped MoE: 24 layers, 128 experts / 8 active, layers 6-17 run 3x per token; layers 5/11/17/23 global attention, rest 1024-token SWA",
+   "repo": "mudler/Inkling-2-Mini-APEX-GGUF",
+   "quant": "APEX-I-Quality",
+   "file": "Inkling-2-Mini-APEX-I-Quality.gguf",
+   "sha256": "b0c7689b9b37fc9cc2ed385b488aeb63b73abec25f9debf6fe5aeac31043ecfc",
+   "size_gib": 18.68
+  },
+  "engine": {
+   "name": "llama.cpp",
+   "commit": "0767f1578",
+   "base_commit": "59b716523",
+   "prs": [
+    33582
+   ],
+   "build_number": 12975,
+   "build_tag": "next3/s2-33582",
+   "backend": "ROCm",
+   "backend_version": "ROCm 7.2.3",
+   "toolbox": "llama-build-rocm723"
+  },
+  "notes": "PPL gate. Text file /tmp/ppl-text.txt is not preserved.",
+  "confidence": "high",
+  "server": {
+   "ctx_size": 512,
+   "batch": 512,
+   "cache_k": "f16",
+   "cache_v": "f16",
+   "flash_attn": true,
+   "threads": 16,
+   "load_mode": "none",
+   "extra_args": "llama-perplexity --chunks 16 -ngl 999"
+  }
+ },
+ "inkling2-mini/apexq-next3-s3-33595-ppl": {
+  "id": "inkling2-mini/apexq-next3-s3-33595-ppl",
+  "hardware": "evo-x2",
+  "evidence": [
+   "provenance/lab-contrib/bench/run_next3_step.sh",
+   "results/lab-contrib/inkling2-next3-s3.out"
+  ],
+  "model": {
+   "name": "Inkling 2 Mini",
+   "family": "Inkling 2",
+   "arch": "inkling2_loop looped MoE: 24 layers, 128 experts / 8 active, layers 6-17 run 3x per token; layers 5/11/17/23 global attention, rest 1024-token SWA",
+   "repo": "mudler/Inkling-2-Mini-APEX-GGUF",
+   "quant": "APEX-I-Quality",
+   "file": "Inkling-2-Mini-APEX-I-Quality.gguf",
+   "sha256": "b0c7689b9b37fc9cc2ed385b488aeb63b73abec25f9debf6fe5aeac31043ecfc",
+   "size_gib": 18.68
+  },
+  "engine": {
+   "name": "llama.cpp",
+   "commit": "698a7d572",
+   "base_commit": "59b716523",
+   "prs": [
+    33582,
+    33595
+   ],
+   "build_number": 12978,
+   "build_tag": "next3/s3-33595",
+   "backend": "ROCm",
+   "backend_version": "ROCm 7.2.3",
+   "toolbox": "llama-build-rocm723"
+  },
+  "notes": "PPL gate. Text file /tmp/ppl-text.txt is not preserved.",
+  "confidence": "high",
+  "server": {
+   "ctx_size": 512,
+   "batch": 512,
+   "cache_k": "f16",
+   "cache_v": "f16",
+   "flash_attn": true,
+   "threads": 16,
+   "load_mode": "none",
+   "extra_args": "llama-perplexity --chunks 16 -ngl 999"
+  }
+ },
+ "inkling2-mini/apexq-next-fa33063-ops": {
+  "id": "inkling2-mini/apexq-next-fa33063-ops",
+  "hardware": "evo-x2",
+  "evidence": [
+   "provenance/lab-contrib/bench/run_next_ab.sh",
+   "results/lab-contrib/inkling2-next/tbo-fa33063.log"
+  ],
+  "model": {
+   "name": "Inkling 2 Mini",
+   "family": "Inkling 2",
+   "arch": "inkling2_loop looped MoE: 24 layers, 128 experts / 8 active, layers 6-17 run 3x per token; layers 5/11/17/23 global attention, rest 1024-token SWA",
+   "repo": "mudler/Inkling-2-Mini-APEX-GGUF",
+   "quant": "APEX-I-Quality",
+   "file": "Inkling-2-Mini-APEX-I-Quality.gguf",
+   "sha256": "b0c7689b9b37fc9cc2ed385b488aeb63b73abec25f9debf6fe5aeac31043ecfc",
+   "size_gib": 18.68
+  },
+  "engine": {
+   "name": "llama.cpp",
+   "commit": "e893f593a",
+   "base_commit": "28148b5f06",
+   "prs": [
+    33063
+   ],
+   "build_number": 12785,
+   "build_tag": "/opt/variants/fa33063",
+   "backend": "ROCm",
+   "backend_version": "ROCm 7.2.3",
+   "toolbox": "llama-rocm-7.2.3-inkling2-next"
+  },
+  "notes": "test-backend-ops FLASH_ATTN_EXT; model and server flags not used.",
+  "confidence": "high"
+ },
+ "inkling2-mini/apexq-next-full-ops": {
+  "id": "inkling2-mini/apexq-next-full-ops",
+  "hardware": "evo-x2",
+  "evidence": [
+   "provenance/lab-contrib/bench/run_next_ab.sh",
+   "results/lab-contrib/inkling2-next/tbo-full.log"
+  ],
+  "model": {
+   "name": "Inkling 2 Mini",
+   "family": "Inkling 2",
+   "arch": "inkling2_loop looped MoE: 24 layers, 128 experts / 8 active, layers 6-17 run 3x per token; layers 5/11/17/23 global attention, rest 1024-token SWA",
+   "repo": "mudler/Inkling-2-Mini-APEX-GGUF",
+   "quant": "APEX-I-Quality",
+   "file": "Inkling-2-Mini-APEX-I-Quality.gguf",
+   "sha256": "b0c7689b9b37fc9cc2ed385b488aeb63b73abec25f9debf6fe5aeac31043ecfc",
+   "size_gib": 18.68
+  },
+  "engine": {
+   "name": "llama.cpp",
+   "commit": "6381f8d38",
+   "base_commit": "28148b5f06",
+   "prs": [
+    33063,
+    33060,
+    32224
+   ],
+   "build_number": 12792,
+   "build_tag": "/opt/variants/full",
+   "backend": "ROCm",
+   "backend_version": "ROCm 7.2.3",
+   "toolbox": "llama-rocm-7.2.3-inkling2-next"
+  },
+  "notes": "test-backend-ops FLASH_ATTN_EXT, MUL_MAT, MUL_MAT_ID, SITU, L2_CLIP, SHORT_CONV, DEPTH_MIX, LOOP_CTRL in one log; model and server flags not used.",
+  "confidence": "high"
+ },
+ "inkling2-mini/apexq-next2-ops": {
+  "id": "inkling2-mini/apexq-next2-ops",
+  "hardware": "evo-x2",
+  "evidence": [
+   "results/lab-contrib/inkling2-next2/tbo-FLASH_ATTN_EXT.log",
+   "memory:project_inkling2_next_toolbox"
+  ],
+  "model": {
+   "name": "Inkling 2 Mini",
+   "family": "Inkling 2",
+   "arch": "inkling2_loop looped MoE: 24 layers, 128 experts / 8 active, layers 6-17 run 3x per token; layers 5/11/17/23 global attention, rest 1024-token SWA",
+   "repo": "mudler/Inkling-2-Mini-APEX-GGUF",
+   "quant": "APEX-I-Quality",
+   "file": "Inkling-2-Mini-APEX-I-Quality.gguf",
+   "sha256": "b0c7689b9b37fc9cc2ed385b488aeb63b73abec25f9debf6fe5aeac31043ecfc",
+   "size_gib": 18.68
+  },
+  "engine": {
+   "name": "llama.cpp",
+   "commit": "436fddcc1",
+   "base_commit": "8e23278c7",
+   "prs": [
+    32224,
+    33186,
+    33167,
+    33193
+   ],
+   "build_number": 12840,
+   "build_tag": "/opt/variants/next2",
+   "backend": "ROCm",
+   "backend_version": "ROCm 7.2.3",
+   "toolbox": "llama-rocm-7.2.3-inkling2-next2"
+  },
+  "notes": "test-backend-ops per op; no script for these logs survives (run_next2_quick.sh does not run them); build from the directory + memory note. Model and server flags not used.",
+  "confidence": "medium"
+ },
+ "inkling2-mini/apexq-next3-s1-master-ops": {
+  "id": "inkling2-mini/apexq-next3-s1-master-ops",
+  "hardware": "evo-x2",
+  "evidence": [
+   "provenance/lab-contrib/bench/run_next3_step.sh",
+   "results/lab-contrib/inkling2-next3-s1.out"
+  ],
+  "model": {
+   "name": "Inkling 2 Mini",
+   "family": "Inkling 2",
+   "arch": "inkling2_loop looped MoE: 24 layers, 128 experts / 8 active, layers 6-17 run 3x per token; layers 5/11/17/23 global attention, rest 1024-token SWA",
+   "repo": "mudler/Inkling-2-Mini-APEX-GGUF",
+   "quant": "APEX-I-Quality",
+   "file": "Inkling-2-Mini-APEX-I-Quality.gguf",
+   "sha256": "b0c7689b9b37fc9cc2ed385b488aeb63b73abec25f9debf6fe5aeac31043ecfc",
+   "size_gib": 18.68
+  },
+  "engine": {
+   "name": "llama.cpp",
+   "commit": "59b716523",
+   "build_number": 12973,
+   "build_tag": "next3/s1-master",
+   "backend": "ROCm",
+   "backend_version": "ROCm 7.2.3",
+   "toolbox": "llama-build-rocm723"
+  },
+  "notes": "test-backend-ops; model and server flags not used.",
+  "confidence": "high"
+ },
+ "inkling2-mini/apexq-next3-s2-33582-ops": {
+  "id": "inkling2-mini/apexq-next3-s2-33582-ops",
+  "hardware": "evo-x2",
+  "evidence": [
+   "provenance/lab-contrib/bench/run_next3_step.sh",
+   "results/lab-contrib/inkling2-next3-s2.out"
+  ],
+  "model": {
+   "name": "Inkling 2 Mini",
+   "family": "Inkling 2",
+   "arch": "inkling2_loop looped MoE: 24 layers, 128 experts / 8 active, layers 6-17 run 3x per token; layers 5/11/17/23 global attention, rest 1024-token SWA",
+   "repo": "mudler/Inkling-2-Mini-APEX-GGUF",
+   "quant": "APEX-I-Quality",
+   "file": "Inkling-2-Mini-APEX-I-Quality.gguf",
+   "sha256": "b0c7689b9b37fc9cc2ed385b488aeb63b73abec25f9debf6fe5aeac31043ecfc",
+   "size_gib": 18.68
+  },
+  "engine": {
+   "name": "llama.cpp",
+   "commit": "0767f1578",
+   "base_commit": "59b716523",
+   "prs": [
+    33582
+   ],
+   "build_number": 12975,
+   "build_tag": "next3/s2-33582",
+   "backend": "ROCm",
+   "backend_version": "ROCm 7.2.3",
+   "toolbox": "llama-build-rocm723"
+  },
+  "notes": "test-backend-ops; model and server flags not used.",
+  "confidence": "high"
+ },
+ "inkling2-mini/apexq-next3-s3-33595-ops": {
+  "id": "inkling2-mini/apexq-next3-s3-33595-ops",
+  "hardware": "evo-x2",
+  "evidence": [
+   "provenance/lab-contrib/bench/run_next3_step.sh",
+   "results/lab-contrib/inkling2-next3-s3.out"
+  ],
+  "model": {
+   "name": "Inkling 2 Mini",
+   "family": "Inkling 2",
+   "arch": "inkling2_loop looped MoE: 24 layers, 128 experts / 8 active, layers 6-17 run 3x per token; layers 5/11/17/23 global attention, rest 1024-token SWA",
+   "repo": "mudler/Inkling-2-Mini-APEX-GGUF",
+   "quant": "APEX-I-Quality",
+   "file": "Inkling-2-Mini-APEX-I-Quality.gguf",
+   "sha256": "b0c7689b9b37fc9cc2ed385b488aeb63b73abec25f9debf6fe5aeac31043ecfc",
+   "size_gib": 18.68
+  },
+  "engine": {
+   "name": "llama.cpp",
+   "commit": "698a7d572",
+   "base_commit": "59b716523",
+   "prs": [
+    33582,
+    33595
+   ],
+   "build_number": 12978,
+   "build_tag": "next3/s3-33595",
+   "backend": "ROCm",
+   "backend_version": "ROCm 7.2.3",
+   "toolbox": "llama-build-rocm723"
+  },
+  "notes": "test-backend-ops; model and server flags not used.",
+  "confidence": "high"
+ },
+ "glimmer-1.5-30b/q4k-dflash15-g1": {
+  "id": "glimmer-1.5-30b/q4k-dflash15-g1",
+  "hardware": "evo-x2",
+  "evidence": [
+   "lab-configs/glimmer15-30b.sh"
+  ],
+  "notes": "DFlash-2 drafter n_max 15 (Meta's recommendation; the config default).",
+  "model": {
+   "name": "Muse Glimmer 1.5 30B",
+   "family": "Muse Glimmer",
+   "arch": "dense 29.6B, 52 layers ([SWA-2048 x3, global x1] repeating), GQA 32/2, head 128, ViT-G/14 perception encoder",
+   "repo": "meta-models/Muse-Glimmer-1.5-30B-GGUF",
+   "quant": "Q4_K (INT4 QAT, group 256)",
+   "file": "Muse-Glimmer-1.5-30B-INT4-Q4_K.gguf",
+   "mods": [
+    "mmproj-Muse-Glimmer-1.5-30B-INT4.gguf vision projector (--mmproj, --image-max-tokens 4096)"
+   ]
+  },
+  "engine": {
+   "name": "llama.cpp",
+   "commit": "8f3abefc7",
+   "build_tag": "glimmer/g1-master",
+   "backend": "ROCm",
+   "backend_version": "ROCm 7.2.3 (hipconfig 7.2.53211-c2d9476115)",
+   "toolbox": "llama-build-rocm723"
+  },
+  "server": {
+   "ctx_size": 131072,
+   "batch": 2048,
+   "ubatch": 1024,
+   "cache_k": "f16",
+   "cache_v": "f16",
+   "flash_attn": true,
+   "threads": 24,
+   "parallel": 1,
+   "load_mode": "none",
+   "sampling": {
+    "temp": 1.0,
+    "top_p": 0.95,
+    "top_k": 64,
+    "min_p": 0.0
+   },
+   "reasoning_effort": "xhigh",
+   "extra_args": "--jinja -fa on --reasoning-effort xhigh -ngld 999 --threads-batch 24 -ngl 999 --alias Muse-Glimmer-1.5-30B",
+   "spec": {
+    "type": "draft-dflash",
+    "n_max": 15,
+    "drafter": "dflash-Muse-Glimmer-1.5-30B-INT4-Q4_K.gguf"
+   }
+  },
+  "confidence": "high"
+ },
+ "glimmer-1.5-30b/q4k-nodraft-g1": {
+  "id": "glimmer-1.5-30b/q4k-nodraft-g1",
+  "hardware": "evo-x2",
+  "evidence": [
+   "lab-configs/_ab-glimmer-n0.sh"
+  ],
+  "notes": "Sweep arm spec_n=0: no drafter (config drops --model-draft/--spec-type).",
+  "model": {
+   "name": "Muse Glimmer 1.5 30B",
+   "family": "Muse Glimmer",
+   "arch": "dense 29.6B, 52 layers ([SWA-2048 x3, global x1] repeating), GQA 32/2, head 128, ViT-G/14 perception encoder",
+   "repo": "meta-models/Muse-Glimmer-1.5-30B-GGUF",
+   "quant": "Q4_K (INT4 QAT, group 256)",
+   "file": "Muse-Glimmer-1.5-30B-INT4-Q4_K.gguf",
+   "mods": [
+    "mmproj-Muse-Glimmer-1.5-30B-INT4.gguf vision projector (--mmproj, --image-max-tokens 4096)"
+   ]
+  },
+  "engine": {
+   "name": "llama.cpp",
+   "commit": "8f3abefc7",
+   "build_tag": "glimmer/g1-master",
+   "backend": "ROCm",
+   "backend_version": "ROCm 7.2.3 (hipconfig 7.2.53211-c2d9476115)",
+   "toolbox": "llama-build-rocm723"
+  },
+  "server": {
+   "ctx_size": 131072,
+   "batch": 2048,
+   "ubatch": 1024,
+   "cache_k": "f16",
+   "cache_v": "f16",
+   "flash_attn": true,
+   "threads": 24,
+   "parallel": 1,
+   "load_mode": "none",
+   "sampling": {
+    "temp": 1.0,
+    "top_p": 0.95,
+    "top_k": 64,
+    "min_p": 0.0
+   },
+   "reasoning_effort": "xhigh",
+   "extra_args": "--jinja -fa on --reasoning-effort xhigh --threads-batch 24 -ngl 999 --alias Muse-Glimmer-1.5-30B"
+  },
+  "confidence": "high"
+ },
+ "glimmer-1.5-30b/q4k-dflash4-g1": {
+  "id": "glimmer-1.5-30b/q4k-dflash4-g1",
+  "hardware": "evo-x2",
+  "evidence": [
+   "lab-configs/_ab-glimmer-n4.sh",
+   "lab:~/llama-server-8998.log"
+  ],
+  "notes": "Sweep arm DFlash-2 n_max 4 (server log confirms n_max=4, block_size 16).",
+  "model": {
+   "name": "Muse Glimmer 1.5 30B",
+   "family": "Muse Glimmer",
+   "arch": "dense 29.6B, 52 layers ([SWA-2048 x3, global x1] repeating), GQA 32/2, head 128, ViT-G/14 perception encoder",
+   "repo": "meta-models/Muse-Glimmer-1.5-30B-GGUF",
+   "quant": "Q4_K (INT4 QAT, group 256)",
+   "file": "Muse-Glimmer-1.5-30B-INT4-Q4_K.gguf",
+   "mods": [
+    "mmproj-Muse-Glimmer-1.5-30B-INT4.gguf vision projector (--mmproj, --image-max-tokens 4096)"
+   ]
+  },
+  "engine": {
+   "name": "llama.cpp",
+   "commit": "8f3abefc7",
+   "build_tag": "glimmer/g1-master",
+   "backend": "ROCm",
+   "backend_version": "ROCm 7.2.3 (hipconfig 7.2.53211-c2d9476115)",
+   "toolbox": "llama-build-rocm723"
+  },
+  "server": {
+   "ctx_size": 131072,
+   "batch": 2048,
+   "ubatch": 1024,
+   "cache_k": "f16",
+   "cache_v": "f16",
+   "flash_attn": true,
+   "threads": 24,
+   "parallel": 1,
+   "load_mode": "none",
+   "sampling": {
+    "temp": 1.0,
+    "top_p": 0.95,
+    "top_k": 64,
+    "min_p": 0.0
+   },
+   "reasoning_effort": "xhigh",
+   "extra_args": "--jinja -fa on --reasoning-effort xhigh -ngld 999 --threads-batch 24 -ngl 999 --alias Muse-Glimmer-1.5-30B",
+   "spec": {
+    "type": "draft-dflash",
+    "n_max": 4,
+    "drafter": "dflash-Muse-Glimmer-1.5-30B-INT4-Q4_K.gguf"
+   }
+  },
+  "confidence": "high"
+ },
+ "glimmer-1.5-30b/q4k-dflash7-g1": {
+  "id": "glimmer-1.5-30b/q4k-dflash7-g1",
+  "hardware": "evo-x2",
+  "evidence": [
+   "lab-configs/_ab-glimmer-n7.sh"
+  ],
+  "notes": "Sweep arm DFlash-2 n_max 7.",
+  "model": {
+   "name": "Muse Glimmer 1.5 30B",
+   "family": "Muse Glimmer",
+   "arch": "dense 29.6B, 52 layers ([SWA-2048 x3, global x1] repeating), GQA 32/2, head 128, ViT-G/14 perception encoder",
+   "repo": "meta-models/Muse-Glimmer-1.5-30B-GGUF",
+   "quant": "Q4_K (INT4 QAT, group 256)",
+   "file": "Muse-Glimmer-1.5-30B-INT4-Q4_K.gguf",
+   "mods": [
+    "mmproj-Muse-Glimmer-1.5-30B-INT4.gguf vision projector (--mmproj, --image-max-tokens 4096)"
+   ]
+  },
+  "engine": {
+   "name": "llama.cpp",
+   "commit": "8f3abefc7",
+   "build_tag": "glimmer/g1-master",
+   "backend": "ROCm",
+   "backend_version": "ROCm 7.2.3 (hipconfig 7.2.53211-c2d9476115)",
+   "toolbox": "llama-build-rocm723"
+  },
+  "server": {
+   "ctx_size": 131072,
+   "batch": 2048,
+   "ubatch": 1024,
+   "cache_k": "f16",
+   "cache_v": "f16",
+   "flash_attn": true,
+   "threads": 24,
+   "parallel": 1,
+   "load_mode": "none",
+   "sampling": {
+    "temp": 1.0,
+    "top_p": 0.95,
+    "top_k": 64,
+    "min_p": 0.0
+   },
+   "reasoning_effort": "xhigh",
+   "extra_args": "--jinja -fa on --reasoning-effort xhigh -ngld 999 --threads-batch 24 -ngl 999 --alias Muse-Glimmer-1.5-30B",
+   "spec": {
+    "type": "draft-dflash",
+    "n_max": 7,
+    "drafter": "dflash-Muse-Glimmer-1.5-30B-INT4-Q4_K.gguf"
+   }
+  },
+  "confidence": "high"
+ },
+ "qwen38-27b/lb-a-q8": {
+  "id": "qwen38-27b/lb-a-q8",
+  "hardware": "evo-x2",
+  "evidence": [
+   "results/rocm-sweep-2026-11-22/run.sh",
+   "observed:results/rocm-sweep-2026-11-22/A_q8.jsonl"
+  ],
+  "notes": "Sweep A: ubatch 512/1024/2048 (rows carry n_ubatch) x q8_0 KV, pp4096 + tg128 at depth 0. Takeaway: ub2048 +11% prefill, decode unchanged.",
+  "model": {
+   "name": "Qwen3.8-27B",
+   "family": "Qwen3.8",
+   "arch": "qwen35 (llama.cpp arch id), dense hybrid 27B",
+   "repo": "Davidmg0815/Qwen3.8-27B-MTP-GGUF",
+   "quant": "Q6_K",
+   "file": "qwen3.8-27b-Q6_K.gguf",
+   "size_gib": 20.6,
+   "revision": "49bc76fde19cad33f71b559c3106925578f15b01"
+  },
+  "engine": {
+   "name": "llama.cpp",
+   "commit": "95b8b8ec1",
+   "build_number": 9459,
+   "backend": "ROCm",
+   "backend_version": "ROCm 7.2.3",
+   "toolbox": "llama-rocm-7.2.3"
+  },
+  "confidence": "high",
+  "server": {
+   "batch": 2048,
+   "flash_attn": true,
+   "gpu_layers": 999,
+   "threads": 24,
+   "extra_args": "-mmp 0",
+   "ubatch": "512,1024,2048",
+   "cache_k": "q8_0",
+   "cache_v": "q8_0"
+  }
+ },
+ "qwen38-27b/lb-a-f16": {
+  "id": "qwen38-27b/lb-a-f16",
+  "hardware": "evo-x2",
+  "evidence": [
+   "results/rocm-sweep-2026-11-22/run.sh",
+   "observed:results/rocm-sweep-2026-11-22/A_f16.jsonl"
+  ],
+  "notes": "Sweep A with f16 KV: same as q8_0 at depth 0.",
+  "model": {
+   "name": "Qwen3.8-27B",
+   "family": "Qwen3.8",
+   "arch": "qwen35 (llama.cpp arch id), dense hybrid 27B",
+   "repo": "Davidmg0815/Qwen3.8-27B-MTP-GGUF",
+   "quant": "Q6_K",
+   "file": "qwen3.8-27b-Q6_K.gguf",
+   "size_gib": 20.6,
+   "revision": "49bc76fde19cad33f71b559c3106925578f15b01"
+  },
+  "engine": {
+   "name": "llama.cpp",
+   "commit": "95b8b8ec1",
+   "build_number": 9459,
+   "backend": "ROCm",
+   "backend_version": "ROCm 7.2.3",
+   "toolbox": "llama-rocm-7.2.3"
+  },
+  "confidence": "high",
+  "server": {
+   "batch": 2048,
+   "flash_attn": true,
+   "gpu_layers": 999,
+   "threads": 24,
+   "extra_args": "-mmp 0",
+   "ubatch": "512,1024,2048",
+   "cache_k": "f16",
+   "cache_v": "f16"
+  }
+ },
+ "qwen38-27b/lb-b-hipblaslt": {
+  "id": "qwen38-27b/lb-b-hipblaslt",
+  "hardware": "evo-x2",
+  "evidence": [
+   "results/rocm-sweep-2026-11-22/run.sh",
+   "observed:results/rocm-sweep-2026-11-22/B.jsonl"
+  ],
+  "notes": "Sweep B: ROCBLAS_USE_HIPBLASLT=1, pp4096 at ub 512/2048, q8_0 KV. Takeaway: 3-4% slower prefill than without it (compare sweep A).",
+  "model": {
+   "name": "Qwen3.8-27B",
+   "family": "Qwen3.8",
+   "arch": "qwen35 (llama.cpp arch id), dense hybrid 27B",
+   "repo": "Davidmg0815/Qwen3.8-27B-MTP-GGUF",
+   "quant": "Q6_K",
+   "file": "qwen3.8-27b-Q6_K.gguf",
+   "size_gib": 20.6,
+   "revision": "49bc76fde19cad33f71b559c3106925578f15b01"
+  },
+  "engine": {
+   "name": "llama.cpp",
+   "commit": "95b8b8ec1",
+   "build_number": 9459,
+   "backend": "ROCm",
+   "backend_version": "ROCm 7.2.3",
+   "toolbox": "llama-rocm-7.2.3"
+  },
+  "confidence": "high",
+  "server": {
+   "batch": 2048,
+   "flash_attn": true,
+   "gpu_layers": 999,
+   "threads": 24,
+   "extra_args": "-mmp 0 (env ROCBLAS_USE_HIPBLASLT=1)",
+   "ubatch": "512,2048",
+   "cache_k": "q8_0",
+   "cache_v": "q8_0"
+  }
+ },
+ "qwen38-27b/lb-c-threads": {
+  "id": "qwen38-27b/lb-c-threads",
+  "hardware": "evo-x2",
+  "evidence": [
+   "results/rocm-sweep-2026-11-22/run.sh",
+   "observed:results/rocm-sweep-2026-11-22/C.jsonl"
+  ],
+  "notes": "Sweep C: threads 4/8/16 (rows carry n_threads), tg128, ub 512, q8_0 KV. Takeaway: no effect (9.1 tok/s for all).",
+  "model": {
+   "name": "Qwen3.8-27B",
+   "family": "Qwen3.8",
+   "arch": "qwen35 (llama.cpp arch id), dense hybrid 27B",
+   "repo": "Davidmg0815/Qwen3.8-27B-MTP-GGUF",
+   "quant": "Q6_K",
+   "file": "qwen3.8-27b-Q6_K.gguf",
+   "size_gib": 20.6,
+   "revision": "49bc76fde19cad33f71b559c3106925578f15b01"
+  },
+  "engine": {
+   "name": "llama.cpp",
+   "commit": "95b8b8ec1",
+   "build_number": 9459,
+   "backend": "ROCm",
+   "backend_version": "ROCm 7.2.3",
+   "toolbox": "llama-rocm-7.2.3"
+  },
+  "confidence": "high",
+  "server": {
+   "batch": 2048,
+   "flash_attn": true,
+   "gpu_layers": 999,
+   "threads": "4,8,16",
+   "extra_args": "-mmp 0",
+   "ubatch": 512,
+   "cache_k": "q8_0",
+   "cache_v": "q8_0"
+  }
+ },
+ "qwen38-27b/lb-d-q8": {
+  "id": "qwen38-27b/lb-d-q8",
+  "hardware": "evo-x2",
+  "evidence": [
+   "results/rocm-sweep-2026-11-22/run.sh",
+   "observed:results/rocm-sweep-2026-11-22/D_q8.jsonl"
+  ],
+  "notes": "Sweep D: depth 16K, pp1024 + tg64, ub 2048, q8_0 KV (tg 8.3 tok/s).",
+  "model": {
+   "name": "Qwen3.8-27B",
+   "family": "Qwen3.8",
+   "arch": "qwen35 (llama.cpp arch id), dense hybrid 27B",
+   "repo": "Davidmg0815/Qwen3.8-27B-MTP-GGUF",
+   "quant": "Q6_K",
+   "file": "qwen3.8-27b-Q6_K.gguf",
+   "size_gib": 20.6,
+   "revision": "49bc76fde19cad33f71b559c3106925578f15b01"
+  },
+  "engine": {
+   "name": "llama.cpp",
+   "commit": "95b8b8ec1",
+   "build_number": 9459,
+   "backend": "ROCm",
+   "backend_version": "ROCm 7.2.3",
+   "toolbox": "llama-rocm-7.2.3"
+  },
+  "confidence": "high",
+  "server": {
+   "batch": 2048,
+   "flash_attn": true,
+   "gpu_layers": 999,
+   "threads": 24,
+   "extra_args": "-mmp 0",
+   "ubatch": 2048,
+   "cache_k": "q8_0",
+   "cache_v": "q8_0"
+  }
+ },
+ "qwen38-27b/lb-d-f16": {
+  "id": "qwen38-27b/lb-d-f16",
+  "hardware": "evo-x2",
+  "evidence": [
+   "results/rocm-sweep-2026-11-22/run.sh",
+   "observed:results/rocm-sweep-2026-11-22/D_f16.jsonl"
+  ],
+  "notes": "Sweep D with f16 KV: tg 8.7 tok/s at 16K (+5% vs q8_0).",
+  "model": {
+   "name": "Qwen3.8-27B",
+   "family": "Qwen3.8",
+   "arch": "qwen35 (llama.cpp arch id), dense hybrid 27B",
+   "repo": "Davidmg0815/Qwen3.8-27B-MTP-GGUF",
+   "quant": "Q6_K",
+   "file": "qwen3.8-27b-Q6_K.gguf",
+   "size_gib": 20.6,
+   "revision": "49bc76fde19cad33f71b559c3106925578f15b01"
+  },
+  "engine": {
+   "name": "llama.cpp",
+   "commit": "95b8b8ec1",
+   "build_number": 9459,
+   "backend": "ROCm",
+   "backend_version": "ROCm 7.2.3",
+   "toolbox": "llama-rocm-7.2.3"
+  },
+  "confidence": "high",
+  "server": {
+   "batch": 2048,
+   "flash_attn": true,
+   "gpu_layers": 999,
+   "threads": 24,
+   "extra_args": "-mmp 0",
+   "ubatch": 2048,
+   "cache_k": "f16",
+   "cache_v": "f16"
+  }
+ },
+ "qwen38-27b/mtp": {
+  "id": "qwen38-27b/mtp",
+  "hardware": "evo-x2",
+  "evidence": [
+   "archive/configs-removed-models-2026-12-16b.tar.gz:lab-configs/qwen38-27b-mtp.sh",
+   "archive/lab.sh.2026-12-04.bak",
+   "docs/qwen38-27b-mtp.md",
+   "memory:project_mtp_masks_quant_speed",
+   "memory:project_upstream_issue_map"
+  ],
+  "notes": "Default Qwen3.8 config (q8_0 KV, ub 512). Flags from the archived config (its last state, 2026-12-16); the build is from the toolbox, which memory ties to Qwen3.8 MTP at 2026-11-21. Load flag picked by lab.sh at launch (--no-mmap or --load-mode none), not recorded.",
+  "model": {
+   "name": "Qwen3.8-27B",
+   "family": "Qwen3.8",
+   "arch": "qwen35 (llama.cpp arch id), dense hybrid 27B",
+   "repo": "Davidmg0815/Qwen3.8-27B-MTP-GGUF",
+   "quant": "Q6_K",
+   "file": "qwen3.8-27b-Q6_K.gguf",
+   "size_gib": 20.6,
+   "mods": [
+    "MTP draft: qwen3.8-27b-MTP-Q8_0.gguf (separate file, same repo)",
+    "mmproj: qwen3.8-27b-mmproj-F16.gguf"
+   ]
+  },
+  "engine": {
+   "name": "llama.cpp",
+   "commit": "95b8b8ec1",
+   "build_number": 9459,
+   "backend": "ROCm",
+   "backend_version": "ROCm 7.2.3",
+   "toolbox": "llama-rocm-7.2.3"
+  },
+  "confidence": "medium",
+  "server": {
+   "ctx_size": 97280,
+   "batch": 2048,
+   "ubatch": 512,
+   "cache_k": "q8_0",
+   "cache_v": "q8_0",
+   "flash_attn": true,
+   "threads": 24,
+   "threads_batch": 24,
+   "gpu_layers": 999,
+   "parallel": 1,
+   "spec": {
+    "type": "draft-mtp",
+    "n_max": 3,
+    "drafter": "qwen3.8-27b-MTP-Q8_0.gguf"
+   },
+   "sampling": {
+    "temp": 0.2,
+    "top_p": 0.95,
+    "top_k": 20,
+    "min_p": 0.0,
+    "presence_penalty": 1.5
+   },
+   "extra_args": "--reasoning off --spec-draft-ngl 99 --jinja --mmproj qwen3.8-27b-mmproj-F16.gguf"
+  }
+ },
+ "qwen38-27b/mtp-tuned": {
+  "id": "qwen38-27b/mtp-tuned",
+  "hardware": "evo-x2",
+  "evidence": [
+   "archive/configs-removed-models-2026-12-16b.tar.gz:lab-configs/qwen38-27b-mtp-tuned.sh",
+   "memory:project_rocm_flag_sweep",
+   "docs/explainer/02_decisions.md"
+  ],
+  "notes": "Tuned variant from the ROCm flag sweep: ubatch 2048 + f16 KV. Takeaway: +11.5% prefill end to end, decode unchanged on short prompts; default left unchanged.",
+  "model": {
+   "name": "Qwen3.8-27B",
+   "family": "Qwen3.8",
+   "arch": "qwen35 (llama.cpp arch id), dense hybrid 27B",
+   "repo": "Davidmg0815/Qwen3.8-27B-MTP-GGUF",
+   "quant": "Q6_K",
+   "file": "qwen3.8-27b-Q6_K.gguf",
+   "size_gib": 20.6,
+   "mods": [
+    "MTP draft: qwen3.8-27b-MTP-Q8_0.gguf (separate file, same repo)",
+    "mmproj: qwen3.8-27b-mmproj-F16.gguf"
+   ]
+  },
+  "engine": {
+   "name": "llama.cpp",
+   "commit": "95b8b8ec1",
+   "build_number": 9459,
+   "backend": "ROCm",
+   "backend_version": "ROCm 7.2.3",
+   "toolbox": "llama-rocm-7.2.3"
+  },
+  "confidence": "medium",
+  "server": {
+   "ctx_size": 97280,
+   "batch": 2048,
+   "ubatch": 2048,
+   "cache_k": "f16",
+   "cache_v": "f16",
+   "flash_attn": true,
+   "threads": 24,
+   "threads_batch": 24,
+   "gpu_layers": 999,
+   "parallel": 1,
+   "spec": {
+    "type": "draft-mtp",
+    "n_max": 3,
+    "drafter": "qwen3.8-27b-MTP-Q8_0.gguf"
+   },
+   "sampling": {
+    "temp": 0.2,
+    "top_p": 0.95,
+    "top_k": 20,
+    "min_p": 0.0,
+    "presence_penalty": 1.5
+   },
+   "extra_args": "--reasoning off --spec-draft-ngl 99 --jinja --mmproj qwen3.8-27b-mmproj-F16.gguf"
+  }
+ },
+ "qwen4-35b-a3b/lb-m1": {
+  "id": "qwen4-35b-a3b/lb-m1",
+  "hardware": "evo-x2",
+  "evidence": [
+   "observed:results/lab-contrib/qwen4/m1-base.pp.json",
+   "observed:results/lab-contrib/qwen4/r4-m1-base-a.pp.json",
+   "observed:results/lab-contrib/qwen4/deep-m1-master.json",
+   "provenance/lab-contrib/logs/qwen4-build.log"
+  ],
+  "notes": "Baseline llama-bench on the m1-master build.",
+  "model": {
+   "name": "Qwen4-35B-A3B",
+   "family": "Qwen4",
+   "arch": "qwen4exp MoE: 35B total, 3B active; 3x Gated DeltaNet + 1x Qwen Sparse Attention per block, 256 experts (8+1 active), 20B n-gram engram table, 1-layer MTP head",
+   "repo": "unsloth/Qwen4-35B-A3B-GGUF",
+   "quant": "UD-Q6_K_XL",
+   "file": "UD-Q6_K_XL/Qwen4-35B-A3B-UD-Q6_K_XL-00001-of-00002.gguf",
+   "size_gib": 48.6,
+   "mods": []
+  },
+  "engine": {
+   "name": "llama.cpp",
+   "backend": "ROCm",
+   "backend_version": "ROCm 7.2.3 (HIP 7.2.53211-c2d9476115 at the 2026-12-19 snapshot)",
+   "toolbox": "llama-build-rocm723",
+   "commit": "9cc2807ba",
+   "build_tag": "m1-master",
+   "build_number": 12989
+  },
+  "server": {
+   "batch": 2048,
+   "ubatch": 512,
+   "cache_k": "f16",
+   "cache_v": "f16",
+   "flash_attn": true,
+   "threads": 16,
+   "gpu_layers": 999,
+   "load_mode": "none",
+   "lazy_mode": "auto"
+  },
+  "confidence": "high"
+ },
+ "qwen4-35b-a3b/lb-m1-lzm-off": {
+  "id": "qwen4-35b-a3b/lb-m1-lzm-off",
+  "hardware": "evo-x2",
+  "evidence": [
+   "observed:results/lab-contrib/qwen4/m1-lzm-off.pp.json",
+   "observed:results/lab-contrib/qwen4/r4-m1-lzmoff-a.pp.json",
+   "provenance/lab-contrib/bench/run_qwen4_batch2.sh"
+  ],
+  "notes": "--lazy-mode off (n-gram table loaded into RAM up front). Takeaway (docs): same speed as auto, +22 GB RAM.",
+  "model": {
+   "name": "Qwen4-35B-A3B",
+   "family": "Qwen4",
+   "arch": "qwen4exp MoE: 35B total, 3B active; 3x Gated DeltaNet + 1x Qwen Sparse Attention per block, 256 experts (8+1 active), 20B n-gram engram table, 1-layer MTP head",
+   "repo": "unsloth/Qwen4-35B-A3B-GGUF",
+   "quant": "UD-Q6_K_XL",
+   "file": "UD-Q6_K_XL/Qwen4-35B-A3B-UD-Q6_K_XL-00001-of-00002.gguf",
+   "size_gib": 48.6,
+   "mods": []
+  },
+  "engine": {
+   "name": "llama.cpp",
+   "backend": "ROCm",
+   "backend_version": "ROCm 7.2.3 (HIP 7.2.53211-c2d9476115 at the 2026-12-19 snapshot)",
+   "toolbox": "llama-build-rocm723",
+   "commit": "9cc2807ba",
+   "build_tag": "m1-master",
+   "build_number": 12989
+  },
+  "server": {
+   "batch": 2048,
+   "ubatch": 512,
+   "cache_k": "f16",
+   "cache_v": "f16",
+   "flash_attn": true,
+   "threads": 16,
+   "gpu_layers": 999,
+   "load_mode": "none",
+   "lazy_mode": "off",
+   "extra_args": "-lzm off"
+  },
+  "confidence": "high"
+ },
+ "qwen4-35b-a3b/lb-m1-q8kv": {
+  "id": "qwen4-35b-a3b/lb-m1-q8kv",
+  "hardware": "evo-x2",
+  "evidence": [
+   "observed:results/lab-contrib/qwen4/m1-q8kv.pp.json",
+   "provenance/lab-contrib/bench/run_qwen4_batch1.sh",
+   "results/lab-contrib/qwen4/m1-q8kv.tg.err"
+  ],
+  "notes": "KV type sweep: sweep wrapper pre-sets -ctk/-ctv f16 and the override adds q8_0, so llama-bench ran all 4 K/V combos (f16/f16, f16/q8_0, q8_0/f16, q8_0/q8_0); rows carry their own type_k/type_v. Takeaway: q8_0 no faster; 'failed to restore kv cache' logged at depth with q8_0.",
+  "model": {
+   "name": "Qwen4-35B-A3B",
+   "family": "Qwen4",
+   "arch": "qwen4exp MoE: 35B total, 3B active; 3x Gated DeltaNet + 1x Qwen Sparse Attention per block, 256 experts (8+1 active), 20B n-gram engram table, 1-layer MTP head",
+   "repo": "unsloth/Qwen4-35B-A3B-GGUF",
+   "quant": "UD-Q6_K_XL",
+   "file": "UD-Q6_K_XL/Qwen4-35B-A3B-UD-Q6_K_XL-00001-of-00002.gguf",
+   "size_gib": 48.6,
+   "mods": []
+  },
+  "engine": {
+   "name": "llama.cpp",
+   "backend": "ROCm",
+   "backend_version": "ROCm 7.2.3 (HIP 7.2.53211-c2d9476115 at the 2026-12-19 snapshot)",
+   "toolbox": "llama-build-rocm723",
+   "commit": "9cc2807ba",
+   "build_tag": "m1-master",
+   "build_number": 12989
+  },
+  "server": {
+   "batch": 2048,
+   "ubatch": 512,
+   "cache_k": "f16,q8_0",
+   "cache_v": "f16,q8_0",
+   "flash_attn": true,
+   "threads": 16,
+   "gpu_layers": 999,
+   "load_mode": "none",
+   "lazy_mode": "auto",
+   "extra_args": "-ctk f16 -ctv f16 -ctk q8_0 -ctv q8_0 (repeated flag = both values tested)"
+  },
+  "confidence": "high"
+ },
+ "qwen4-35b-a3b/lb-m1-ub1024": {
+  "id": "qwen4-35b-a3b/lb-m1-ub1024",
+  "hardware": "evo-x2",
+  "evidence": [
+   "observed:results/lab-contrib/qwen4/r4-m1-ub1024.pp.json",
+   "provenance/lab-contrib/bench/run_qwen4_batch2.sh"
+  ],
+  "notes": "ubatch 1024 vs 512 (file holds both: wrapper -ub 512 plus override -ub 1024). Takeaway: ~+5% pp8192, decode unchanged -> adopted ub1024 for the server.",
+  "model": {
+   "name": "Qwen4-35B-A3B",
+   "family": "Qwen4",
+   "arch": "qwen4exp MoE: 35B total, 3B active; 3x Gated DeltaNet + 1x Qwen Sparse Attention per block, 256 experts (8+1 active), 20B n-gram engram table, 1-layer MTP head",
+   "repo": "unsloth/Qwen4-35B-A3B-GGUF",
+   "quant": "UD-Q6_K_XL",
+   "file": "UD-Q6_K_XL/Qwen4-35B-A3B-UD-Q6_K_XL-00001-of-00002.gguf",
+   "size_gib": 48.6,
+   "mods": []
+  },
+  "engine": {
+   "name": "llama.cpp",
+   "backend": "ROCm",
+   "backend_version": "ROCm 7.2.3 (HIP 7.2.53211-c2d9476115 at the 2026-12-19 snapshot)",
+   "toolbox": "llama-build-rocm723",
+   "commit": "9cc2807ba",
+   "build_tag": "m1-master",
+   "build_number": 12989
+  },
+  "server": {
+   "batch": 2048,
+   "ubatch": 1024,
+   "cache_k": "f16",
+   "cache_v": "f16",
+   "flash_attn": true,
+   "threads": 16,
+   "gpu_layers": 999,
+   "load_mode": "none",
+   "lazy_mode": "auto",
+   "extra_args": "-ub 512 -ub 1024 (both values tested)"
+  },
+  "confidence": "high"
+ },
+ "qwen4-35b-a3b/lb-m1-ub2048": {
+  "id": "qwen4-35b-a3b/lb-m1-ub2048",
+  "hardware": "evo-x2",
+  "evidence": [
+   "observed:results/lab-contrib/qwen4/r4-m1-ub2048.pp.json",
+   "provenance/lab-contrib/bench/run_qwen4_batch2.sh"
+  ],
+  "notes": "ubatch 2048 vs 512 (file holds both values).",
+  "model": {
+   "name": "Qwen4-35B-A3B",
+   "family": "Qwen4",
+   "arch": "qwen4exp MoE: 35B total, 3B active; 3x Gated DeltaNet + 1x Qwen Sparse Attention per block, 256 experts (8+1 active), 20B n-gram engram table, 1-layer MTP head",
+   "repo": "unsloth/Qwen4-35B-A3B-GGUF",
+   "quant": "UD-Q6_K_XL",
+   "file": "UD-Q6_K_XL/Qwen4-35B-A3B-UD-Q6_K_XL-00001-of-00002.gguf",
+   "size_gib": 48.6,
+   "mods": []
+  },
+  "engine": {
+   "name": "llama.cpp",
+   "backend": "ROCm",
+   "backend_version": "ROCm 7.2.3 (HIP 7.2.53211-c2d9476115 at the 2026-12-19 snapshot)",
+   "toolbox": "llama-build-rocm723",
+   "commit": "9cc2807ba",
+   "build_tag": "m1-master",
+   "build_number": 12989
+  },
+  "server": {
+   "batch": 2048,
+   "ubatch": 2048,
+   "cache_k": "f16",
+   "cache_v": "f16",
+   "flash_attn": true,
+   "threads": 16,
+   "gpu_layers": 999,
+   "load_mode": "none",
+   "lazy_mode": "auto",
+   "extra_args": "-ub 512 -ub 2048 (both values tested)"
+  },
+  "confidence": "high"
+ },
+ "qwen4-35b-a3b/lb-m2": {
+  "id": "qwen4-35b-a3b/lb-m2",
+  "hardware": "evo-x2",
+  "evidence": [
+   "observed:results/lab-contrib/qwen4/m2-base.pp.json",
+   "observed:results/lab-contrib/qwen4/deep-m2-33682.json",
+   "provenance/lab-contrib/logs/qwen4-build2.log"
+  ],
+  "notes": "m1 + PR #33682 (qwen4exp: attend to the selected cells as K/V rows at decode). Takeaway (docs): no difference except +2% tg at 64K.",
+  "model": {
+   "name": "Qwen4-35B-A3B",
+   "family": "Qwen4",
+   "arch": "qwen4exp MoE: 35B total, 3B active; 3x Gated DeltaNet + 1x Qwen Sparse Attention per block, 256 experts (8+1 active), 20B n-gram engram table, 1-layer MTP head",
+   "repo": "unsloth/Qwen4-35B-A3B-GGUF",
+   "quant": "UD-Q6_K_XL",
+   "file": "UD-Q6_K_XL/Qwen4-35B-A3B-UD-Q6_K_XL-00001-of-00002.gguf",
+   "size_gib": 48.6,
+   "mods": []
+  },
+  "engine": {
+   "name": "llama.cpp",
+   "backend": "ROCm",
+   "backend_version": "ROCm 7.2.3 (HIP 7.2.53211-c2d9476115 at the 2026-12-19 snapshot)",
+   "toolbox": "llama-build-rocm723",
+   "commit": "3d871846e",
+   "base_commit": "9cc2807ba",
+   "prs": [
+    33682
+   ],
+   "build_tag": "m2-33682",
+   "build_number": 12990
+  },
+  "server": {
+   "batch": 2048,
+   "ubatch": 512,
+   "cache_k": "f16",
+   "cache_v": "f16",
+   "flash_attn": true,
+   "threads": 16,
+   "gpu_layers": 999,
+   "load_mode": "none",
+   "lazy_mode": "auto"
+  },
+  "confidence": "high"
+ },
+ "qwen4-35b-a3b/lb-m2-q8kv": {
+  "id": "qwen4-35b-a3b/lb-m2-q8kv",
+  "hardware": "evo-x2",
+  "evidence": [
+   "observed:results/lab-contrib/qwen4/m2-q8kv.pp.json",
+   "provenance/lab-contrib/bench/run_qwen4_batch1.sh"
+  ],
+  "notes": "KV type sweep on m2 (all 4 K/V combos in the file, see lb-m1-q8kv).",
+  "model": {
+   "name": "Qwen4-35B-A3B",
+   "family": "Qwen4",
+   "arch": "qwen4exp MoE: 35B total, 3B active; 3x Gated DeltaNet + 1x Qwen Sparse Attention per block, 256 experts (8+1 active), 20B n-gram engram table, 1-layer MTP head",
+   "repo": "unsloth/Qwen4-35B-A3B-GGUF",
+   "quant": "UD-Q6_K_XL",
+   "file": "UD-Q6_K_XL/Qwen4-35B-A3B-UD-Q6_K_XL-00001-of-00002.gguf",
+   "size_gib": 48.6,
+   "mods": []
+  },
+  "engine": {
+   "name": "llama.cpp",
+   "backend": "ROCm",
+   "backend_version": "ROCm 7.2.3 (HIP 7.2.53211-c2d9476115 at the 2026-12-19 snapshot)",
+   "toolbox": "llama-build-rocm723",
+   "commit": "3d871846e",
+   "base_commit": "9cc2807ba",
+   "prs": [
+    33682
+   ],
+   "build_tag": "m2-33682",
+   "build_number": 12990
+  },
+  "server": {
+   "batch": 2048,
+   "ubatch": 512,
+   "cache_k": "f16,q8_0",
+   "cache_v": "f16,q8_0",
+   "flash_attn": true,
+   "threads": 16,
+   "gpu_layers": 999,
+   "load_mode": "none",
+   "lazy_mode": "auto",
+   "extra_args": "-ctk f16 -ctv f16 -ctk q8_0 -ctv q8_0 (repeated flag = both values tested)"
+  },
+  "confidence": "high"
+ },
+ "qwen4-35b-a3b/tbo-m1": {
+  "id": "qwen4-35b-a3b/tbo-m1",
+  "hardware": "evo-x2",
+  "confidence": "low",
+  "evidence": [
+   "results/lab-contrib/qwen4/tbo-MUL_MAT.log",
+   "provenance/lab-contrib/logs/qwen4-build.log",
+   "provenance/lab-contrib/logs/qwen4-build2.log",
+   "provenance/lab-contrib/scripts/build-qwen4.sh"
+  ],
+  "notes": "test-backend-ops correctness (ROCm0 vs CPU) on the ops qwen4exp uses; no model loaded. Binary inferred from timing: logs written 15:10-15:12, after the m1 build finished (15:03) and before m2 was copied out (15:14). The command line is not recorded.",
+  "model": {
+   "name": "Qwen4-35B-A3B",
+   "family": "Qwen4",
+   "arch": "op-level test, no model file"
+  },
+  "engine": {
+   "name": "llama.cpp",
+   "commit": "9cc2807ba",
+   "build_tag": "m1-master",
+   "backend": "ROCm",
+   "backend_version": "ROCm 7.2.3 (HIP 7.2.53211-c2d9476115 at the 2026-12-19 snapshot)",
+   "toolbox": "llama-build-rocm723"
+  }
+ },
+ "qwen4-35b-a3b/m3-live-mtp2": {
+  "id": "qwen4-35b-a3b/m3-live-mtp2",
+  "hardware": "evo-x2",
+  "evidence": [
+   "memory:project_qwen4_35b_recipe",
+   "ssh ai-lab: git log -1 0bc838c75 (worktrees/qwen4)"
+  ],
+  "notes": "m3-master (master 2026-12-10), MTP n2.",
+  "model": {
+   "name": "Qwen4-35B-A3B",
+   "family": "Qwen4",
+   "arch": "qwen4exp MoE: 35B total, 3B active; 3x Gated DeltaNet + 1x Qwen Sparse Attention per block, 256 experts (8+1 active), 20B n-gram engram table, 1-layer MTP head",
+   "repo": "unsloth/Qwen4-35B-A3B-GGUF",
+   "quant": "UD-Q6_K_XL",
+   "file": "UD-Q6_K_XL/Qwen4-35B-A3B-UD-Q6_K_XL-00001-of-00002.gguf",
+   "size_gib": 48.6,
+   "mods": [
+    "MTP head: Dec-4 release (old)",
+    "mmproj-F16.gguf (vision projector)"
+   ],
+   "lora": {
+    "repo": "LPFchan/Qwen4-35B-A3B-Multilingual-Fix-LoRA",
+    "revision": "2e357d56",
+    "scale": 0.7
+   }
+  },
+  "engine": {
+   "name": "llama.cpp",
+   "backend": "ROCm",
+   "backend_version": "ROCm 7.2.3 (HIP 7.2.53211-c2d9476115 at the 2026-12-19 snapshot)",
+   "toolbox": "llama-build-rocm723",
+   "commit": "0bc838c75",
+   "build_tag": "m3-master",
+   "build_number": 13150
+  },
+  "server": {
+   "ctx_size": 131072,
+   "batch": 2048,
+   "ubatch": 1024,
+   "cache_k": "f16",
+   "cache_v": "f16",
+   "flash_attn": true,
+   "threads": 24,
+   "threads_batch": 24,
+   "gpu_layers": 999,
+   "parallel": 1,
+   "load_mode": "none",
+   "sampling": {
+    "temp": 1.0,
+    "top_p": 0.95,
+    "top_k": 20,
+    "min_p": 0.0
+   },
+   "extra_args": "--jinja --alias Qwen4-35B-A3B",
+   "reasoning_effort": "xhigh",
+   "spec": {
+    "type": "draft-mtp",
+    "n_max": 2,
+    "drafter": "MTP head inside the target GGUF"
+   }
+  },
+  "confidence": "medium"
+ },
+ "qwen4-35b-a3b/m3-live-mtp3": {
+  "id": "qwen4-35b-a3b/m3-live-mtp3",
+  "hardware": "evo-x2",
+  "evidence": [
+   "memory:project_qwen4_35b_recipe",
+   "ssh ai-lab: git log -1 0bc838c75 (worktrees/qwen4)"
+  ],
+  "notes": "m3-master, MTP n3: tests whether #33778 (MTP hnorm) makes depth 3 pay off. Takeaway: no (50.3 tok/s, accept 0.45), n2 kept.",
+  "model": {
+   "name": "Qwen4-35B-A3B",
+   "family": "Qwen4",
+   "arch": "qwen4exp MoE: 35B total, 3B active; 3x Gated DeltaNet + 1x Qwen Sparse Attention per block, 256 experts (8+1 active), 20B n-gram engram table, 1-layer MTP head",
+   "repo": "unsloth/Qwen4-35B-A3B-GGUF",
+   "quant": "UD-Q6_K_XL",
+   "file": "UD-Q6_K_XL/Qwen4-35B-A3B-UD-Q6_K_XL-00001-of-00002.gguf",
+   "size_gib": 48.6,
+   "mods": [
+    "MTP head: Dec-4 release (old)",
+    "mmproj-F16.gguf (vision projector)"
+   ],
+   "lora": {
+    "repo": "LPFchan/Qwen4-35B-A3B-Multilingual-Fix-LoRA",
+    "revision": "2e357d56",
+    "scale": 0.7
+   }
+  },
+  "engine": {
+   "name": "llama.cpp",
+   "backend": "ROCm",
+   "backend_version": "ROCm 7.2.3 (HIP 7.2.53211-c2d9476115 at the 2026-12-19 snapshot)",
+   "toolbox": "llama-build-rocm723",
+   "commit": "0bc838c75",
+   "build_tag": "m3-master",
+   "build_number": 13150
+  },
+  "server": {
+   "ctx_size": 131072,
+   "batch": 2048,
+   "ubatch": 1024,
+   "cache_k": "f16",
+   "cache_v": "f16",
+   "flash_attn": true,
+   "threads": 24,
+   "threads_batch": 24,
+   "gpu_layers": 999,
+   "parallel": 1,
+   "load_mode": "none",
+   "sampling": {
+    "temp": 1.0,
+    "top_p": 0.95,
+    "top_k": 20,
+    "min_p": 0.0
+   },
+   "extra_args": "--jinja --alias Qwen4-35B-A3B",
+   "reasoning_effort": "xhigh",
+   "spec": {
+    "type": "draft-mtp",
+    "n_max": 3,
+    "drafter": "MTP head inside the target GGUF"
+   }
+  },
+  "confidence": "medium"
+ },
+ "qwen4-35b-a3b/m4-live-mtp2": {
+  "id": "qwen4-35b-a3b/m4-live-mtp2",
+  "hardware": "evo-x2",
+  "evidence": [
+   "memory:project_qwen4_35b_recipe",
+   "ssh ai-lab: builds/qwen4/m4-build.log"
+  ],
+  "notes": "m4-master (1f48d0c2d: +#34164 PLE direct conv, +#33007 QSA K/V row lists, +#34398), MTP n2.",
+  "model": {
+   "name": "Qwen4-35B-A3B",
+   "family": "Qwen4",
+   "arch": "qwen4exp MoE: 35B total, 3B active; 3x Gated DeltaNet + 1x Qwen Sparse Attention per block, 256 experts (8+1 active), 20B n-gram engram table, 1-layer MTP head",
+   "repo": "unsloth/Qwen4-35B-A3B-GGUF",
+   "quant": "UD-Q6_K_XL",
+   "file": "UD-Q6_K_XL/Qwen4-35B-A3B-UD-Q6_K_XL-00001-of-00002.gguf",
+   "size_gib": 48.6,
+   "mods": [
+    "MTP head: Dec-4 release (old)",
+    "mmproj-F16.gguf (vision projector)"
+   ],
+   "lora": {
+    "repo": "LPFchan/Qwen4-35B-A3B-Multilingual-Fix-LoRA",
+    "revision": "2e357d56",
+    "scale": 0.7
+   }
+  },
+  "engine": {
+   "name": "llama.cpp",
+   "backend": "ROCm",
+   "backend_version": "ROCm 7.2.3 (HIP 7.2.53211-c2d9476115 at the 2026-12-19 snapshot)",
+   "toolbox": "llama-build-rocm723",
+   "commit": "1f48d0c2d",
+   "build_tag": "m4-master"
+  },
+  "server": {
+   "ctx_size": 131072,
+   "batch": 2048,
+   "ubatch": 1024,
+   "cache_k": "f16",
+   "cache_v": "f16",
+   "flash_attn": true,
+   "threads": 24,
+   "threads_batch": 24,
+   "gpu_layers": 999,
+   "parallel": 1,
+   "load_mode": "none",
+   "sampling": {
+    "temp": 1.0,
+    "top_p": 0.95,
+    "top_k": 20,
+    "min_p": 0.0
+   },
+   "extra_args": "--jinja --alias Qwen4-35B-A3B",
+   "reasoning_effort": "xhigh",
+   "spec": {
+    "type": "draft-mtp",
+    "n_max": 2,
+    "drafter": "MTP head inside the target GGUF"
+   }
+  },
+  "confidence": "medium"
+ },
+ "qwen4-35b-a3b/m5-live-mtp2": {
+  "id": "qwen4-35b-a3b/m5-live-mtp2",
+  "hardware": "evo-x2",
+  "evidence": [
+   "memory:project_qwen4_35b_recipe",
+   "provenance/lab-snapshot-2026-12-19.txt",
+   "ssh ai-lab: git log -1 4276af8fc (parents 1f48d0c2d eae319b8f d2e880937)"
+  ],
+  "notes": "m5 = m4 + open PRs #33873 (QSA indexer bypass, head eae319b8f) + #34386 (ssm_conv prompt tiling, head d2e880937), MTP n2, Dec-4 files. Became the :8999 build on 2026-12-12.",
+  "model": {
+   "name": "Qwen4-35B-A3B",
+   "family": "Qwen4",
+   "arch": "qwen4exp MoE: 35B total, 3B active; 3x Gated DeltaNet + 1x Qwen Sparse Attention per block, 256 experts (8+1 active), 20B n-gram engram table, 1-layer MTP head",
+   "repo": "unsloth/Qwen4-35B-A3B-GGUF",
+   "quant": "UD-Q6_K_XL",
+   "file": "UD-Q6_K_XL/Qwen4-35B-A3B-UD-Q6_K_XL-00001-of-00002.gguf",
+   "size_gib": 48.6,
+   "mods": [
+    "MTP head: Dec-4 release (old)",
+    "mmproj-F16.gguf (vision projector)"
+   ],
+   "lora": {
+    "repo": "LPFchan/Qwen4-35B-A3B-Multilingual-Fix-LoRA",
+    "revision": "2e357d56",
+    "scale": 0.7
+   }
+  },
+  "engine": {
+   "name": "llama.cpp",
+   "backend": "ROCm",
+   "backend_version": "ROCm 7.2.3 (HIP 7.2.53211-c2d9476115 at the 2026-12-19 snapshot)",
+   "toolbox": "llama-build-rocm723",
+   "commit": "4276af8fc",
+   "base_commit": "1f48d0c2d",
+   "prs": [
+    33873,
+    34386
+   ],
+   "build_tag": "m5-33873-34386"
+  },
+  "server": {
+   "ctx_size": 131072,
+   "batch": 2048,
+   "ubatch": 1024,
+   "cache_k": "f16",
+   "cache_v": "f16",
+   "flash_attn": true,
+   "threads": 24,
+   "threads_batch": 24,
+   "gpu_layers": 999,
+   "parallel": 1,
+   "load_mode": "none",
+   "sampling": {
+    "temp": 1.0,
+    "top_p": 0.95,
+    "top_k": 20,
+    "min_p": 0.0
+   },
+   "extra_args": "--jinja --alias Qwen4-35B-A3B",
+   "reasoning_effort": "xhigh",
+   "spec": {
+    "type": "draft-mtp",
+    "n_max": 2,
+    "drafter": "MTP head inside the target GGUF"
+   }
+  },
+  "confidence": "medium"
+ },
+ "qwen4-35b-a3b/m5-mtp1207-mtp2": {
+  "id": "qwen4-35b-a3b/m5-mtp1207-mtp2",
+  "hardware": "evo-x2",
+  "evidence": [
+   "lab-configs/qwen4-35b-a3b.sh",
+   "memory:project_qwen4_mtp_dec7"
+  ],
+  "notes": "Dec-7 MTP re-sweep, n-max 2 (config comment: 56.7 tok/s, accept 0.62).",
+  "model": {
+   "name": "Qwen4-35B-A3B",
+   "family": "Qwen4",
+   "arch": "qwen4exp MoE: 35B total, 3B active; 3x Gated DeltaNet + 1x Qwen Sparse Attention per block, 256 experts (8+1 active), 20B n-gram engram table, 1-layer MTP head",
+   "repo": "unsloth/Qwen4-35B-A3B-GGUF",
+   "quant": "UD-Q6_K_XL",
+   "file": "UD-Q6_K_XL-mtp1207/Qwen4-35B-A3B-UD-Q6_K_XL-00001-of-00002.gguf",
+   "size_gib": 48.6,
+   "mods": [
+    "MTP head: Dec-7 release grafted with unsloth MTP/graft_mtp.py (MTP sha256 106ea147..., old 078773...)",
+    "mmproj-F16.gguf (vision projector)"
+   ],
+   "lora": {
+    "repo": "LPFchan/Qwen4-35B-A3B-Multilingual-Fix-LoRA",
+    "revision": "2e357d56",
+    "scale": 0.7
+   }
+  },
+  "engine": {
+   "name": "llama.cpp",
+   "backend": "ROCm",
+   "backend_version": "ROCm 7.2.3 (HIP 7.2.53211-c2d9476115 at the 2026-12-19 snapshot)",
+   "toolbox": "llama-build-rocm723",
+   "commit": "4276af8fc",
+   "base_commit": "1f48d0c2d",
+   "prs": [
+    33873,
+    34386
+   ],
+   "build_tag": "m5-33873-34386"
+  },
+  "server": {
+   "ctx_size": 131072,
+   "batch": 2048,
+   "ubatch": 1024,
+   "cache_k": "f16",
+   "cache_v": "f16",
+   "flash_attn": true,
+   "threads": 24,
+   "threads_batch": 24,
+   "gpu_layers": 999,
+   "parallel": 1,
+   "load_mode": "none",
+   "sampling": {
+    "temp": 1.0,
+    "top_p": 0.95,
+    "top_k": 20,
+    "min_p": 0.0
+   },
+   "extra_args": "--jinja --alias Qwen4-35B-A3B",
+   "reasoning_effort": "xhigh",
+   "spec": {
+    "type": "draft-mtp",
+    "n_max": 2,
+    "drafter": "MTP head inside the target GGUF"
+   }
+  },
+  "confidence": "medium"
+ },
+ "qwen4-35b-a3b/m5-mtp1207-mtp3": {
+  "id": "qwen4-35b-a3b/m5-mtp1207-mtp3",
+  "hardware": "evo-x2",
+  "evidence": [
+   "lab-configs/_ab-m5-mtp3.sh",
+   "lab-configs/qwen4-35b-a3b.sh",
+   "memory:project_qwen4_mtp_dec7"
+  ],
+  "notes": "Dec-7 MTP, n-max 3 on m5: the :8999 default since 2026-12-16 (64.8 tok/s in the re-sweep).",
+  "model": {
+   "name": "Qwen4-35B-A3B",
+   "family": "Qwen4",
+   "arch": "qwen4exp MoE: 35B total, 3B active; 3x Gated DeltaNet + 1x Qwen Sparse Attention per block, 256 experts (8+1 active), 20B n-gram engram table, 1-layer MTP head",
+   "repo": "unsloth/Qwen4-35B-A3B-GGUF",
+   "quant": "UD-Q6_K_XL",
+   "file": "UD-Q6_K_XL-mtp1207/Qwen4-35B-A3B-UD-Q6_K_XL-00001-of-00002.gguf",
+   "size_gib": 48.6,
+   "mods": [
+    "MTP head: Dec-7 release grafted with unsloth MTP/graft_mtp.py (MTP sha256 106ea147..., old 078773...)",
+    "mmproj-F16.gguf (vision projector)"
+   ],
+   "lora": {
+    "repo": "LPFchan/Qwen4-35B-A3B-Multilingual-Fix-LoRA",
+    "revision": "2e357d56",
+    "scale": 0.7
+   }
+  },
+  "engine": {
+   "name": "llama.cpp",
+   "backend": "ROCm",
+   "backend_version": "ROCm 7.2.3 (HIP 7.2.53211-c2d9476115 at the 2026-12-19 snapshot)",
+   "toolbox": "llama-build-rocm723",
+   "commit": "4276af8fc",
+   "base_commit": "1f48d0c2d",
+   "prs": [
+    33873,
+    34386
+   ],
+   "build_tag": "m5-33873-34386"
+  },
+  "server": {
+   "ctx_size": 131072,
+   "batch": 2048,
+   "ubatch": 1024,
+   "cache_k": "f16",
+   "cache_v": "f16",
+   "flash_attn": true,
+   "threads": 24,
+   "threads_batch": 24,
+   "gpu_layers": 999,
+   "parallel": 1,
+   "load_mode": "none",
+   "sampling": {
+    "temp": 1.0,
+    "top_p": 0.95,
+    "top_k": 20,
+    "min_p": 0.0
+   },
+   "extra_args": "--jinja --alias Qwen4-35B-A3B",
+   "reasoning_effort": "xhigh",
+   "spec": {
+    "type": "draft-mtp",
+    "n_max": 3,
+    "drafter": "MTP head inside the target GGUF"
+   }
+  },
+  "confidence": "high"
+ },
+ "qwen4-35b-a3b/m5-mtp1207-mtp4": {
+  "id": "qwen4-35b-a3b/m5-mtp1207-mtp4",
+  "hardware": "evo-x2",
+  "evidence": [
+   "lab-configs/qwen4-35b-a3b.sh",
+   "memory:project_qwen4_mtp_dec7"
+  ],
+  "notes": "Dec-7 MTP re-sweep, n-max 4 (48.8 tok/s, accept 0.44).",
+  "model": {
+   "name": "Qwen4-35B-A3B",
+   "family": "Qwen4",
+   "arch": "qwen4exp MoE: 35B total, 3B active; 3x Gated DeltaNet + 1x Qwen Sparse Attention per block, 256 experts (8+1 active), 20B n-gram engram table, 1-layer MTP head",
+   "repo": "unsloth/Qwen4-35B-A3B-GGUF",
+   "quant": "UD-Q6_K_XL",
+   "file": "UD-Q6_K_XL-mtp1207/Qwen4-35B-A3B-UD-Q6_K_XL-00001-of-00002.gguf",
+   "size_gib": 48.6,
+   "mods": [
+    "MTP head: Dec-7 release grafted with unsloth MTP/graft_mtp.py (MTP sha256 106ea147..., old 078773...)",
+    "mmproj-F16.gguf (vision projector)"
+   ],
+   "lora": {
+    "repo": "LPFchan/Qwen4-35B-A3B-Multilingual-Fix-LoRA",
+    "revision": "2e357d56",
+    "scale": 0.7
+   }
+  },
+  "engine": {
+   "name": "llama.cpp",
+   "backend": "ROCm",
+   "backend_version": "ROCm 7.2.3 (HIP 7.2.53211-c2d9476115 at the 2026-12-19 snapshot)",
+   "toolbox": "llama-build-rocm723",
+   "commit": "4276af8fc",
+   "base_commit": "1f48d0c2d",
+   "prs": [
+    33873,
+    34386
+   ],
+   "build_tag": "m5-33873-34386"
+  },
+  "server": {
+   "ctx_size": 131072,
+   "batch": 2048,
+   "ubatch": 1024,
+   "cache_k": "f16",
+   "cache_v": "f16",
+   "flash_attn": true,
+   "threads": 24,
+   "threads_batch": 24,
+   "gpu_layers": 999,
+   "parallel": 1,
+   "load_mode": "none",
+   "sampling": {
+    "temp": 1.0,
+    "top_p": 0.95,
+    "top_k": 20,
+    "min_p": 0.0
+   },
+   "extra_args": "--jinja --alias Qwen4-35B-A3B",
+   "reasoning_effort": "xhigh",
+   "spec": {
+    "type": "draft-mtp",
+    "n_max": 4,
+    "drafter": "MTP head inside the target GGUF"
+   }
+  },
+  "confidence": "medium"
+ },
+ "qwen4-35b-a3b/m6-mtp3": {
+  "id": "qwen4-35b-a3b/m6-mtp3",
+  "hardware": "evo-x2",
+  "evidence": [
+   "lab-configs/_ab-m6-mtp3.sh",
+   "provenance/lab-snapshot-2026-12-19.txt",
+   "ssh ai-lab: git log m6-prs (8bed7c259 = 3be4d10d9 + eae319b8f + d2e880937)"
+  ],
+  "notes": "m6 build (master 2026-12-16 + #33873 + #34386 + local adapt commit), MTP n3: build A/B against m5 and the MTP baseline for the DFlash2 sweep.",
+  "model": {
+   "name": "Qwen4-35B-A3B",
+   "family": "Qwen4",
+   "arch": "qwen4exp MoE: 35B total, 3B active; 3x Gated DeltaNet + 1x Qwen Sparse Attention per block, 256 experts (8+1 active), 20B n-gram engram table, 1-layer MTP head",
+   "repo": "unsloth/Qwen4-35B-A3B-GGUF",
+   "quant": "UD-Q6_K_XL",
+   "file": "UD-Q6_K_XL-mtp1207/Qwen4-35B-A3B-UD-Q6_K_XL-00001-of-00002.gguf",
+   "size_gib": 48.6,
+   "mods": [
+    "MTP head: Dec-7 release grafted with unsloth MTP/graft_mtp.py (MTP sha256 106ea147..., old 078773...)",
+    "mmproj-F16.gguf (vision projector)"
+   ],
+   "lora": {
+    "repo": "LPFchan/Qwen4-35B-A3B-Multilingual-Fix-LoRA",
+    "revision": "2e357d56",
+    "scale": 0.7
+   }
+  },
+  "engine": {
+   "name": "llama.cpp",
+   "backend": "ROCm",
+   "backend_version": "ROCm 7.2.3 (HIP 7.2.53211-c2d9476115 at the 2026-12-19 snapshot)",
+   "toolbox": "llama-build-rocm723",
+   "commit": "c72ddfe60",
+   "base_commit": "3be4d10d9",
+   "prs": [
+    33873,
+    34386
+   ],
+   "build_tag": "m6-33873-34386"
+  },
+  "server": {
+   "ctx_size": 131072,
+   "batch": 2048,
+   "ubatch": 1024,
+   "cache_k": "f16",
+   "cache_v": "f16",
+   "flash_attn": true,
+   "threads": 24,
+   "threads_batch": 24,
+   "gpu_layers": 999,
+   "parallel": 1,
+   "load_mode": "none",
+   "sampling": {
+    "temp": 1.0,
+    "top_p": 0.95,
+    "top_k": 20,
+    "min_p": 0.0
+   },
+   "extra_args": "--jinja --alias Qwen4-35B-A3B",
+   "reasoning_effort": "xhigh",
+   "spec": {
+    "type": "draft-mtp",
+    "n_max": 3,
+    "drafter": "MTP head inside the target GGUF"
+   }
+  },
+  "confidence": "high"
+ },
+ "qwen4-35b-a3b/m6-df2-n2": {
+  "id": "qwen4-35b-a3b/m6-df2-n2",
+  "hardware": "evo-x2",
+  "evidence": [
+   "lab-configs/_ab-m6-df2-n2.sh",
+   "memory:project_upstream_issue_map",
+   "ssh ai-lab: ls models/qwen4/dflash2 (dflash-Qwen4-35B-A3B-Q8_0-attn.gguf, 431124608 bytes, 2026-12-16 18:50)"
+  ],
+  "notes": "DFlash2 drafter (#33695, merged 2026-12-16) instead of the built-in MTP head, n-max 2. Drafter = the -attn copy of unsloth's MTP/dflash-Qwen4-35B-A3B-Q8_0.gguf; unsloth's file lacks the dflash.target_feature_tap=attn_input key, so the -attn copy is presumably the metadata-patched one (not recorded how).",
+  "model": {
+   "name": "Qwen4-35B-A3B",
+   "family": "Qwen4",
+   "arch": "qwen4exp MoE: 35B total, 3B active; 3x Gated DeltaNet + 1x Qwen Sparse Attention per block, 256 experts (8+1 active), 20B n-gram engram table, 1-layer MTP head",
+   "repo": "unsloth/Qwen4-35B-A3B-GGUF",
+   "quant": "UD-Q6_K_XL",
+   "file": "UD-Q6_K_XL-mtp1207/Qwen4-35B-A3B-UD-Q6_K_XL-00001-of-00002.gguf",
+   "size_gib": 48.6,
+   "mods": [
+    "MTP head: Dec-7 release grafted with unsloth MTP/graft_mtp.py (MTP sha256 106ea147..., old 078773...)",
+    "mmproj-F16.gguf (vision projector)"
+   ],
+   "lora": {
+    "repo": "LPFchan/Qwen4-35B-A3B-Multilingual-Fix-LoRA",
+    "revision": "2e357d56",
+    "scale": 0.7
+   }
+  },
+  "engine": {
+   "name": "llama.cpp",
+   "backend": "ROCm",
+   "backend_version": "ROCm 7.2.3 (HIP 7.2.53211-c2d9476115 at the 2026-12-19 snapshot)",
+   "toolbox": "llama-build-rocm723",
+   "commit": "c72ddfe60",
+   "base_commit": "3be4d10d9",
+   "prs": [
+    33873,
+    34386
+   ],
+   "build_tag": "m6-33873-34386"
+  },
+  "server": {
+   "ctx_size": 131072,
+   "batch": 2048,
+   "ubatch": 1024,
+   "cache_k": "f16",
+   "cache_v": "f16",
+   "flash_attn": true,
+   "threads": 24,
+   "threads_batch": 24,
+   "gpu_layers": 999,
+   "parallel": 1,
+   "load_mode": "none",
+   "sampling": {
+    "temp": 1.0,
+    "top_p": 0.95,
+    "top_k": 20,
+    "min_p": 0.0
+   },
+   "extra_args": "--jinja --alias Qwen4-35B-A3B",
+   "reasoning_effort": "xhigh",
+   "spec": {
+    "type": "draft-dflash2",
+    "n_max": 2,
+    "drafter": "dflash-Qwen4-35B-A3B-Q8_0-attn.gguf (unsloth/Qwen4-35B-A3B-GGUF MTP/dflash-Qwen4-35B-A3B-Q8_0.gguf, attn_input tap)"
+   }
+  },
+  "confidence": "high"
+ },
+ "qwen4-35b-a3b/m6-df2-n3": {
+  "id": "qwen4-35b-a3b/m6-df2-n3",
+  "hardware": "evo-x2",
+  "evidence": [
+   "lab-configs/_ab-m6-df2-n3.sh"
+  ],
+  "notes": "DFlash2 (attn tap) n-max 3.",
+  "model": {
+   "name": "Qwen4-35B-A3B",
+   "family": "Qwen4",
+   "arch": "qwen4exp MoE: 35B total, 3B active; 3x Gated DeltaNet + 1x Qwen Sparse Attention per block, 256 experts (8+1 active), 20B n-gram engram table, 1-layer MTP head",
+   "repo": "unsloth/Qwen4-35B-A3B-GGUF",
+   "quant": "UD-Q6_K_XL",
+   "file": "UD-Q6_K_XL-mtp1207/Qwen4-35B-A3B-UD-Q6_K_XL-00001-of-00002.gguf",
+   "size_gib": 48.6,
+   "mods": [
+    "MTP head: Dec-7 release grafted with unsloth MTP/graft_mtp.py (MTP sha256 106ea147..., old 078773...)",
+    "mmproj-F16.gguf (vision projector)"
+   ],
+   "lora": {
+    "repo": "LPFchan/Qwen4-35B-A3B-Multilingual-Fix-LoRA",
+    "revision": "2e357d56",
+    "scale": 0.7
+   }
+  },
+  "engine": {
+   "name": "llama.cpp",
+   "backend": "ROCm",
+   "backend_version": "ROCm 7.2.3 (HIP 7.2.53211-c2d9476115 at the 2026-12-19 snapshot)",
+   "toolbox": "llama-build-rocm723",
+   "commit": "c72ddfe60",
+   "base_commit": "3be4d10d9",
+   "prs": [
+    33873,
+    34386
+   ],
+   "build_tag": "m6-33873-34386"
+  },
+  "server": {
+   "ctx_size": 131072,
+   "batch": 2048,
+   "ubatch": 1024,
+   "cache_k": "f16",
+   "cache_v": "f16",
+   "flash_attn": true,
+   "threads": 24,
+   "threads_batch": 24,
+   "gpu_layers": 999,
+   "parallel": 1,
+   "load_mode": "none",
+   "sampling": {
+    "temp": 1.0,
+    "top_p": 0.95,
+    "top_k": 20,
+    "min_p": 0.0
+   },
+   "extra_args": "--jinja --alias Qwen4-35B-A3B",
+   "reasoning_effort": "xhigh",
+   "spec": {
+    "type": "draft-dflash2",
+    "n_max": 3,
+    "drafter": "dflash-Qwen4-35B-A3B-Q8_0-attn.gguf (unsloth/Qwen4-35B-A3B-GGUF MTP/dflash-Qwen4-35B-A3B-Q8_0.gguf, attn_input tap)"
+   }
+  },
+  "confidence": "high"
+ },
+ "qwen4-35b-a3b/m6-df2-n4": {
+  "id": "qwen4-35b-a3b/m6-df2-n4",
+  "hardware": "evo-x2",
+  "evidence": [
+   "lab-configs/_ab-m6-df2-n4.sh"
+  ],
+  "notes": "DFlash2 (attn tap) n-max 4.",
+  "model": {
+   "name": "Qwen4-35B-A3B",
+   "family": "Qwen4",
+   "arch": "qwen4exp MoE: 35B total, 3B active; 3x Gated DeltaNet + 1x Qwen Sparse Attention per block, 256 experts (8+1 active), 20B n-gram engram table, 1-layer MTP head",
+   "repo": "unsloth/Qwen4-35B-A3B-GGUF",
+   "quant": "UD-Q6_K_XL",
+   "file": "UD-Q6_K_XL-mtp1207/Qwen4-35B-A3B-UD-Q6_K_XL-00001-of-00002.gguf",
+   "size_gib": 48.6,
+   "mods": [
+    "MTP head: Dec-7 release grafted with unsloth MTP/graft_mtp.py (MTP sha256 106ea147..., old 078773...)",
+    "mmproj-F16.gguf (vision projector)"
+   ],
+   "lora": {
+    "repo": "LPFchan/Qwen4-35B-A3B-Multilingual-Fix-LoRA",
+    "revision": "2e357d56",
+    "scale": 0.7
+   }
+  },
+  "engine": {
+   "name": "llama.cpp",
+   "backend": "ROCm",
+   "backend_version": "ROCm 7.2.3 (HIP 7.2.53211-c2d9476115 at the 2026-12-19 snapshot)",
+   "toolbox": "llama-build-rocm723",
+   "commit": "c72ddfe60",
+   "base_commit": "3be4d10d9",
+   "prs": [
+    33873,
+    34386
+   ],
+   "build_tag": "m6-33873-34386"
+  },
+  "server": {
+   "ctx_size": 131072,
+   "batch": 2048,
+   "ubatch": 1024,
+   "cache_k": "f16",
+   "cache_v": "f16",
+   "flash_attn": true,
+   "threads": 24,
+   "threads_batch": 24,
+   "gpu_layers": 999,
+   "parallel": 1,
+   "load_mode": "none",
+   "sampling": {
+    "temp": 1.0,
+    "top_p": 0.95,
+    "top_k": 20,
+    "min_p": 0.0
+   },
+   "extra_args": "--jinja --alias Qwen4-35B-A3B",
+   "reasoning_effort": "xhigh",
+   "spec": {
+    "type": "draft-dflash2",
+    "n_max": 4,
+    "drafter": "dflash-Qwen4-35B-A3B-Q8_0-attn.gguf (unsloth/Qwen4-35B-A3B-GGUF MTP/dflash-Qwen4-35B-A3B-Q8_0.gguf, attn_input tap)"
+   }
+  },
+  "confidence": "high"
+ },
+ "qwen4-35b-a3b/m6-df2-n5": {
+  "id": "qwen4-35b-a3b/m6-df2-n5",
+  "hardware": "evo-x2",
+  "evidence": [
+   "lab-configs/_ab-m6-df2-n5.sh"
+  ],
+  "notes": "DFlash2 (attn tap) n-max 5.",
+  "model": {
+   "name": "Qwen4-35B-A3B",
+   "family": "Qwen4",
+   "arch": "qwen4exp MoE: 35B total, 3B active; 3x Gated DeltaNet + 1x Qwen Sparse Attention per block, 256 experts (8+1 active), 20B n-gram engram table, 1-layer MTP head",
+   "repo": "unsloth/Qwen4-35B-A3B-GGUF",
+   "quant": "UD-Q6_K_XL",
+   "file": "UD-Q6_K_XL-mtp1207/Qwen4-35B-A3B-UD-Q6_K_XL-00001-of-00002.gguf",
+   "size_gib": 48.6,
+   "mods": [
+    "MTP head: Dec-7 release grafted with unsloth MTP/graft_mtp.py (MTP sha256 106ea147..., old 078773...)",
+    "mmproj-F16.gguf (vision projector)"
+   ],
+   "lora": {
+    "repo": "LPFchan/Qwen4-35B-A3B-Multilingual-Fix-LoRA",
+    "revision": "2e357d56",
+    "scale": 0.7
+   }
+  },
+  "engine": {
+   "name": "llama.cpp",
+   "backend": "ROCm",
+   "backend_version": "ROCm 7.2.3 (HIP 7.2.53211-c2d9476115 at the 2026-12-19 snapshot)",
+   "toolbox": "llama-build-rocm723",
+   "commit": "c72ddfe60",
+   "base_commit": "3be4d10d9",
+   "prs": [
+    33873,
+    34386
+   ],
+   "build_tag": "m6-33873-34386"
+  },
+  "server": {
+   "ctx_size": 131072,
+   "batch": 2048,
+   "ubatch": 1024,
+   "cache_k": "f16",
+   "cache_v": "f16",
+   "flash_attn": true,
+   "threads": 24,
+   "threads_batch": 24,
+   "gpu_layers": 999,
+   "parallel": 1,
+   "load_mode": "none",
+   "sampling": {
+    "temp": 1.0,
+    "top_p": 0.95,
+    "top_k": 20,
+    "min_p": 0.0
+   },
+   "extra_args": "--jinja --alias Qwen4-35B-A3B",
+   "reasoning_effort": "xhigh",
+   "spec": {
+    "type": "draft-dflash2",
+    "n_max": 5,
+    "drafter": "dflash-Qwen4-35B-A3B-Q8_0-attn.gguf (unsloth/Qwen4-35B-A3B-GGUF MTP/dflash-Qwen4-35B-A3B-Q8_0.gguf, attn_input tap)"
+   }
+  },
+  "confidence": "high"
+ },
+ "qwen4-35b-a3b/m6-df2-n7": {
+  "id": "qwen4-35b-a3b/m6-df2-n7",
+  "hardware": "evo-x2",
+  "evidence": [
+   "lab-configs/_ab-m6-df2-n7.sh"
+  ],
+  "notes": "DFlash2 (attn tap) n-max 7 (the depth the #33695 Blackwell numbers used).",
+  "model": {
+   "name": "Qwen4-35B-A3B",
+   "family": "Qwen4",
+   "arch": "qwen4exp MoE: 35B total, 3B active; 3x Gated DeltaNet + 1x Qwen Sparse Attention per block, 256 experts (8+1 active), 20B n-gram engram table, 1-layer MTP head",
+   "repo": "unsloth/Qwen4-35B-A3B-GGUF",
+   "quant": "UD-Q6_K_XL",
+   "file": "UD-Q6_K_XL-mtp1207/Qwen4-35B-A3B-UD-Q6_K_XL-00001-of-00002.gguf",
+   "size_gib": 48.6,
+   "mods": [
+    "MTP head: Dec-7 release grafted with unsloth MTP/graft_mtp.py (MTP sha256 106ea147..., old 078773...)",
+    "mmproj-F16.gguf (vision projector)"
+   ],
+   "lora": {
+    "repo": "LPFchan/Qwen4-35B-A3B-Multilingual-Fix-LoRA",
+    "revision": "2e357d56",
+    "scale": 0.7
+   }
+  },
+  "engine": {
+   "name": "llama.cpp",
+   "backend": "ROCm",
+   "backend_version": "ROCm 7.2.3 (HIP 7.2.53211-c2d9476115 at the 2026-12-19 snapshot)",
+   "toolbox": "llama-build-rocm723",
+   "commit": "c72ddfe60",
+   "base_commit": "3be4d10d9",
+   "prs": [
+    33873,
+    34386
+   ],
+   "build_tag": "m6-33873-34386"
+  },
+  "server": {
+   "ctx_size": 131072,
+   "batch": 2048,
+   "ubatch": 1024,
+   "cache_k": "f16",
+   "cache_v": "f16",
+   "flash_attn": true,
+   "threads": 24,
+   "threads_batch": 24,
+   "gpu_layers": 999,
+   "parallel": 1,
+   "load_mode": "none",
+   "sampling": {
+    "temp": 1.0,
+    "top_p": 0.95,
+    "top_k": 20,
+    "min_p": 0.0
+   },
+   "extra_args": "--jinja --alias Qwen4-35B-A3B",
+   "reasoning_effort": "xhigh",
+   "spec": {
+    "type": "draft-dflash2",
+    "n_max": 7,
+    "drafter": "dflash-Qwen4-35B-A3B-Q8_0-attn.gguf (unsloth/Qwen4-35B-A3B-GGUF MTP/dflash-Qwen4-35B-A3B-Q8_0.gguf, attn_input tap)"
+   }
+  },
+  "confidence": "high"
+ },
+ "qwen4-35b-a3b/m6-df2raw-n7": {
+  "id": "qwen4-35b-a3b/m6-df2raw-n7",
+  "hardware": "evo-x2",
+  "evidence": [
+   "lab-configs/_ab-m6-df2raw-n7.sh",
+   "memory:project_upstream_issue_map",
+   "ssh ai-lab: ls models/qwen4/dflash2/MTP (431124544 bytes)"
+  ],
+  "notes": "DFlash2 n-max 7 with unsloth's unmodified drafter (no attn_input tap key -> layer_input tap): control for the tap patch.",
+  "model": {
+   "name": "Qwen4-35B-A3B",
+   "family": "Qwen4",
+   "arch": "qwen4exp MoE: 35B total, 3B active; 3x Gated DeltaNet + 1x Qwen Sparse Attention per block, 256 experts (8+1 active), 20B n-gram engram table, 1-layer MTP head",
+   "repo": "unsloth/Qwen4-35B-A3B-GGUF",
+   "quant": "UD-Q6_K_XL",
+   "file": "UD-Q6_K_XL-mtp1207/Qwen4-35B-A3B-UD-Q6_K_XL-00001-of-00002.gguf",
+   "size_gib": 48.6,
+   "mods": [
+    "MTP head: Dec-7 release grafted with unsloth MTP/graft_mtp.py (MTP sha256 106ea147..., old 078773...)",
+    "mmproj-F16.gguf (vision projector)"
+   ],
+   "lora": {
+    "repo": "LPFchan/Qwen4-35B-A3B-Multilingual-Fix-LoRA",
+    "revision": "2e357d56",
+    "scale": 0.7
+   }
+  },
+  "engine": {
+   "name": "llama.cpp",
+   "backend": "ROCm",
+   "backend_version": "ROCm 7.2.3 (HIP 7.2.53211-c2d9476115 at the 2026-12-19 snapshot)",
+   "toolbox": "llama-build-rocm723",
+   "commit": "c72ddfe60",
+   "base_commit": "3be4d10d9",
+   "prs": [
+    33873,
+    34386
+   ],
+   "build_tag": "m6-33873-34386"
+  },
+  "server": {
+   "ctx_size": 131072,
+   "batch": 2048,
+   "ubatch": 1024,
+   "cache_k": "f16",
+   "cache_v": "f16",
+   "flash_attn": true,
+   "threads": 24,
+   "threads_batch": 24,
+   "gpu_layers": 999,
+   "parallel": 1,
+   "load_mode": "none",
+   "sampling": {
+    "temp": 1.0,
+    "top_p": 0.95,
+    "top_k": 20,
+    "min_p": 0.0
+   },
+   "extra_args": "--jinja --alias Qwen4-35B-A3B",
+   "reasoning_effort": "xhigh",
+   "spec": {
+    "type": "draft-dflash2",
+    "n_max": 7,
+    "drafter": "unsloth/Qwen4-35B-A3B-GGUF MTP/dflash-Qwen4-35B-A3B-Q8_0.gguf (as published, no tap key)"
+   }
+  },
+  "confidence": "high"
+ },
+ "qwen4-35b-a3b/swift-m5-mtp3": {
+  "id": "qwen4-35b-a3b/swift-m5-mtp3",
+  "hardware": "evo-x2",
+  "evidence": [
+   "archive/configs-removed-models-2026-12-16.tar.gz:lab-configs/qwen4-35b-a3b-swift.sh",
+   "memory:project_qwen4_mtp_dec7"
+  ],
+  "notes": "ukisai Swift-Qwen4-35B-A3B finetune (claims ~50% fewer thinking tokens); ships the Dec-7 MTP layer. No LoRA, no mmproj. 00001 sha256 f9b59c41...a30 (matches HF); 00002 n-gram shard is byte-identical to unsloth's UD-Q6_K_XL 00002 (sha256 537fac73...) and was reflinked. Takeaway: same speed, 48/56, 18% fewer generated tokens; not adopted.",
+  "model": {
+   "name": "Swift-Qwen4-35B-A3B",
+   "family": "Qwen4",
+   "arch": "qwen4exp MoE: 35B total, 3B active; 3x Gated DeltaNet + 1x Qwen Sparse Attention per block, 256 experts (8+1 active), 20B n-gram engram table, 1-layer MTP head",
+   "repo": "ukisai/Swift-Qwen4-35B-A3B-GGUF",
+   "quant": "Q6_K_XL",
+   "file": "Q6_K_XL/Swift-Qwen4-35B-A3B-Q6_K_XL-00001-of-00002.gguf",
+   "mods": [
+    "MTP head: Dec-7 release (shipped in the GGUF)"
+   ]
+  },
+  "engine": {
+   "name": "llama.cpp",
+   "backend": "ROCm",
+   "backend_version": "ROCm 7.2.3 (HIP 7.2.53211-c2d9476115 at the 2026-12-19 snapshot)",
+   "toolbox": "llama-build-rocm723",
+   "commit": "4276af8fc",
+   "base_commit": "1f48d0c2d",
+   "prs": [
+    33873,
+    34386
+   ],
+   "build_tag": "m5-33873-34386"
+  },
+  "server": {
+   "ctx_size": 131072,
+   "batch": 2048,
+   "ubatch": 1024,
+   "cache_k": "f16",
+   "cache_v": "f16",
+   "flash_attn": true,
+   "threads": 24,
+   "threads_batch": 24,
+   "gpu_layers": 999,
+   "parallel": 1,
+   "load_mode": "none",
+   "sampling": {
+    "temp": 1.0,
+    "top_p": 0.95,
+    "top_k": 20,
+    "min_p": 0.0
+   },
+   "extra_args": "--jinja --alias Swift-Qwen4-35B-A3B",
+   "reasoning_effort": "xhigh",
+   "spec": {
+    "type": "draft-mtp",
+    "n_max": 3,
+    "drafter": "MTP head inside the target GGUF"
+   }
+  },
+  "confidence": "high"
+ }
+}

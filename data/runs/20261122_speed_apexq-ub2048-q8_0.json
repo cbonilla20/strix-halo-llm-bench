@@ -1,0 +1,152 @@
+{
+ "schema": "ailab.run/v1",
+ "run_id": "20261122_speed_apexq-ub2048-q8_0",
+ "label": "apexq-ub2048-q8_0",
+ "suite": "speed",
+ "date": "2026-11-22T19:06:59",
+ "date_source": "mtime",
+ "status": "ok",
+ "setup_id": "inkling2-mini/apexq-fa-pr32740-srv-ub2048-q8_0",
+ "hardware_id": "evo-x2",
+ "hardware_epoch": {
+  "from": "2026-10-09",
+  "gtt_gib": 84
+ },
+ "confidence": "high",
+ "params": {
+  "harness": "bench_speed.py"
+ },
+ "metrics": [
+  {
+   "name": "decode_tps_median",
+   "value": 24.46,
+   "unit": "tok/s"
+  },
+  {
+   "name": "decode_tps_min",
+   "value": 23.77,
+   "unit": "tok/s"
+  },
+  {
+   "name": "decode_tps_max",
+   "value": 24.51,
+   "unit": "tok/s"
+  },
+  {
+   "name": "decode_tps_mean",
+   "value": 24.25,
+   "unit": "tok/s"
+  },
+  {
+   "name": "decode_tps_median",
+   "value": 23.8,
+   "unit": "tok/s",
+   "prompt": "code"
+  },
+  {
+   "name": "decode_tps_median",
+   "value": 24.49,
+   "unit": "tok/s",
+   "prompt": "prose"
+  },
+  {
+   "name": "decode_tps_median",
+   "value": 24.48,
+   "unit": "tok/s",
+   "prompt": "reason"
+  },
+  {
+   "name": "prefill_tps",
+   "value": 337.5,
+   "unit": "tok/s",
+   "depth": 10423
+  },
+  {
+   "name": "sanity_checks_passed",
+   "value": 3,
+   "n": 3
+  }
+ ],
+ "observed_config": null,
+ "items": [
+  {
+   "prompt": "code",
+   "rep": 0,
+   "gen_tok": 700,
+   "decode_tps": 23.83,
+   "draft_n": null,
+   "draft_acc": null,
+   "wall_s": 29.7
+  },
+  {
+   "prompt": "code",
+   "rep": 1,
+   "gen_tok": 700,
+   "decode_tps": 23.77,
+   "draft_n": null,
+   "draft_acc": null,
+   "wall_s": 29.55
+  },
+  {
+   "prompt": "prose",
+   "rep": 0,
+   "gen_tok": 592,
+   "decode_tps": 24.51,
+   "draft_n": null,
+   "draft_acc": null,
+   "wall_s": 24.41
+  },
+  {
+   "prompt": "prose",
+   "rep": 1,
+   "gen_tok": 660,
+   "decode_tps": 24.46,
+   "draft_n": null,
+   "draft_acc": null,
+   "wall_s": 27.06
+  },
+  {
+   "prompt": "reason",
+   "rep": 0,
+   "gen_tok": 647,
+   "decode_tps": 24.46,
+   "draft_n": null,
+   "draft_acc": null,
+   "wall_s": 26.77
+  },
+  {
+   "prompt": "reason",
+   "rep": 1,
+   "gen_tok": 588,
+   "decode_tps": 24.49,
+   "draft_n": null,
+   "draft_acc": null,
+   "wall_s": 24.2
+  },
+  {
+   "check": "What is 17 * 23? Reply with the number only.",
+   "want": "391",
+   "got": "391",
+   "ok": true
+  },
+  {
+   "check": "What is the capital of Australia? One word.",
+   "want": "canberra",
+   "got": "Canberra",
+   "ok": true
+  },
+  {
+   "check": "Reverse the string 'lattice'. Reply with the result only.",
+   "want": "ecittal",
+   "got": "ecittal",
+   "ok": true
+  }
+ ],
+ "notes": "ubatch is monotonic on Inkling: 512 best, 2048 -11% prefill, no decode effect.",
+ "source": {
+  "path": "results/speed-apexq-ub2048-q8_0.json",
+  "format": "speed",
+  "sha256": "07b82adea2facbd33e294d08208dd48ea86c57d722a68290069192b64a64fd71",
+  "rule": "results/speed-apexq-ub2048-q8_0.json"
+ }
+}

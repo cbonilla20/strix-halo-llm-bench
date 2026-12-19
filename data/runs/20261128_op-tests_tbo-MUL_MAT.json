@@ -1,0 +1,41 @@
+{
+ "schema": "ailab.run/v1",
+ "run_id": "20261128_op-tests_tbo-MUL_MAT",
+ "label": "tbo-MUL_MAT",
+ "suite": "op-tests",
+ "date": "2026-11-28T00:32:11",
+ "date_source": "mtime",
+ "status": "ok",
+ "setup_id": "inkling2-mini/apexq-next2-ops",
+ "hardware_id": "evo-x2",
+ "hardware_epoch": {
+  "from": "2026-10-09",
+  "gtt_gib": 84
+ },
+ "confidence": "medium",
+ "params": {
+  "harness": "test-backend-ops",
+  "op": "MUL_MAT"
+ },
+ "metrics": [
+  {
+   "name": "backends_passed",
+   "value": 2,
+   "n": 2
+  },
+  {
+   "name": "tests_passed",
+   "value": 2819,
+   "n": 2819
+  }
+ ],
+ "observed_config": null,
+ "items": [],
+ "notes": "",
+ "source": {
+  "path": "results/lab-contrib/inkling2-next2/tbo-MUL_MAT.log",
+  "format": "op_tests",
+  "sha256": "0dc46a75d41eb8256937b39dfdb53bc9db9acffb31bb0a8d1c6b77b43de2b124",
+  "rule": "results/lab-contrib/inkling2-next2/tbo-*.log"
+ }
+}

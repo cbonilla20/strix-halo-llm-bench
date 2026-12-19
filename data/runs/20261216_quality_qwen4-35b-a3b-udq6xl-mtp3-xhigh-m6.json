@@ -1,0 +1,73 @@
+{
+ "schema": "ailab.run/v1",
+ "run_id": "20261216_quality_qwen4-35b-a3b-udq6xl-mtp3-xhigh-m6",
+ "label": "qwen4-35b-a3b-udq6xl-mtp3-xhigh-m6",
+ "suite": "quality",
+ "date": "2026-12-16T20:44:25",
+ "date_source": "embedded",
+ "status": "partial",
+ "setup_id": "qwen4-35b-a3b/m6-mtp3",
+ "hardware_id": "evo-x2",
+ "hardware_epoch": {
+  "from": "2026-10-09",
+  "gtt_gib": 84
+ },
+ "confidence": "high",
+ "params": {
+  "harness": "quality_suite.py",
+  "temp": 0.6,
+  "reasoning_effort": "xhigh",
+  "served_model": null,
+  "endpoint": "http://lab:8999"
+ },
+ "metrics": [
+  {
+   "name": "score",
+   "value": 1,
+   "n": 1
+  },
+  {
+   "name": "score",
+   "value": 1,
+   "n": 1,
+   "variant": "math"
+  },
+  {
+   "name": "truncated_items",
+   "value": 0,
+   "n": 1
+  },
+  {
+   "name": "decode_tps_median",
+   "value": 75.2,
+   "unit": "tok/s"
+  },
+  {
+   "name": "wall_time",
+   "value": 0.1,
+   "unit": "min"
+  }
+ ],
+ "observed_config": null,
+ "items": [
+  {
+   "cat": "math",
+   "item": "How many ordered pairs (a, b) of positive integers",
+   "ok": true,
+   "truncated": false,
+   "gen_n": 478,
+   "tps": 75.2,
+   "wall": 6.8,
+   "reason_chars": 155,
+   "expected": 189,
+   "got": 189
+  }
+ ],
+ "notes": "Aborted after 1 of 56 items (no summary).",
+ "source": {
+  "path": "results/quality-qwen4-35b-a3b-udq6xl-mtp3-xhigh-m6.json",
+  "format": "quality",
+  "sha256": "ec3ed4efd05be3ee6370b1b1f021217251e78805b79179e25ea5e13ce3522e20",
+  "rule": "results/quality-qwen4-35b-a3b-udq6xl-mtp3-xhigh-m6.json"
+ }
+}

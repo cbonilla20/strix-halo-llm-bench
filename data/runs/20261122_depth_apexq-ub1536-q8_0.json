@@ -1,0 +1,69 @@
+{
+ "schema": "ailab.run/v1",
+ "run_id": "20261122_depth_apexq-ub1536-q8_0",
+ "label": "apexq-ub1536-q8_0",
+ "suite": "depth",
+ "date": "2026-11-22T18:56:27",
+ "date_source": "mtime",
+ "status": "ok",
+ "setup_id": "inkling2-mini/apexq-fa-pr32740-srv-ub1536-q8_0",
+ "hardware_id": "evo-x2",
+ "hardware_epoch": {
+  "from": "2026-10-09",
+  "gtt_gib": 84
+ },
+ "confidence": "high",
+ "params": {
+  "harness": "bench_depth.py"
+ },
+ "metrics": [
+  {
+   "name": "prefill_tps",
+   "value": 327.0,
+   "unit": "tok/s",
+   "depth": 16032
+  },
+  {
+   "name": "decode_tps",
+   "value": 17.96,
+   "unit": "tok/s",
+   "depth": 16032
+  },
+  {
+   "name": "prefill_tps",
+   "value": 281.5,
+   "unit": "tok/s",
+   "depth": 32032
+  },
+  {
+   "name": "decode_tps",
+   "value": 15.52,
+   "unit": "tok/s",
+   "depth": 32032
+  }
+ ],
+ "observed_config": null,
+ "items": [
+  {
+   "target": 16000,
+   "prompt_tok": 16032,
+   "prefill_tps": 327.0,
+   "gen_tok": 300,
+   "decode_tps": 17.96
+  },
+  {
+   "target": 32000,
+   "prompt_tok": 32032,
+   "prefill_tps": 281.5,
+   "gen_tok": 300,
+   "decode_tps": 15.52
+  }
+ ],
+ "notes": "",
+ "source": {
+  "path": "results/depth-apexq-ub1536-q8_0.json",
+  "format": "depth",
+  "sha256": "1a320fea83e1f6fe73b155f383b2af5bcd46ab86d9c57b290459b4603a7c8833",
+  "rule": "results/speed-apexq-ub1536-q8_0.json"
+ }
+}

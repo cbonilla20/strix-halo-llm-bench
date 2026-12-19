@@ -1,0 +1,134 @@
+{
+ "schema": "ailab.run/v1",
+ "run_id": "20261127_llama-bench_tg-next2",
+ "label": "tg-next2",
+ "suite": "llama-bench",
+ "date": "2026-11-27T23:36:37",
+ "date_source": "embedded",
+ "status": "ok",
+ "setup_id": "inkling2-mini/apexq-next2-bench",
+ "hardware_id": "evo-x2",
+ "hardware_epoch": {
+  "from": "2026-10-09",
+  "gtt_gib": 84
+ },
+ "confidence": "high",
+ "params": {
+  "harness": "llama-bench"
+ },
+ "metrics": [
+  {
+   "name": "decode_tps",
+   "value": 32.16,
+   "unit": "tok/s",
+   "depth": 0,
+   "test": "tg128",
+   "stddev": 0.25,
+   "samples": 2
+  },
+  {
+   "name": "decode_tps",
+   "value": 24.65,
+   "unit": "tok/s",
+   "depth": 16384,
+   "test": "tg128",
+   "stddev": 0.29,
+   "samples": 2
+  }
+ ],
+ "observed_config": [
+  {
+   "build_commit": "436fddcc1",
+   "build_number": 12840,
+   "backends": "ROCm",
+   "model_filename": "hf://mudler/Inkling-2-Mini-APEX-GGUF@d47c6222b78082334a016371c95c76b1543a1072/Inkling-2-Mini-APEX-I-Quality.gguf",
+   "model_type": "inkling2_loop ?B Q6_K",
+   "model_size": 20054233344,
+   "model_n_params": 26070385152,
+   "n_batch": 2048,
+   "n_ubatch": 512,
+   "n_threads": 16,
+   "type_k": "f16",
+   "type_v": "f16",
+   "n_gpu_layers": 999,
+   "flash_attn": 1,
+   "load_mode": "none",
+   "lazy_mode": "auto",
+   "n_cpu_moe": 0,
+   "split_mode": "layer",
+   "cpu_info": "AMD RYZEN AI MAX+ 395 w/ Radeon 8060S",
+   "gpu_info": "AMD Radeon 8060S Graphics"
+  }
+ ],
+ "items": [
+  {
+   "build_commit": "436fddcc1",
+   "build_number": 12840,
+   "backends": "ROCm",
+   "model_filename": "hf://mudler/Inkling-2-Mini-APEX-GGUF@d47c6222b78082334a016371c95c76b1543a1072/Inkling-2-Mini-APEX-I-Quality.gguf",
+   "model_type": "inkling2_loop ?B Q6_K",
+   "model_size": 20054233344,
+   "model_n_params": 26070385152,
+   "n_batch": 2048,
+   "n_ubatch": 512,
+   "n_threads": 16,
+   "type_k": "f16",
+   "type_v": "f16",
+   "n_gpu_layers": 999,
+   "flash_attn": 1,
+   "load_mode": "none",
+   "lazy_mode": "auto",
+   "n_cpu_moe": 0,
+   "split_mode": "layer",
+   "cpu_info": "AMD RYZEN AI MAX+ 395 w/ Radeon 8060S",
+   "gpu_info": "AMD Radeon 8060S Graphics",
+   "test": "tg128",
+   "n_depth": 0,
+   "avg_ts": 32.156634,
+   "stddev_ts": 0.246172,
+   "samples_ts": [
+    32.3307,
+    31.9826
+   ],
+   "test_time": "2026-11-27T23:36:37Z"
+  },
+  {
+   "build_commit": "436fddcc1",
+   "build_number": 12840,
+   "backends": "ROCm",
+   "model_filename": "hf://mudler/Inkling-2-Mini-APEX-GGUF@d47c6222b78082334a016371c95c76b1543a1072/Inkling-2-Mini-APEX-I-Quality.gguf",
+   "model_type": "inkling2_loop ?B Q6_K",
+   "model_size": 20054233344,
+   "model_n_params": 26070385152,
+   "n_batch": 2048,
+   "n_ubatch": 512,
+   "n_threads": 16,
+   "type_k": "f16",
+   "type_v": "f16",
+   "n_gpu_layers": 999,
+   "flash_attn": 1,
+   "load_mode": "none",
+   "lazy_mode": "auto",
+   "n_cpu_moe": 0,
+   "split_mode": "layer",
+   "cpu_info": "AMD RYZEN AI MAX+ 395 w/ Radeon 8060S",
+   "gpu_info": "AMD Radeon 8060S Graphics",
+   "test": "tg128",
+   "n_depth": 16384,
+   "avg_ts": 24.653174,
+   "stddev_ts": 0.286752,
+   "samples_ts": [
+    24.4504,
+    24.8559
+   ],
+   "test_time": "2026-11-27T23:36:45Z"
+  }
+ ],
+ "notes": "next2 vs full: pp8192 +11.5%, tg d0 -5.9%, d16K -4.9% (decode loss later traced to #30139 breaking the #33060 fusion).",
+ "source": {
+  "path": "results/lab-contrib/inkling2-next2/tg-next2.json",
+  "format": "llama_bench",
+  "sha256": "2eeb7b74880d46d469d9e893781bf7e02a8b1cc7661448d3042bcd32eef6fe94",
+  "rule": "results/lab-contrib/inkling2-next2/pp-next2.json"
+ }
+}

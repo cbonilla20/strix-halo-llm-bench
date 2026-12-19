@@ -1,0 +1,73 @@
+{
+ "schema": "ailab.run/v1",
+ "run_id": "20261126_depth_qwen38-27b-mtp-tuned",
+ "label": "qwen38-27b-mtp-tuned",
+ "suite": "depth",
+ "date": "2026-11-26T14:09:06",
+ "date_source": "mtime",
+ "status": "ok",
+ "setup_id": "qwen38-27b/mtp-tuned",
+ "hardware_id": "evo-x2",
+ "hardware_epoch": {
+  "from": "2026-10-09",
+  "gtt_gib": 84
+ },
+ "confidence": "medium",
+ "params": {
+  "harness": "bench_depth.py"
+ },
+ "metrics": [
+  {
+   "name": "prefill_tps",
+   "value": 266.4,
+   "unit": "tok/s",
+   "depth": 16912
+  },
+  {
+   "name": "decode_tps",
+   "value": 13.87,
+   "unit": "tok/s",
+   "depth": 16912
+  },
+  {
+   "name": "prefill_tps",
+   "value": 226.6,
+   "unit": "tok/s",
+   "depth": 34014
+  },
+  {
+   "name": "decode_tps",
+   "value": 14.81,
+   "unit": "tok/s",
+   "depth": 34014
+  }
+ ],
+ "observed_config": null,
+ "items": [
+  {
+   "target": 16000,
+   "prompt_tok": 16912,
+   "prefill_tps": 266.4,
+   "gen_tok": 300,
+   "decode_tps": 13.87,
+   "draft_n": 325,
+   "draft_acc": 190
+  },
+  {
+   "target": 32000,
+   "prompt_tok": 34014,
+   "prefill_tps": 226.6,
+   "gen_tok": 300,
+   "decode_tps": 14.81,
+   "draft_n": 288,
+   "draft_acc": 202
+  }
+ ],
+ "notes": "End-to-end check of the tuned config (2026-11-22): decode 16.8 tok/s, 8K prefill 279 (+11.5%). Depth run 2026-11-26: 16K 266/13.9, 32K 227/14.8 tok/s prefill/decode.",
+ "source": {
+  "path": "results/depth-qwen38-27b-mtp-tuned.json",
+  "format": "depth",
+  "sha256": "bac24cc2146d8555c45f8fe5c2a252226736582f35ad8b6f4f7aa82594d8b342",
+  "rule": "results/speed-e2e-qwen38-27b-mtp-tuned.json"
+ }
+}

@@ -1,0 +1,41 @@
+{
+ "schema": "ailab.run/v1",
+ "run_id": "20261126_op-tests_tbo-full",
+ "label": "tbo-full",
+ "suite": "op-tests",
+ "date": "2026-11-26T12:36:50",
+ "date_source": "mtime",
+ "status": "ok",
+ "setup_id": "inkling2-mini/apexq-next-full-ops",
+ "hardware_id": "evo-x2",
+ "hardware_epoch": {
+  "from": "2026-10-09",
+  "gtt_gib": 84
+ },
+ "confidence": "high",
+ "params": {
+  "harness": "test-backend-ops",
+  "op": null
+ },
+ "metrics": [
+  {
+   "name": "backends_passed",
+   "value": 2,
+   "n": 2
+  },
+  {
+   "name": "tests_passed",
+   "value": 8373,
+   "n": 8373
+  }
+ ],
+ "observed_config": null,
+ "items": [],
+ "notes": "All listed ops pass on gfx1151.",
+ "source": {
+  "path": "results/lab-contrib/inkling2-next/tbo-full.log",
+  "format": "op_tests",
+  "sha256": "ac9b615029f3fbd750a4140e9977816d6f257c9fd0d78831ed18f9bdfd889ff3",
+  "rule": "results/lab-contrib/inkling2-next/tbo-full.log"
+ }
+}

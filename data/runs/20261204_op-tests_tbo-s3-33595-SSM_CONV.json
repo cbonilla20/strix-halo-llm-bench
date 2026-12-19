@@ -1,0 +1,41 @@
+{
+ "schema": "ailab.run/v1",
+ "run_id": "20261204_op-tests_tbo-s3-33595-SSM_CONV",
+ "label": "tbo-s3-33595-SSM_CONV",
+ "suite": "op-tests",
+ "date": "2026-12-04T00:59:21",
+ "date_source": "mtime",
+ "status": "ok",
+ "setup_id": "inkling2-mini/apexq-next3-s3-33595-ops",
+ "hardware_id": "evo-x2",
+ "hardware_epoch": {
+  "from": "2026-10-09",
+  "gtt_gib": 84
+ },
+ "confidence": "high",
+ "params": {
+  "harness": "test-backend-ops",
+  "op": "SSM_CONV"
+ },
+ "metrics": [
+  {
+   "name": "backends_passed",
+   "value": 2,
+   "n": 2
+  },
+  {
+   "name": "tests_passed",
+   "value": 75,
+   "n": 75
+  }
+ ],
+ "observed_config": null,
+ "items": [],
+ "notes": "",
+ "source": {
+  "path": "results/lab-contrib/inkling2-next3/tbo-s3-33595-SSM_CONV.log",
+  "format": "op_tests",
+  "sha256": "3bb968b7421c05994dc9e75873b32303cffc729a5f0388c553335e5503fdcf66",
+  "rule": "results/lab-contrib/inkling2-next3/tbo-s3-33595-*.log"
+ }
+}

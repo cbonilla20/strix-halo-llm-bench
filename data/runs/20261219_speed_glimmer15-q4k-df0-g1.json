@@ -1,0 +1,152 @@
+{
+ "schema": "ailab.run/v1",
+ "run_id": "20261219_speed_glimmer15-q4k-df0-g1",
+ "label": "glimmer15-q4k-df0-g1",
+ "suite": "speed",
+ "date": "2026-12-19T13:13:15",
+ "date_source": "mtime",
+ "status": "ok",
+ "setup_id": "glimmer-1.5-30b/q4k-nodraft-g1",
+ "hardware_id": "evo-x2",
+ "hardware_epoch": {
+  "from": "2026-10-09",
+  "gtt_gib": 84
+ },
+ "confidence": "medium",
+ "params": {
+  "harness": "bench_speed.py"
+ },
+ "metrics": [
+  {
+   "name": "decode_tps_median",
+   "value": 13.59,
+   "unit": "tok/s"
+  },
+  {
+   "name": "decode_tps_min",
+   "value": 13.55,
+   "unit": "tok/s"
+  },
+  {
+   "name": "decode_tps_max",
+   "value": 13.6,
+   "unit": "tok/s"
+  },
+  {
+   "name": "decode_tps_mean",
+   "value": 13.58,
+   "unit": "tok/s"
+  },
+  {
+   "name": "decode_tps_median",
+   "value": 13.57,
+   "unit": "tok/s",
+   "prompt": "code"
+  },
+  {
+   "name": "decode_tps_median",
+   "value": 13.6,
+   "unit": "tok/s",
+   "prompt": "prose"
+  },
+  {
+   "name": "decode_tps_median",
+   "value": 13.58,
+   "unit": "tok/s",
+   "prompt": "reason"
+  },
+  {
+   "name": "prefill_tps",
+   "value": 318.7,
+   "unit": "tok/s",
+   "depth": 8865
+  },
+  {
+   "name": "sanity_checks_passed",
+   "value": 3,
+   "n": 3
+  }
+ ],
+ "observed_config": null,
+ "items": [
+  {
+   "prompt": "code",
+   "rep": 0,
+   "gen_tok": 700,
+   "decode_tps": 13.55,
+   "draft_n": null,
+   "draft_acc": null,
+   "wall_s": 51.91
+  },
+  {
+   "prompt": "code",
+   "rep": 1,
+   "gen_tok": 700,
+   "decode_tps": 13.59,
+   "draft_n": null,
+   "draft_acc": null,
+   "wall_s": 51.65
+  },
+  {
+   "prompt": "prose",
+   "rep": 0,
+   "gen_tok": 498,
+   "decode_tps": 13.6,
+   "draft_n": null,
+   "draft_acc": null,
+   "wall_s": 36.93
+  },
+  {
+   "prompt": "prose",
+   "rep": 1,
+   "gen_tok": 581,
+   "decode_tps": 13.59,
+   "draft_n": null,
+   "draft_acc": null,
+   "wall_s": 42.91
+  },
+  {
+   "prompt": "reason",
+   "rep": 0,
+   "gen_tok": 600,
+   "decode_tps": 13.58,
+   "draft_n": null,
+   "draft_acc": null,
+   "wall_s": 44.54
+  },
+  {
+   "prompt": "reason",
+   "rep": 1,
+   "gen_tok": 644,
+   "decode_tps": 13.59,
+   "draft_n": null,
+   "draft_acc": null,
+   "wall_s": 47.53
+  },
+  {
+   "check": "What is 17 * 23? Reply with the number only.",
+   "want": "391",
+   "got": "391",
+   "ok": true
+  },
+  {
+   "check": "What is the capital of Australia? One word.",
+   "want": "canberra",
+   "got": "Canberra",
+   "ok": true
+  },
+  {
+   "check": "Reverse the string 'lattice'. Reply with the result only.",
+   "want": "ecittal",
+   "got": "ecittal",
+   "ok": true
+  }
+ ],
+ "notes": "n-max sweep, no drafter: decode 13.6 tok/s (dense 30B, bandwidth bound).",
+ "source": {
+  "path": "results/speed-glimmer15-q4k-df0-g1.json",
+  "format": "speed",
+  "sha256": "53f537aec11e6da4e3dbe8c87f896f5e7019ebd313fcc0699aac8f89d8d6f1c0",
+  "rule": "results/speed-glimmer15-q4k-df0-g1.json"
+ }
+}

@@ -1,0 +1,41 @@
+{
+ "schema": "ailab.run/v1",
+ "run_id": "20261128_op-tests_tbo-L2_CLIP",
+ "label": "tbo-L2_CLIP",
+ "suite": "op-tests",
+ "date": "2026-11-28T00:32:37",
+ "date_source": "mtime",
+ "status": "ok",
+ "setup_id": "inkling2-mini/apexq-next2-ops",
+ "hardware_id": "evo-x2",
+ "hardware_epoch": {
+  "from": "2026-10-09",
+  "gtt_gib": 84
+ },
+ "confidence": "medium",
+ "params": {
+  "harness": "test-backend-ops",
+  "op": "L2_CLIP"
+ },
+ "metrics": [
+  {
+   "name": "backends_passed",
+   "value": 2,
+   "n": 2
+  },
+  {
+   "name": "tests_passed",
+   "value": 16,
+   "n": 16
+  }
+ ],
+ "observed_config": null,
+ "items": [],
+ "notes": "",
+ "source": {
+  "path": "results/lab-contrib/inkling2-next2/tbo-L2_CLIP.log",
+  "format": "op_tests",
+  "sha256": "269a3e7768d5ce9ac9065086634812823e491f7bb2730b442c84863c9cbce7f7",
+  "rule": "results/lab-contrib/inkling2-next2/tbo-*.log"
+ }
+}

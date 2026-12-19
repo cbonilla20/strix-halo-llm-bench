@@ -1,0 +1,262 @@
+{
+ "schema": "ailab.run/v1",
+ "run_id": "20261121_bench-suite_20261121-003402-inkling2-mini-headroom",
+ "label": "20261121-003402-inkling2-mini-headroom",
+ "suite": "bench-suite",
+ "date": "2026-11-21T00:34:02",
+ "date_source": "embedded",
+ "status": "ok",
+ "setup_id": "inkling2-mini/b12600-ggml-q8_0",
+ "hardware_id": "evo-x2",
+ "hardware_epoch": {
+  "from": "2026-10-09",
+  "gtt_gib": 84
+ },
+ "confidence": "medium",
+ "params": {
+  "harness": "bench_suite.py",
+  "subtests": [
+   "cache",
+   "code",
+   "json",
+   "tools"
+  ],
+  "reasoning_headroom": 1500
+ },
+ "metrics": [
+  {
+   "name": "score",
+   "value": 8,
+   "n": 8,
+   "variant": "code"
+  },
+  {
+   "name": "score",
+   "value": 7,
+   "n": 8,
+   "variant": "tools"
+  },
+  {
+   "name": "score",
+   "value": 2,
+   "n": 2,
+   "variant": "json"
+  },
+  {
+   "name": "score",
+   "value": 3,
+   "n": 3,
+   "variant": "cache"
+  },
+  {
+   "name": "decode_tps_median",
+   "value": 21.21,
+   "unit": "tok/s",
+   "prompt": "code"
+  }
+ ],
+ "observed_config": null,
+ "items": [
+  {
+   "subtest": "cache",
+   "vault_depth": 0.1,
+   "expected": "amber-4821",
+   "got": "amber-4821",
+   "hit": true,
+   "prompt_n": 24081,
+   "cache_n": 10,
+   "ttft_s": 118.17817562492564
+  },
+  {
+   "subtest": "cache",
+   "vault_depth": 0.5,
+   "expected": "cobalt-7390",
+   "got": "cobalt-7390",
+   "hit": true,
+   "prompt_n": 516,
+   "cache_n": 23575,
+   "ttft_s": 3.8680585420224816
+  },
+  {
+   "subtest": "cache",
+   "vault_depth": 0.9,
+   "expected": "jade-1564",
+   "got": "jade-1564",
+   "hit": true,
+   "prompt_n": 516,
+   "cache_n": 23575,
+   "ttft_s": 3.8691069160122424
+  },
+  {
+   "subtest": "code",
+   "think": false,
+   "fn": "roman_to_int",
+   "pass": true,
+   "err": "",
+   "gen_n": 441,
+   "decode_tps": 21.30322683850237,
+   "accept_%": null,
+   "wall_s": 21.209589874953963
+  },
+  {
+   "subtest": "code",
+   "think": false,
+   "fn": "merge_intervals",
+   "pass": true,
+   "err": "",
+   "gen_n": 483,
+   "decode_tps": 21.243080738559332,
+   "accept_%": null,
+   "wall_s": 23.229825209011324
+  },
+  {
+   "subtest": "code",
+   "think": false,
+   "fn": "edit_distance",
+   "pass": true,
+   "err": "",
+   "gen_n": 525,
+   "decode_tps": 21.274754892696265,
+   "accept_%": null,
+   "wall_s": 25.000317291007377
+  },
+  {
+   "subtest": "code",
+   "think": false,
+   "fn": "parse_duration",
+   "pass": true,
+   "err": "",
+   "gen_n": 1974,
+   "decode_tps": 20.920807776034152,
+   "accept_%": null,
+   "wall_s": 94.79974916705396
+  },
+  {
+   "subtest": "code",
+   "think": false,
+   "fn": "topo_sort",
+   "pass": true,
+   "err": "",
+   "gen_n": 437,
+   "decode_tps": 21.245613767508566,
+   "accept_%": null,
+   "wall_s": 20.989827875047922
+  },
+  {
+   "subtest": "code",
+   "think": false,
+   "fn": "eval_rpn",
+   "pass": true,
+   "err": "",
+   "gen_n": 756,
+   "decode_tps": 21.17340901392125,
+   "accept_%": null,
+   "wall_s": 36.06804558401927
+  },
+  {
+   "subtest": "code",
+   "think": false,
+   "fn": "spiral_order",
+   "pass": true,
+   "err": "",
+   "gen_n": 1006,
+   "decode_tps": 21.109155252774887,
+   "accept_%": null,
+   "wall_s": 48.00748566701077
+  },
+  {
+   "subtest": "code",
+   "think": false,
+   "fn": "count_islands",
+   "pass": true,
+   "err": "",
+   "gen_n": 726,
+   "decode_tps": 21.179521126645355,
+   "accept_%": null,
+   "wall_s": 34.697529416996986
+  },
+  {
+   "subtest": "json",
+   "mode": "free",
+   "valid_json": true,
+   "people_ok": "5/5",
+   "gen_n": 1148,
+   "decode_tps": 21.036407492196307,
+   "accept_%": null,
+   "ttft_s": 0.8595777919981629
+  },
+  {
+   "subtest": "json",
+   "mode": "json_schema",
+   "valid_json": true,
+   "people_ok": "5/5",
+   "gen_n": 949,
+   "decode_tps": 21.09891377761963,
+   "accept_%": null,
+   "ttft_s": 0.2840423749294132
+  },
+  {
+   "subtest": "tools",
+   "case": "weather_unit",
+   "pass": true,
+   "calls": "get_weather({\"city\":\"Buenos Aires\",\"unit\":\"celsius\"})",
+   "wall_s": 3.4656499159755185
+  },
+  {
+   "subtest": "tools",
+   "case": "flights",
+   "pass": true,
+   "calls": "search_flights({\"date\":\"2026-12-03\",\"destination\":\"Tokyo\",\"origin\":\"Madrid\"})",
+   "wall_s": 6.790481833042577
+  },
+  {
+   "subtest": "tools",
+   "case": "calculator",
+   "pass": true,
+   "calls": "calculator({\"expression\":\"0.17 * 2340\"})",
+   "wall_s": 3.075565041974187
+  },
+  {
+   "subtest": "tools",
+   "case": "no_tool",
+   "pass": true,
+   "calls": "Why do penguins wear suits? Because they’re formal birds—and",
+   "wall_s": 5.481753916013986
+  },
+  {
+   "subtest": "tools",
+   "case": "parallel",
+   "pass": true,
+   "calls": "get_weather({\"city\":\"Paris\",\"unit\":\"celsius\"}); get_weather({\"city\":\"Rome\",\"unit\":\"celsius\"})",
+   "wall_s": 6.1697462080046535
+  },
+  {
+   "subtest": "tools",
+   "case": "email",
+   "pass": false,
+   "calls": "I'll send that email now.",
+   "wall_s": 4.651298457989469
+  },
+  {
+   "subtest": "tools",
+   "case": "spanish",
+   "pass": true,
+   "calls": "get_weather({\"city\":\"Lima\",\"unit\":\"fahrenheit\"})",
+   "wall_s": 4.753591667045839
+  },
+  {
+   "subtest": "tools",
+   "case": "ambiguous_no_tool",
+   "pass": true,
+   "calls": "A calculator performs arithmetic calculations—such as additi",
+   "wall_s": 5.718868999974802
+  }
+ ],
+ "notes": "Rerun of cache/code/json/tools with REASONING_HEADROOM=1500: needles 3/3, JSON 5/5, code 8/8; tools still 7/8 (email not called).",
+ "source": {
+  "path": "results/20261121-003402-inkling2-mini-headroom/",
+  "format": "bench_suite",
+  "sha256": null,
+  "rule": "results/20261121-003402-inkling2-mini-headroom/"
+ }
+}

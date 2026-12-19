@@ -1,0 +1,152 @@
+{
+ "schema": "ailab.run/v1",
+ "run_id": "20261122_speed_apex-i-quality-rerun-20261122",
+ "label": "apex-i-quality-rerun-20261122",
+ "suite": "speed",
+ "date": "2026-11-22T18:12:32",
+ "date_source": "mtime",
+ "status": "ok",
+ "setup_id": "inkling2-mini/apexq-fa-pr32740-srv-ub512-q8_0",
+ "hardware_id": "evo-x2",
+ "hardware_epoch": {
+  "from": "2026-10-09",
+  "gtt_gib": 84
+ },
+ "confidence": "high",
+ "params": {
+  "harness": "bench_speed.py"
+ },
+ "metrics": [
+  {
+   "name": "decode_tps_median",
+   "value": 24.74,
+   "unit": "tok/s"
+  },
+  {
+   "name": "decode_tps_min",
+   "value": 23.99,
+   "unit": "tok/s"
+  },
+  {
+   "name": "decode_tps_max",
+   "value": 24.78,
+   "unit": "tok/s"
+  },
+  {
+   "name": "decode_tps_mean",
+   "value": 24.51,
+   "unit": "tok/s"
+  },
+  {
+   "name": "decode_tps_median",
+   "value": 24.02,
+   "unit": "tok/s",
+   "prompt": "code"
+  },
+  {
+   "name": "decode_tps_median",
+   "value": 24.76,
+   "unit": "tok/s",
+   "prompt": "prose"
+  },
+  {
+   "name": "decode_tps_median",
+   "value": 24.75,
+   "unit": "tok/s",
+   "prompt": "reason"
+  },
+  {
+   "name": "prefill_tps",
+   "value": 381.3,
+   "unit": "tok/s",
+   "depth": 10423
+  },
+  {
+   "name": "sanity_checks_passed",
+   "value": 3,
+   "n": 3
+  }
+ ],
+ "observed_config": null,
+ "items": [
+  {
+   "prompt": "code",
+   "rep": 0,
+   "gen_tok": 700,
+   "decode_tps": 24.06,
+   "draft_n": null,
+   "draft_acc": null,
+   "wall_s": 29.4
+  },
+  {
+   "prompt": "code",
+   "rep": 1,
+   "gen_tok": 700,
+   "decode_tps": 23.99,
+   "draft_n": null,
+   "draft_acc": null,
+   "wall_s": 29.27
+  },
+  {
+   "prompt": "prose",
+   "rep": 0,
+   "gen_tok": 561,
+   "decode_tps": 24.77,
+   "draft_n": null,
+   "draft_acc": null,
+   "wall_s": 22.96
+  },
+  {
+   "prompt": "prose",
+   "rep": 1,
+   "gen_tok": 573,
+   "decode_tps": 24.76,
+   "draft_n": null,
+   "draft_acc": null,
+   "wall_s": 23.25
+  },
+  {
+   "prompt": "reason",
+   "rep": 0,
+   "gen_tok": 522,
+   "decode_tps": 24.71,
+   "draft_n": null,
+   "draft_acc": null,
+   "wall_s": 21.45
+  },
+  {
+   "prompt": "reason",
+   "rep": 1,
+   "gen_tok": 456,
+   "decode_tps": 24.78,
+   "draft_n": null,
+   "draft_acc": null,
+   "wall_s": 18.48
+  },
+  {
+   "check": "What is 17 * 23? Reply with the number only.",
+   "want": "391",
+   "got": "391",
+   "ok": true
+  },
+  {
+   "check": "What is the capital of Australia? One word.",
+   "want": "canberra",
+   "got": "Canberra",
+   "ok": true
+  },
+  {
+   "check": "Reverse the string 'lattice'. Reply with the result only.",
+   "want": "ecittal",
+   "got": "ecittal",
+   "ok": true
+  }
+ ],
+ "notes": "Sweep baseline (default config then: ub 512, q8_0 KV): decode 24.7 short, 18.8 @16K, 16.1 @32K.",
+ "source": {
+  "path": "results/speed-apex-i-quality-rerun-20261122.json",
+  "format": "speed",
+  "sha256": "d711e499a96b630c0b828895fef385787ad2c6d5ce2c1e769d9930dc5b93990f",
+  "rule": "results/speed-apex-i-quality-rerun-20261122.json"
+ }
+}

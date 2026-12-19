@@ -1,0 +1,69 @@
+{
+ "schema": "ailab.run/v1",
+ "run_id": "20261122_depth_apex-i-quality-rerun-20261122",
+ "label": "apex-i-quality-rerun-20261122",
+ "suite": "depth",
+ "date": "2026-11-22T18:15:36",
+ "date_source": "mtime",
+ "status": "ok",
+ "setup_id": "inkling2-mini/apexq-fa-pr32740-srv-ub512-q8_0",
+ "hardware_id": "evo-x2",
+ "hardware_epoch": {
+  "from": "2026-10-09",
+  "gtt_gib": 84
+ },
+ "confidence": "high",
+ "params": {
+  "harness": "bench_depth.py"
+ },
+ "metrics": [
+  {
+   "name": "prefill_tps",
+   "value": 358.6,
+   "unit": "tok/s",
+   "depth": 16032
+  },
+  {
+   "name": "decode_tps",
+   "value": 18.75,
+   "unit": "tok/s",
+   "depth": 16032
+  },
+  {
+   "name": "prefill_tps",
+   "value": 306.8,
+   "unit": "tok/s",
+   "depth": 32032
+  },
+  {
+   "name": "decode_tps",
+   "value": 16.11,
+   "unit": "tok/s",
+   "depth": 32032
+  }
+ ],
+ "observed_config": null,
+ "items": [
+  {
+   "target": 16000,
+   "prompt_tok": 16032,
+   "prefill_tps": 358.6,
+   "gen_tok": 300,
+   "decode_tps": 18.75
+  },
+  {
+   "target": 32000,
+   "prompt_tok": 32032,
+   "prefill_tps": 306.8,
+   "gen_tok": 300,
+   "decode_tps": 16.11
+  }
+ ],
+ "notes": "Sweep baseline (default config then: ub 512, q8_0 KV): decode 24.7 short, 18.8 @16K, 16.1 @32K.",
+ "source": {
+  "path": "results/depth-apex-i-quality-rerun-20261122.json",
+  "format": "depth",
+  "sha256": "20f59eefa42039cad9c44632767c8d5c7e1cc80ea0d2c0bdb964e453568df63b",
+  "rule": "results/speed-apex-i-quality-rerun-20261122.json"
+ }
+}

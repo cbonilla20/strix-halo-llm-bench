@@ -1,0 +1,138 @@
+{
+ "schema": "ailab.run/v1",
+ "run_id": "20261204_llama-bench_r4-m1-base-b.pp",
+ "label": "r4-m1-base-b.pp",
+ "suite": "llama-bench",
+ "date": "2026-12-04T17:35:14",
+ "date_source": "embedded",
+ "status": "ok",
+ "setup_id": "qwen4-35b-a3b/lb-m1",
+ "hardware_id": "evo-x2",
+ "hardware_epoch": {
+  "from": "2026-10-09",
+  "gtt_gib": 84
+ },
+ "confidence": "high",
+ "params": {
+  "harness": "llama-bench"
+ },
+ "metrics": [
+  {
+   "name": "prefill_tps",
+   "value": 1051.49,
+   "unit": "tok/s",
+   "depth": 0,
+   "test": "pp512",
+   "stddev": 77.08,
+   "samples": 4
+  },
+  {
+   "name": "prefill_tps",
+   "value": 975.89,
+   "unit": "tok/s",
+   "depth": 0,
+   "test": "pp8192",
+   "stddev": 0.86,
+   "samples": 4
+  }
+ ],
+ "observed_config": [
+  {
+   "build_commit": "9cc2807ba",
+   "build_number": 12989,
+   "backends": "ROCm",
+   "model_filename": "<models>/qwen4/unsloth-Qwen4-35B-A3B-GGUF/UD-Q6_K_XL/Qwen4-35B-A3B-UD-Q6_K_XL-00001-of-00002.gguf",
+   "model_type": "qwen4exp 35B.A3B Q6_K",
+   "model_size": 52200480256,
+   "model_n_params": 56376690560,
+   "n_batch": 2048,
+   "n_ubatch": 512,
+   "n_threads": 16,
+   "type_k": "f16",
+   "type_v": "f16",
+   "n_gpu_layers": 999,
+   "flash_attn": 1,
+   "load_mode": "none",
+   "lazy_mode": "auto",
+   "n_cpu_moe": 0,
+   "split_mode": "layer",
+   "cpu_info": "AMD RYZEN AI MAX+ 395 w/ Radeon 8060S",
+   "gpu_info": "AMD Radeon 8060S Graphics"
+  }
+ ],
+ "items": [
+  {
+   "build_commit": "9cc2807ba",
+   "build_number": 12989,
+   "backends": "ROCm",
+   "model_filename": "<models>/qwen4/unsloth-Qwen4-35B-A3B-GGUF/UD-Q6_K_XL/Qwen4-35B-A3B-UD-Q6_K_XL-00001-of-00002.gguf",
+   "model_type": "qwen4exp 35B.A3B Q6_K",
+   "model_size": 52200480256,
+   "model_n_params": 56376690560,
+   "n_batch": 2048,
+   "n_ubatch": 512,
+   "n_threads": 16,
+   "type_k": "f16",
+   "type_v": "f16",
+   "n_gpu_layers": 999,
+   "flash_attn": 1,
+   "load_mode": "none",
+   "lazy_mode": "auto",
+   "n_cpu_moe": 0,
+   "split_mode": "layer",
+   "cpu_info": "AMD RYZEN AI MAX+ 395 w/ Radeon 8060S",
+   "gpu_info": "AMD Radeon 8060S Graphics",
+   "test": "pp512",
+   "n_depth": 0,
+   "avg_ts": 1051.491402,
+   "stddev_ts": 77.081167,
+   "samples_ts": [
+    940.623,
+    1109.12,
+    1098.04,
+    1058.18
+   ],
+   "test_time": "2026-12-04T17:35:14Z"
+  },
+  {
+   "build_commit": "9cc2807ba",
+   "build_number": 12989,
+   "backends": "ROCm",
+   "model_filename": "<models>/qwen4/unsloth-Qwen4-35B-A3B-GGUF/UD-Q6_K_XL/Qwen4-35B-A3B-UD-Q6_K_XL-00001-of-00002.gguf",
+   "model_type": "qwen4exp 35B.A3B Q6_K",
+   "model_size": 52200480256,
+   "model_n_params": 56376690560,
+   "n_batch": 2048,
+   "n_ubatch": 512,
+   "n_threads": 16,
+   "type_k": "f16",
+   "type_v": "f16",
+   "n_gpu_layers": 999,
+   "flash_attn": 1,
+   "load_mode": "none",
+   "lazy_mode": "auto",
+   "n_cpu_moe": 0,
+   "split_mode": "layer",
+   "cpu_info": "AMD RYZEN AI MAX+ 395 w/ Radeon 8060S",
+   "gpu_info": "AMD Radeon 8060S Graphics",
+   "test": "pp8192",
+   "n_depth": 0,
+   "avg_ts": 975.886857,
+   "stddev_ts": 0.857183,
+   "samples_ts": [
+    976.949,
+    976.165,
+    975.444,
+    974.99
+   ],
+   "test_time": "2026-12-04T17:35:17Z"
+  }
+ ],
+ "notes": "batch2: m1 baseline, -r 4, two interleaved replicates (a, b); deep-*: tg128 at 32K/64K, -r 2.",
+ "source": {
+  "path": "results/lab-contrib/qwen4/r4-m1-base-b.pp.json",
+  "format": "llama_bench",
+  "sha256": "abff8b8978d15e4a491f55eb1b76843311112d9fd7dca680fcdbe1cb53c24ddc",
+  "rule": "results/lab-contrib/qwen4/r4-m1-base-*.json"
+ }
+}
