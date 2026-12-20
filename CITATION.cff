@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use these benchmarks, please cite them as below (data is CC BY 4.0)."
-title: "Strix Halo (96GB) Local LLM Benchmarks"
+title: "Strix Halo Local LLM Benchmarks"
 type: dataset
 authors:
   - alias: cbonilla20
