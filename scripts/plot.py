@@ -415,6 +415,9 @@ def community_section(subs, chart: str | None) -> str:
 # ----------------------------------------------------------------------------- README sections
 
 def overview(runs, setups) -> str:
+    """One row per model · quant · backend. Speed cells keep the most recent run, except "+ spec. decoding",
+    which keeps the fastest draft setup; "Server decode" is without a draft. A † marks a cell measured
+    with speculative decoding."""
     def fmt(m):
         if m["name"] == "score":
             return f"{m['value']:g}/{m['n']:g}"
@@ -422,27 +425,62 @@ def overview(runs, setups) -> str:
             return f"{m['value']:.3f}"
         return f"{m['value']:,.1f}"
     bucket = lambda d: round((d or 0) / 16384) * 16
+    server = lambda m: m["name"] == "decode_tps_median" and not m.get("prompt")
+    # (header, suite, metric predicate, spec filter: None | "none" | "draft", "latest" | "max", mark spec with †)
     cols = [
-        ("`tg128`", "llama-bench", lambda m: m["name"] == "decode_tps" and m.get("test") == "tg128" and not m.get("depth")),
-        ("`tg128` @ 16K", "llama-bench", lambda m: m["name"] == "decode_tps" and m.get("test") == "tg128" and m.get("depth") == 16384),
-        ("`pp512`", "llama-bench", lambda m: m["name"] == "prefill_tps" and m.get("test") == "pp512" and not m.get("depth")),
-        ("Server decode", "speed", lambda m: m["name"] == "decode_tps_median" and not m.get("prompt")),
-        ("Decode @ ~32K", "depth", lambda m: m["name"] == "decode_tps" and bucket(m.get("depth")) == 32),
-        ("Quality", "quality", lambda m: m["name"] == "score" and not m.get("variant")),
-        ("PPL", "perplexity", lambda m: m["name"] == "perplexity"),
+        ("`tg128`", "llama-bench", lambda m: m["name"] == "decode_tps" and m.get("test") == "tg128" and not m.get("depth"), None, "latest", False),
+        ("`tg128` @ 16K", "llama-bench", lambda m: m["name"] == "decode_tps" and m.get("test") == "tg128" and m.get("depth") == 16384, None, "latest", False),
+        ("`pp512`", "llama-bench", lambda m: m["name"] == "prefill_tps" and m.get("test") == "pp512" and not m.get("depth"), None, "latest", False),
+        ("Server decode", "speed", server, "none", "latest", False),
+        ("+ spec. decoding", "speed", server, "draft", "max", False),
+        ("Decode @ ~32K", "depth", lambda m: m["name"] == "decode_tps" and bucket(m.get("depth")) == 32, None, "latest", True),
+        ("Quality", "quality", lambda m: m["name"] == "score" and not m.get("variant"), None, "latest", False),
+        ("PPL", "perplexity", lambda m: m["name"] == "perplexity", None, "latest", False),
     ]
-    # short labels keep the table narrow: "Q4_K (INT4 QAT, group 256)" -> "Q4_K", "Vulkan (RADV)" -> "Vulkan";
-    # the full names are in data/setups.json
-    row_key = lambda r, mt: (mt["model"], re.sub(r"\s*\(.*\)$", "", mt["quant"]), mt["backend"].split(" ")[0])
+    short = lambda q: re.sub(r"\s*\(.*\)$", "", q)
+    # one row per model · quant · backend; quant labels that name the same file ("Q4_K (INT4 QAT…)" and
+    # "INT4-Q4_K (QAT codes…)") are merged under the longest short label; full names are in data/setups.json
+    alias, by_file = {}, defaultdict(set)
+    for st in setups.values():
+        m = st.get("model") or {}
+        if m.get("file") and m.get("quant"):
+            by_file[(m.get("name"), m["file"].rsplit("/", 1)[-1])].add(short(m["quant"]))
+    for (name, _), labels in by_file.items():
+        canon = max(labels, key=lambda q: (len(q), q))
+        for q in labels:
+            if len(canon) > len(alias.get((name, q), "")):
+                alias[(name, q)] = canon
+    def row_key(r, mt):
+        q = short(mt["quant"])
+        return mt["model"], alias.get((mt["model"], q), q), mt["backend"].split(" ")[0]
+    best = {}
+    for r in runs:
+        mt = meta(r, setups)
+        k = row_key(r, mt)
+        for i, (_, suite, pred, spec, mode, _) in enumerate(cols):
+            if r["suite"] != suite or (spec == "none" and mt["spec"] != "none") or (spec == "draft" and mt["spec"] == "none"):
+                continue
+            for m in r["metrics"]:
+                if not pred(m):
+                    continue
+                # "max" compares setups by their latest run, like the speculative decoding chart
+                cell = (k, i, mt["setup"]) if mode == "max" else (k, i)
+                rank = (r["date"], r["run_id"])
+                if cell not in best or rank >= best[cell][0]:
+                    best[cell] = (rank, m, mt)
+    top = {}
+    for (k, i, *_), (_, m, mt) in best.items():
+        if (k, i) not in top or m["value"] > top[(k, i)][0]["value"]:
+            top[(k, i)] = (m, mt)
     table = defaultdict(dict)
-    for i, (_, suite, pred) in enumerate(cols):
-        for (k, _), (m, _) in latest(runs, setups, suite, row_key, lambda m: 0 if pred(m) else None).items():
-            table[k][i] = fmt(m)
+    for (k, i), (m, mt) in top.items():
+        table[k][i] = fmt(m) + (" †" if cols[i][5] and mt["spec"] != "none" else "")
     lines = ["| Model · Quant | Backend | " + " | ".join(c[0] for c in cols) + " |",
              "| :--- | :--- |" + " ---: |" * len(cols)]
-    for model, quant, backend in sorted(table):
-        cells = " | ".join(table[(model, quant, backend)].get(i, "—") for i in range(len(cols)))
-        lines.append(f"| {model} · {quant} | {backend} | {cells} |")
+    # most complete rows first, so the first screen shows the models measured on every axis
+    for k in sorted(table, key=lambda k: (-len(table[k]), k[0].lower(), k[1], k[2])):
+        cells = " | ".join(table[k].get(i, "—") for i in range(len(cols)))
+        lines.append(f"| {k[0]} · {k[1]} | {k[2]} | {cells} |")
     return "\n".join(lines)
 
 
