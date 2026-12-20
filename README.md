@@ -87,7 +87,7 @@ Same model, llama.cpp branch and KV cache type; only the GPU backend changes.
   <img alt="Speculative decoding" src="plots/spec-decoding.svg">
 </picture>
 
-Median decode through `llama-server` without a draft vs. each draft method. The second number on a bar is the draft acceptance rate.
+Median decode through `llama-server` with no draft vs. the fastest configuration of each draft method, for one main quant per model. Labels give the speedup over no draft, the draft length (`n`) and the acceptance rate. The no-draft bar uses the same llama.cpp build as the drafts when it was measured, otherwise the closest run in time; every configuration is in `data/`.
 
 ### Quality vs. speed
 

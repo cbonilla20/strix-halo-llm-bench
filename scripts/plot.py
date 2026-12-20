@@ -22,6 +22,7 @@ import re
 import sys
 import tomllib
 from collections import defaultdict
+from datetime import datetime
 from pathlib import Path
 
 import matplotlib
@@ -184,37 +185,89 @@ def backends(runs, setups):
 
 
 def spec_decoding(runs, setups):
-    """Server decode speed with vs. without speculative decoding, latest run per draft method."""
-    cells = latest(runs, setups, "speed", key=lambda r, mt: (mq(mt), mt["spec"]),
+    """Server decode with vs. without speculative decoding: one main quant per model, best config per method.
+
+    A model shows only its quant with the most draft setups. Each draft method shows its fastest setup
+    (latest run per setup). The no-draft baseline comes from the same llama.cpp build as the drafts when
+    one was measured, otherwise from the no-draft run closest in time.
+    """
+    cells = latest(runs, setups, "speed", key=lambda r, mt: mt["setup"],
                    pick=lambda m: m["name"] if m["name"] in ("decode_tps_median", "draft_accept_rate")
                    and not m.get("prompt") else None)
-    models = defaultdict(dict)
-    for ((model, spec), name), (m, _) in cells.items():
-        models[model].setdefault(spec, {})[name] = m["value"]
-    models = {k: v for k, v in models.items() if len(v) >= 2}
-    if not models:
+    per = defaultdict(dict)  # setup -> {"tps", "acc", "mt", "date"}
+    for (sid, name), (m, mt) in cells.items():
+        per[sid]["tps" if name == "decode_tps_median" else "acc"] = m["value"]
+        per[sid]["mt"] = mt
+    for r in runs:
+        if r["suite"] == "speed" and r.get("setup_id") in per:
+            per[r["setup_id"]]["date"] = max(per[r["setup_id"]].get("date", ""), r["date"])
+    by_mq = defaultdict(list)
+    for sid, v in per.items():
+        if "tps" in v:
+            by_mq[(v["mt"]["model"], v["mt"]["quant"])].append(sid)
+
+    rows = []  # (label, [(spec, tps, acc, n_max)])
+    for model in sorted({m for m, _ in by_mq}):
+        quants = {q: sids for (m, q), sids in by_mq.items() if m == model}
+        n_spec = lambda q: sum(per[s]["mt"]["spec"] != "none" for s in quants[q])
+        quant = max(quants, key=lambda q: (n_spec(q), len(quants[q])))
+        sids = quants[quant]
+        drafts = defaultdict(list)
+        for s in sids:
+            if per[s]["mt"]["spec"] != "none":
+                drafts[per[s]["mt"]["spec"]].append(s)
+        if not drafts:
+            continue
+        best = {spec: max(ss, key=lambda s: per[s]["tps"]) for spec, ss in drafts.items()}
+        bars = []
+        nones = [s for s in sids if per[s]["mt"]["spec"] == "none"]
+        if nones:
+            tags = {per[s]["mt"]["tag"] for s in best.values()}
+            ref = max(per[s].get("date", "") for s in best.values())
+            same = [s for s in nones if per[s]["mt"]["tag"] in tags]
+            base = (max(same, key=lambda s: per[s].get("date", "")) if same else
+                    min(nones, key=lambda s: abs(_days(per[s].get("date", "")) - _days(ref))))
+            bars.append(("none", per[base]["tps"], None, None))
+        for spec, s in sorted(best.items()):
+            n = ((setups.get(s, {}).get("server") or {}).get("spec") or {}).get("n_max")
+            bars.append((spec, per[s]["tps"], per[s].get("acc"), n))
+        if len(bars) >= 2:
+            rows.append((f"{model}\n{re.sub(r'\s*\(.*\)$', '', quant)}", bars))
+    if not rows:
         return None
-    specs = sorted({s for v in models.values() for s in v}, key=lambda s: (s != "none", s))
+
+    specs = sorted({b[0] for _, bars in rows for b in bars}, key=lambda s: (s != "none", s))
     color = {s: SERIES[i % len(SERIES)] for i, s in enumerate(specs)}
-    names = sorted(models)
-    fig, ax = plt.subplots(figsize=(W, 4.2))
-    w = 0.36
-    for j, model in enumerate(names):
-        present = sorted(models[model], key=specs.index)  # only the methods this model has, side by side
-        for k, spec in enumerate(present):
-            v = models[model][spec]
-            x = j + (k - (len(present) - 1) / 2) * w
-            bar = ax.bar(x, v.get("decode_tps_median", 0), w * 0.92, color=color[spec])
-            acc = v.get("draft_accept_rate")
-            ax.bar_label(bar, labels=[f"{v.get('decode_tps_median', 0):.0f}" + (f"\n{acc * 100:.0f}%" if acc is not None else "")],
-                         fontsize=9, color=INK, padding=2)
-    ax.set_xticks(range(len(names)), [n.replace(" · ", "\n", 1) for n in names], fontsize=9)
-    ax.set_ylabel("median decode (tok/s)")
-    ax.grid(axis="x", visible=False)
-    ax.margins(y=0.2)
+    h = 0.8 / max(len(bars) for _, bars in rows)
+    fig, ax = plt.subplots(figsize=(W, 0.55 + 0.42 * sum(len(b) for _, b in rows) + 0.25 * len(rows)))
+    ticks, y = [], 0.0
+    for label, bars in rows:
+        ys = [y + k * h for k in range(len(bars))]
+        ticks.append((sum(ys) / len(ys), label))
+        base = bars[0][1] if bars[0][0] == "none" else None
+        for yy, (spec, tps, acc, n) in zip(ys, bars):
+            bar = ax.barh(yy, tps, h * 0.88, color=color[spec])
+            extra = ", ".join(x for x in (f"×{tps / base:.2f}" if base and spec != "none" else "",
+                                          f"n={n}" if n else "",
+                                          f"{acc * 100:.0f}% accepted" if acc is not None else "") if x)
+            ax.bar_label(bar, labels=[f"{tps:.0f}" + (f"  ({extra})" if extra else "")], fontsize=9, color=INK, padding=3)
+        y = ys[-1] + h + 0.35
+    ax.set_yticks([t for t, _ in ticks], [l for _, l in ticks], fontsize=9.5)
+    ax.invert_yaxis()
+    ax.set_xlabel("median decode through llama-server (tok/s)")
+    ax.grid(axis="y", visible=False)
+    ax.set_xlim(0, max(b[1] for _, bars in rows for b in bars) * 1.38)
     ax.legend(handles=[Patch(color=color[s], label="no draft" if s == "none" else s.removeprefix("draft-"))
-                       for s in specs], loc="upper left", ncol=len(specs))
+                       for s in specs], loc="lower left", bbox_to_anchor=(0, 1.01), ncol=len(specs),
+              handlelength=1.2, columnspacing=1.2)
     return save(fig, "spec-decoding")
+
+
+def _days(iso: str) -> float:
+    try:
+        return datetime.fromisoformat(iso).timestamp() / 86400
+    except ValueError:
+        return 0.0
 
 
 def quality_speed(runs, setups):
@@ -288,8 +341,10 @@ CHARTS = [  # (function, title, caption)
     (backends, "ROCm vs. Vulkan",
      "Same model, llama.cpp branch and KV cache type; only the GPU backend changes."),
     (spec_decoding, "Speculative decoding",
-     "Median decode through `llama-server` without a draft vs. each draft method. "
-     "The second number on a bar is the draft acceptance rate."),
+     "Median decode through `llama-server` with no draft vs. the fastest configuration of each draft method, "
+     "for one main quant per model. Labels give the speedup over no draft, the draft length (`n`) and the "
+     "acceptance rate. The no-draft bar uses the same llama.cpp build as the drafts when it was measured, "
+     "otherwise the closest run in time; every configuration is in `data/`."),
     (quality_speed, "Quality vs. speed",
      "Each point is one run of the 56-item quality suite: items passed vs. decode speed measured in the same run."),
     (builds, "llama.cpp build progression",
