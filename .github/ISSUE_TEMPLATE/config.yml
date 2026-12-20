@@ -1,1 +1,14 @@
 blank_issues_enabled: true
+contact_links:
+  - name: Security vulnerability
+    url: https://github.com/cbonilla20/strix-halo-llm-bench/security/advisories/new
+    about: Report it privately, not in a public issue.
+  - name: Submit your own benchmark
+    url: https://github.com/cbonilla20/strix-halo-llm-bench/blob/main/CONTRIBUTING.md#submitting-a-benchmark
+    about: Run llama-bench, add a folder under community/ and open a pull request.
+  - name: Questions and quick results
+    url: https://github.com/cbonilla20/strix-halo-llm-bench/discussions
+    about: Setup help, tuning tips, or a result that is not a full submission.
+  - name: Reading and using the data
+    url: https://github.com/cbonilla20/strix-halo-llm-bench#using-the-data
+    about: What each file holds and how to load it. Questions can be a blank issue.

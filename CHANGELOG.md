@@ -9,8 +9,16 @@ uses [Semantic Versioning](https://semver.org/) as defined in [Versioning](#vers
 ### Added
 - Lab data 2026-12-20: 28 runs added: Inkling 2 Mini (depth 2, llama-bench 1, perplexity 1, speed 2), Muse Glimmer 1.5 30B (depth 1, llama-bench 2, perplexity 1), NemoChonk-Nano-95B-A7B-Preview (depth 1, llama-bench 1, perplexity 1, quality 1, speed 4), Qwen4-35B-A3B (llama-bench 1, perplexity 1), gpt-oss-120b (depth 1, llama-bench 1, perplexity 1, quality 1, speed 4).
 - Lab data 2026-12-20: 1 run added: Inkling 2 Mini (quality 1).
+- `CODE_OF_CONDUCT.md` (Contributor Covenant 2.0) and `SECURITY.md` (private reporting, what the tooling does).
+- Issue chooser links: private security reports, submitting a benchmark, using the data, Discussions.
+- README badges: submission check, version, code and data licenses.
+- Dependabot proposes GitHub Actions updates monthly.
+- `assets/social-preview.png` (and its HTML source): the repository's social preview card.
 
 ### Changed
+- README: a footnote under the overview table explains gpt-oss-120b's perplexity of 251.
+- README, CITATION.cff and the suggested attribution no longer put 96 GB in the title: the project
+  covers any Strix Halo machine; the lab baseline stays a 96 GB Ryzen AI Max+ 395.
 - Charts are drawn at README column width, in light and dark variants with transparent backgrounds,
   and the README picks one per GitHub theme. Each chart has a short caption.
 - README: "Updating the Data" replaced by "Using the Data" (files, a pandas example, redrawing charts);
@@ -18,6 +26,8 @@ uses [Semantic Versioning](https://semver.org/) as defined in [Versioning](#vers
 - Overview table: model and quant in one column, shorter quant and backend names.
 - Speculative decoding chart: horizontal bars, one main quant per model and the fastest configuration
   per draft method, labelled with speedup over no draft, draft length and acceptance rate.
+- Submission check CI: `actions/setup-python` v7.1.0 (Node 24) pinned to its commit SHA; superseded
+  runs are cancelled, a 5-minute timeout, and it can be started by hand.
 
 ## [0.1.0] - 2026-12-20
 

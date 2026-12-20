@@ -19,6 +19,6 @@ repository (`data/`, `community/`, `plots/`, `hardware/`, `notes/`, and `README.
 
 ## Suggested attribution
 
-> Benchmark data from *Strix Halo (96GB) Local LLM Benchmarks* (strix-halo-llm-bench), licensed under CC BY 4.0. <link to this repository>
+> Benchmark data from *Strix Halo Local LLM Benchmarks* (strix-halo-llm-bench), licensed under CC BY 4.0. <link to this repository>
 
 The code in `scripts/` is licensed separately under the MIT License (see `LICENSE`).

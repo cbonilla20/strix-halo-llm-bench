@@ -9,6 +9,9 @@ Thanks for helping. Useful contributions, from quickest to most involved:
 The lab data in `data/` is imported from the maintainer's lab pipeline and is not edited by hand,
 so please don't open PRs that change it. Open an issue instead.
 
+Please follow the [Code of Conduct](CODE_OF_CONDUCT.md). Report security issues, or private data
+you spot in the repository, privately as described in [`SECURITY.md`](SECURITY.md), not in an issue.
+
 ## Submitting a benchmark
 
 ### 1. Run llama-bench
