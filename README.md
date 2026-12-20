@@ -1,5 +1,10 @@
 # Strix Halo (96GB) Local LLM Benchmarks
 
+[![Check submissions](https://github.com/cbonilla20/strix-halo-llm-bench/actions/workflows/check-submissions.yml/badge.svg)](https://github.com/cbonilla20/strix-halo-llm-bench/actions/workflows/check-submissions.yml)
+[![Version](https://img.shields.io/github/v/tag/cbonilla20/strix-halo-llm-bench?label=version&sort=semver)](CHANGELOG.md)
+[![Code: MIT](https://img.shields.io/badge/code-MIT-blue)](LICENSE)
+[![Data: CC BY 4.0](https://img.shields.io/badge/data-CC%20BY%204.0-lightgrey)](LICENSE-DATA.md)
+
 Local LLM benchmarks from an **AMD Strix Halo (Ryzen AI Max+ 395 / 96GB unified memory)** AI lab, published with full provenance.
 
 The goal is to go beyond cold `tok/s` numbers and measure what matters for daily workflows, especially **coding agents** and **long-context inference**:
@@ -172,6 +177,8 @@ Details and history in [`CHANGELOG.md`](CHANGELOG.md); cite a specific version v
 Contributions are welcome: issues about numbers or charts, comparison requests, new charts,
 and **benchmarks from your own Strix Halo** (64 / 96 / 128 GB, any kernel, ROCm or Vulkan).
 One `llama-bench` command plus a short `system.toml`; see [`CONTRIBUTING.md`](CONTRIBUTING.md).
+Participation follows the [Code of Conduct](CODE_OF_CONDUCT.md); security issues and leaked private data
+go to private reporting ([`SECURITY.md`](SECURITY.md)).
 
 ## Sponsoring
 

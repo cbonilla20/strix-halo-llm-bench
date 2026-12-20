@@ -1,3 +1,6 @@
+# Checks community benchmark submissions on each pull request that touches them, and on main.
+# Actions are pinned to full commit SHAs (a tag can be moved, a SHA cannot); the version is in the
+# comment, and Dependabot (.github/dependabot.yml) proposes updates.
 name: Check community submissions
 
 on:
@@ -6,13 +9,19 @@ on:
   push:
     branches: [main]
     paths: ["community/**"]
+  workflow_dispatch:
 
 permissions:
   contents: read
 
+concurrency:
+  group: check-submissions-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   check:
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     steps:
       # Plain git instead of actions/checkout: this is a SHA-256 repository, and `git clone`
       # detects the object format from the server.
@@ -21,7 +30,7 @@ jobs:
           git clone --no-checkout --filter=blob:none "https://github.com/${{ github.repository }}.git" .
           git fetch --depth 1 origin "${{ github.ref }}"
           git checkout --detach FETCH_HEAD
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
         with:
           python-version: "3.12"
       - run: python3 scripts/check_submission.py
