@@ -188,12 +188,6 @@ Questions, setup tips and quick results that aren't a full submission go in
 Participation follows the [Code of Conduct](CODE_OF_CONDUCT.md); security issues and leaked private data
 go to private reporting ([`SECURITY.md`](SECURITY.md)).
 
-## Sponsoring
-
-Benchmarks take machine time, power and a lot of rebuilding llama.cpp branches. If this data saved you
-a purchase decision or a weekend of tuning, you can support it through
-[GitHub Sponsors](https://github.com/sponsors/cbonilla20). Thank you!
-
 ---
 
 ## License
