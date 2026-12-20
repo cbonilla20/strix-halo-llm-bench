@@ -29,6 +29,10 @@ uses [Semantic Versioning](https://semver.org/) as defined in [Versioning](#vers
 - Submission check CI: `actions/setup-python` v7.1.0 (Node 24) pinned to its commit SHA; superseded
   runs are cancelled, a 5-minute timeout, and it can be started by hand.
 
+### Removed
+- GitHub Sponsors: `.github/FUNDING.yml` and the README "Sponsoring" section, until a Sponsors
+  profile exists.
+
 ## [0.1.0] - 2026-12-20
 
 ### Added
