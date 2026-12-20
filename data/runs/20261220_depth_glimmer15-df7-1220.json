@@ -1,0 +1,178 @@
+{
+ "schema": "ailab.run/v1",
+ "run_id": "20261220_depth_glimmer15-df7-1220",
+ "label": "glimmer15-df7-1220",
+ "suite": "depth",
+ "date": "2026-12-20T16:28:03",
+ "date_source": "mtime",
+ "status": "ok",
+ "setup_id": "muse-glimmer-1.5-30b/g1-df7",
+ "hardware_id": "evo-x2",
+ "hardware_epoch": {
+  "from": "2026-10-09",
+  "gtt_gib": 84
+ },
+ "confidence": "high",
+ "params": {
+  "harness": "bench_depth.py"
+ },
+ "metrics": [
+  {
+   "name": "prefill_tps",
+   "value": 326.8,
+   "unit": "tok/s",
+   "depth": 13768
+  },
+  {
+   "name": "decode_tps",
+   "value": 27.69,
+   "unit": "tok/s",
+   "depth": 13768
+  },
+  {
+   "name": "prefill_tps",
+   "value": 311.4,
+   "unit": "tok/s",
+   "depth": 27368
+  },
+  {
+   "name": "decode_tps",
+   "value": 32.59,
+   "unit": "tok/s",
+   "depth": 27368
+  }
+ ],
+ "observed_config": [
+  {
+   "source": "stamp.py",
+   "build_commit": "8f3abefc7",
+   "build_number": 13516,
+   "model_path": "<models>/glimmer/meta-Muse-Glimmer-1.5-30B-GGUF/Muse-Glimmer-1.5-30B-INT4-Q4_K.gguf",
+   "n_ctx": 131072,
+   "default_params": {
+    "temperature": 1.0,
+    "top_k": 64,
+    "top_p": 0.949999988079071,
+    "min_p": 0.0,
+    "presence_penalty": 0.0,
+    "repeat_penalty": 1.0,
+    "samplers": [
+     "penalties",
+     "dry",
+     "top_n_sigma",
+     "top_k",
+     "typ_p",
+     "top_p",
+     "min_p",
+     "xtc",
+     "temperature"
+    ],
+    "reasoning_format": "none",
+    "speculative.types": "none",
+    "lora": [],
+    "chat_format": "Content-only",
+    "max_tokens": -1,
+    "n_predict": -1
+   },
+   "lora_adapters": [],
+   "argv": [
+    "<contrib>/builds/glimmer/g1-master/bin/llama-server",
+    "-m",
+    "<models>/glimmer/meta-Muse-Glimmer-1.5-30B-GGUF/Muse-Glimmer-1.5-30B-INT4-Q4_K.gguf",
+    "--host",
+    "0.0.0.0",
+    "--port",
+    "8999",
+    "-c",
+    "131072",
+    "--temp",
+    "1.0",
+    "-ngl",
+    "999",
+    "--threads",
+    "24",
+    "--threads-batch",
+    "24",
+    "--batch-size",
+    "2048",
+    "--ubatch-size",
+    "1024",
+    "--parallel",
+    "1",
+    "--cont-batching",
+    "--flash-attn",
+    "1",
+    "--cache-type-k",
+    "f16",
+    "--cache-type-v",
+    "f16",
+    "--metrics",
+    "--load-mode",
+    "none",
+    "--no-warmup",
+    "--top-p",
+    "0.95",
+    "--top-k",
+    "64",
+    "--min-p",
+    "0.0",
+    "--jinja",
+    "-fa",
+    "on",
+    "--reasoning-effort",
+    "xhigh",
+    "--model-draft",
+    "<models>/glimmer/meta-Muse-Glimmer-1.5-30B-GGUF/dflash-Muse-Glimmer-1.5-30B-INT4-Q4_K.gguf",
+    "--spec-type",
+    "draft-dflash",
+    "--spec-draft-n-max",
+    "7",
+    "-ngld",
+    "999",
+    "--mmproj",
+    "<models>/glimmer/meta-Muse-Glimmer-1.5-30B-GGUF/mmproj-Muse-Glimmer-1.5-30B-INT4.gguf",
+    "--image-max-tokens",
+    "4096",
+    "--alias",
+    "Muse-Glimmer-1.5-30B"
+   ],
+   "toolbox": "llama-build-rocm723",
+   "build_version": "8f3abefc7 llama: re-create the KV cache when flash attention resolves to disabled (performance and layout bug) (#26460)\n8f3abefc7 llama: re-create the KV cache when flash attention resolves to disabled (performance and layout bug) (#26460)",
+   "host": {
+    "kernel": "7.3.4-300.fc45.x86_64",
+    "cmdline": "amd_iommu=off ttm.pages_limit=22020096 amdgpu.gttsize=86016",
+    "gtt_gib": "84",
+    "firmware": "linux-firmware-20261019-1.fc45.noarch",
+    "toolbox_runtime": "7.2.53211-c2d9476115"
+   },
+   "stamped_at": "2026-12-20T16:28:03"
+  }
+ ],
+ "items": [
+  {
+   "target": 16000,
+   "prompt_tok": 13768,
+   "prefill_tps": 326.8,
+   "gen_tok": 300,
+   "decode_tps": 27.69,
+   "draft_n": 701,
+   "draft_acc": 197
+  },
+  {
+   "target": 32000,
+   "prompt_tok": 27368,
+   "prefill_tps": 311.4,
+   "gen_tok": 300,
+   "decode_tps": 32.59,
+   "draft_n": 592,
+   "draft_acc": 213
+  }
+ ],
+ "notes": "Gap fill 2026-12-20: long-context decode of the default DFlash n7 config.",
+ "source": {
+  "path": "results/depth-glimmer15-df7-1220.json",
+  "format": "depth",
+  "sha256": "e082ef30ea3d0586c74581c9891235f793a91fa1362852d5b7dad7d93064e90b",
+  "rule": "results/depth-glimmer15-df7-1220.json"
+ }
+}

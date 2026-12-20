@@ -1,0 +1,259 @@
+{
+ "schema": "ailab.run/v1",
+ "run_id": "20261220_speed_nemo-mtp1-n1",
+ "label": "nemo-mtp1-n1",
+ "suite": "speed",
+ "date": "2026-12-20T16:08:16",
+ "date_source": "mtime",
+ "status": "ok",
+ "setup_id": "nemochonk-nano-95b/n1-mtp1",
+ "hardware_id": "evo-x2",
+ "hardware_epoch": {
+  "from": "2026-10-09",
+  "gtt_gib": 84
+ },
+ "confidence": "high",
+ "params": {
+  "harness": "bench_speed.py"
+ },
+ "metrics": [
+  {
+   "name": "decode_tps_median",
+   "value": 36.16,
+   "unit": "tok/s"
+  },
+  {
+   "name": "decode_tps_min",
+   "value": 35.49,
+   "unit": "tok/s"
+  },
+  {
+   "name": "decode_tps_max",
+   "value": 40.04,
+   "unit": "tok/s"
+  },
+  {
+   "name": "decode_tps_mean",
+   "value": 37.25,
+   "unit": "tok/s"
+  },
+  {
+   "name": "decode_tps_median",
+   "value": 35.6,
+   "unit": "tok/s",
+   "prompt": "code"
+  },
+  {
+   "name": "decode_tps_median",
+   "value": 36.16,
+   "unit": "tok/s",
+   "prompt": "prose"
+  },
+  {
+   "name": "decode_tps_median",
+   "value": 39.98,
+   "unit": "tok/s",
+   "prompt": "reason"
+  },
+  {
+   "name": "prefill_tps",
+   "value": 528.1,
+   "unit": "tok/s",
+   "depth": 8861
+  },
+  {
+   "name": "draft_accept_rate",
+   "value": 0.666
+  },
+  {
+   "name": "draft_tokens",
+   "value": 2389
+  },
+  {
+   "name": "sanity_checks_passed",
+   "value": 3,
+   "n": 3
+  }
+ ],
+ "observed_config": [
+  {
+   "source": "stamp.py",
+   "build_commit": "f81a5a79b",
+   "build_number": 13534,
+   "model_path": "<models>/nemochonk-nano/NemoChonk-Nano-95B-A7B-Preview-MXFP4.gguf",
+   "n_ctx": 131072,
+   "default_params": {
+    "temperature": 1.0,
+    "top_k": 40,
+    "top_p": 1.0,
+    "min_p": 0.004999999888241291,
+    "presence_penalty": 0.0,
+    "repeat_penalty": 1.0,
+    "samplers": [
+     "penalties",
+     "dry",
+     "top_n_sigma",
+     "top_k",
+     "typ_p",
+     "top_p",
+     "min_p",
+     "xtc",
+     "temperature"
+    ],
+    "reasoning_format": "none",
+    "speculative.types": "none",
+    "lora": [],
+    "chat_format": "Content-only",
+    "max_tokens": -1,
+    "n_predict": -1
+   },
+   "lora_adapters": [],
+   "argv": [
+    "<contrib>/builds/newmodels/n1-master/bin/llama-server",
+    "-m",
+    "<models>/nemochonk-nano/NemoChonk-Nano-95B-A7B-Preview-MXFP4.gguf",
+    "--host",
+    "0.0.0.0",
+    "--port",
+    "8999",
+    "-c",
+    "131072",
+    "--temp",
+    "1.0",
+    "-ngl",
+    "999",
+    "--threads",
+    "24",
+    "--threads-batch",
+    "24",
+    "--batch-size",
+    "2048",
+    "--ubatch-size",
+    "1024",
+    "--parallel",
+    "1",
+    "--cont-batching",
+    "--flash-attn",
+    "1",
+    "--cache-type-k",
+    "f16",
+    "--cache-type-v",
+    "f16",
+    "--metrics",
+    "--load-mode",
+    "none",
+    "--no-warmup",
+    "--top-p",
+    "1.0",
+    "--min-p",
+    "0.005",
+    "--jinja",
+    "-fa",
+    "on",
+    "--reasoning-effort",
+    "high",
+    "--model-draft",
+    "<models>/nemochonk-nano/mtp-NemoChonk-Nano-95B-A7B-Preview-MXFP4.gguf",
+    "--spec-type",
+    "draft-mtp",
+    "--spec-draft-n-max",
+    "1",
+    "-ngld",
+    "999",
+    "--alias",
+    "NemoChonk-Nano-95B-A7B"
+   ],
+   "toolbox": "llama-build-rocm723",
+   "build_version": "f81a5a79b opencl: perf optimization for the multi-query flash-attention decode: GQA ratio 3 at head size 128, K through an image on the X2E (#34503)\nf81a5a79b opencl: perf optimization for the multi-query flash-attention decode: GQA ratio 3 at head size 128, K through an image on the X2E (#34503)",
+   "host": {
+    "kernel": "7.3.4-300.fc45.x86_64",
+    "cmdline": "amd_iommu=off ttm.pages_limit=22020096 amdgpu.gttsize=86016",
+    "gtt_gib": "84",
+    "firmware": "linux-firmware-20261019-1.fc45.noarch",
+    "toolbox_runtime": "7.2.53211-c2d9476115"
+   },
+   "stamped_at": "2026-12-20T16:08:17"
+  }
+ ],
+ "items": [
+  {
+   "prompt": "code",
+   "rep": 0,
+   "gen_tok": 700,
+   "decode_tps": 35.71,
+   "draft_n": 431,
+   "draft_acc": 267,
+   "wall_s": 19.87
+  },
+  {
+   "prompt": "code",
+   "rep": 1,
+   "gen_tok": 700,
+   "decode_tps": 35.49,
+   "draft_n": 439,
+   "draft_acc": 260,
+   "wall_s": 19.87
+  },
+  {
+   "prompt": "prose",
+   "rep": 0,
+   "gen_tok": 700,
+   "decode_tps": 36.03,
+   "draft_n": 432,
+   "draft_acc": 267,
+   "wall_s": 19.66
+  },
+  {
+   "prompt": "prose",
+   "rep": 1,
+   "gen_tok": 700,
+   "decode_tps": 36.28,
+   "draft_n": 428,
+   "draft_acc": 270,
+   "wall_s": 19.46
+  },
+  {
+   "prompt": "reason",
+   "rep": 0,
+   "gen_tok": 489,
+   "decode_tps": 40.04,
+   "draft_n": 271,
+   "draft_acc": 217,
+   "wall_s": 12.5
+  },
+  {
+   "prompt": "reason",
+   "rep": 1,
+   "gen_tok": 700,
+   "decode_tps": 39.93,
+   "draft_n": 388,
+   "draft_acc": 310,
+   "wall_s": 17.62
+  },
+  {
+   "check": "What is 17 * 23? Reply with the number only.",
+   "want": "391",
+   "got": "391",
+   "ok": true
+  },
+  {
+   "check": "What is the capital of Australia? One word.",
+   "want": "canberra",
+   "got": "Canberra",
+   "ok": true
+  },
+  {
+   "check": "Reverse the string 'lattice'. Reply with the result only.",
+   "want": "ecittal",
+   "got": "ecittal",
+   "ok": true
+  }
+ ],
+ "notes": "Draft sweep 2026-12-20, n-max 1: decode median 36.16 tok/s, accept 0.666, prefill 8K 528.1.",
+ "source": {
+  "path": "results/speed-nemo-mtp1-n1.json",
+  "format": "speed",
+  "sha256": "ba8fb55489e5752ff47d721e39945f59f540b0f56fc67f0654a2a88450715c4d",
+  "rule": "results/speed-nemo-mtp1-n1.json"
+ }
+}

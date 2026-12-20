@@ -6,6 +6,9 @@ uses [Semantic Versioning](https://semver.org/) as defined in [Versioning](#vers
 
 ## [Unreleased]
 
+### Added
+- Lab data 2026-12-20: 28 runs added: Inkling 2 Mini (depth 2, llama-bench 1, perplexity 1, speed 2), Muse Glimmer 1.5 30B (depth 1, llama-bench 2, perplexity 1), NemoChonk-Nano-95B-A7B-Preview (depth 1, llama-bench 1, perplexity 1, quality 1, speed 4), Qwen4-35B-A3B (llama-bench 1, perplexity 1), gpt-oss-120b (depth 1, llama-bench 1, perplexity 1, quality 1, speed 4).
+
 ### Changed
 - Charts are drawn at README column width, in light and dark variants with transparent backgrounds,
   and the README picks one per GitHub theme. Each chart has a short caption.

@@ -1,4 +1,50 @@
 {
+ "muse-glimmer-1.5-30b/g1-df7": {
+  "id": "muse-glimmer-1.5-30b/g1-df7",
+  "hardware": "evo-x2",
+  "evidence": [
+   "lab-configs/glimmer15-30b.sh"
+  ],
+  "notes": "DFlash-2 drafter (dflash-Muse-Glimmer-1.5-30B-INT4-Q4_K.gguf), --spec-type draft-dflash (logs as draft-dflash2), n-max 7.",
+  "model": {
+   "name": "Muse Glimmer 1.5 30B",
+   "family": "Muse Glimmer",
+   "arch": "dense 29.6B causal transformer, 52 layers [SWA-2048 x3, global x1], GQA 32/2, head 128, ViT-G/14 perception encoder",
+   "repo": "meta-models/Muse-Glimmer-1.5-30B-GGUF",
+   "quant": "INT4-Q4_K (QAT codes, group 256)",
+   "file": "Muse-Glimmer-1.5-30B-INT4-Q4_K.gguf",
+   "size_gib": 14.6,
+   "mods": [
+    "mmproj-Muse-Glimmer-1.5-30B-INT4.gguf (vision projector)"
+   ]
+  },
+  "engine": {
+   "name": "llama.cpp",
+   "backend": "ROCm",
+   "toolbox": "llama-build-rocm723",
+   "commit": "8f3abefc7",
+   "build_tag": "g1-master",
+   "build_number": 13516
+  },
+  "server": {
+   "ctx": 131072,
+   "batch": 2048,
+   "ubatch": 1024,
+   "cache_k": "f16",
+   "cache_v": "f16",
+   "flash_attn": true,
+   "threads": 24,
+   "gpu_layers": 999,
+   "load_mode": "none",
+   "parallel": 1,
+   "spec": {
+    "type": "draft-dflash2",
+    "n_max": 7,
+    "drafter": "dflash-Muse-Glimmer-1.5-30B-INT4-Q4_K.gguf"
+   }
+  },
+  "confidence": "high"
+ },
  "inkling2-mini/b12600-ggml-q8_0": {
   "id": "inkling2-mini/b12600-ggml-q8_0",
   "hardware": "evo-x2",
@@ -2436,6 +2482,744 @@
   },
   "confidence": "high"
  },
+ "gpt-oss-120b/n1-nospec": {
+  "id": "gpt-oss-120b/n1-nospec",
+  "hardware": "evo-x2",
+  "evidence": [
+   "lab-configs/gpt-oss-120b.sh"
+  ],
+  "notes": "No drafter (spec_n=0), reasoning effort high.",
+  "model": {
+   "name": "gpt-oss-120b",
+   "family": "gpt-oss",
+   "arch": "MoE 117B total / 5.1B active, 36 layers, 128 experts (4 active), alternating banded/dense attention",
+   "repo": "ggml-org/gpt-oss-120b-GGUF",
+   "quant": "MXFP4",
+   "file": "gpt-oss-120b-MXFP4.gguf",
+   "size_gib": 59.0
+  },
+  "engine": {
+   "name": "llama.cpp",
+   "backend": "ROCm",
+   "toolbox": "llama-build-rocm723",
+   "commit": "f81a5a79b",
+   "build_tag": "n1-master",
+   "build_number": 13534
+  },
+  "server": {
+   "ctx": 131072,
+   "batch": 2048,
+   "ubatch": 1024,
+   "cache_k": "f16",
+   "cache_v": "f16",
+   "flash_attn": true,
+   "threads": 24,
+   "gpu_layers": 999,
+   "load_mode": "none",
+   "parallel": 1
+  },
+  "confidence": "high"
+ },
+ "gpt-oss-120b/n1-ppl": {
+  "id": "gpt-oss-120b/n1-ppl",
+  "hardware": "evo-x2",
+  "evidence": [
+   "run_ppl_wikitext.sh"
+  ],
+  "notes": "llama-perplexity on wikitext-2 test (raw), 64 chunks of 512.",
+  "model": {
+   "name": "gpt-oss-120b",
+   "family": "gpt-oss",
+   "arch": "MoE 117B total / 5.1B active, 36 layers, 128 experts (4 active), alternating banded/dense attention",
+   "repo": "ggml-org/gpt-oss-120b-GGUF",
+   "quant": "MXFP4",
+   "file": "gpt-oss-120b-MXFP4.gguf",
+   "size_gib": 59.0
+  },
+  "engine": {
+   "name": "llama.cpp",
+   "backend": "ROCm",
+   "toolbox": "llama-build-rocm723",
+   "commit": "f81a5a79b",
+   "build_tag": "n1-master",
+   "build_number": 13534
+  },
+  "server": {
+   "ctx": 512,
+   "batch": 512,
+   "ubatch": 512,
+   "cache_k": "f16",
+   "cache_v": "f16",
+   "flash_attn": true,
+   "threads": 24,
+   "gpu_layers": 999,
+   "load_mode": "none",
+   "parallel": 1,
+   "extra_args": "llama-perplexity -f wiki.test.raw --chunks 64"
+  },
+  "confidence": "high"
+ },
+ "nemochonk-nano-95b/n1-nospec": {
+  "id": "nemochonk-nano-95b/n1-nospec",
+  "hardware": "evo-x2",
+  "evidence": [
+   "lab-configs/nemochonk-nano-95b.sh"
+  ],
+  "notes": "No drafter (spec_n=0), reasoning effort high.",
+  "model": {
+   "name": "NemoChonk-Nano-95B-A7B-Preview",
+   "family": "Mistral NemoChonk",
+   "arch": "MoE 95.2B total / 6.7B active, 512 routed + 1 shared expert (10 active), 1 MTP layer, 1M context",
+   "repo": "ggml-org/NemoChonk-Nano-95B-A7B-Preview-GGUF",
+   "quant": "MXFP4 (experts) + Q8_0",
+   "file": "NemoChonk-Nano-95B-A7B-Preview-MXFP4.gguf",
+   "size_gib": 49.7
+  },
+  "engine": {
+   "name": "llama.cpp",
+   "backend": "ROCm",
+   "toolbox": "llama-build-rocm723",
+   "commit": "f81a5a79b",
+   "build_tag": "n1-master",
+   "build_number": 13534
+  },
+  "server": {
+   "ctx": 131072,
+   "batch": 2048,
+   "ubatch": 1024,
+   "cache_k": "f16",
+   "cache_v": "f16",
+   "flash_attn": true,
+   "threads": 24,
+   "gpu_layers": 999,
+   "load_mode": "none",
+   "parallel": 1
+  },
+  "confidence": "high"
+ },
+ "nemochonk-nano-95b/n1-ppl": {
+  "id": "nemochonk-nano-95b/n1-ppl",
+  "hardware": "evo-x2",
+  "evidence": [
+   "run_ppl_wikitext.sh"
+  ],
+  "notes": "llama-perplexity on wikitext-2 test (raw), 64 chunks of 512.",
+  "model": {
+   "name": "NemoChonk-Nano-95B-A7B-Preview",
+   "family": "Mistral NemoChonk",
+   "arch": "MoE 95.2B total / 6.7B active, 512 routed + 1 shared expert (10 active), 1 MTP layer, 1M context",
+   "repo": "ggml-org/NemoChonk-Nano-95B-A7B-Preview-GGUF",
+   "quant": "MXFP4 (experts) + Q8_0",
+   "file": "NemoChonk-Nano-95B-A7B-Preview-MXFP4.gguf",
+   "size_gib": 49.7
+  },
+  "engine": {
+   "name": "llama.cpp",
+   "backend": "ROCm",
+   "toolbox": "llama-build-rocm723",
+   "commit": "f81a5a79b",
+   "build_tag": "n1-master",
+   "build_number": 13534
+  },
+  "server": {
+   "ctx": 512,
+   "batch": 512,
+   "ubatch": 512,
+   "cache_k": "f16",
+   "cache_v": "f16",
+   "flash_attn": true,
+   "threads": 24,
+   "gpu_layers": 999,
+   "load_mode": "none",
+   "parallel": 1,
+   "extra_args": "llama-perplexity -f wiki.test.raw --chunks 64"
+  },
+  "confidence": "high"
+ },
+ "qwen4-35b-a3b/m5-ppl-wikitext": {
+  "id": "qwen4-35b-a3b/m5-ppl-wikitext",
+  "hardware": "evo-x2",
+  "evidence": [
+   "run_ppl_wikitext.sh",
+   "lab-configs/qwen4-35b-a3b.sh",
+   "memory:project_qwen4_mtp_dec7"
+  ],
+  "notes": "llama-perplexity on wikitext-2 test (raw), 64 chunks of 512, m5 build, same model file as :8999 (Dec-7 MTP graft; the MTP head is not used by perplexity). No drafter, no LoRA.",
+  "model": {
+   "name": "Qwen4-35B-A3B",
+   "family": "Qwen4",
+   "arch": "qwen4exp MoE: 35B total, 3B active; 3x Gated DeltaNet + 1x Qwen Sparse Attention per block, 256 experts (8+1 active), 20B n-gram engram table, 1-layer MTP head",
+   "repo": "unsloth/Qwen4-35B-A3B-GGUF",
+   "quant": "UD-Q6_K_XL",
+   "file": "UD-Q6_K_XL-mtp1207/Qwen4-35B-A3B-UD-Q6_K_XL-00001-of-00002.gguf",
+   "size_gib": 48.6
+  },
+  "engine": {
+   "name": "llama.cpp",
+   "backend": "ROCm",
+   "backend_version": "ROCm 7.2.3 (HIP 7.2.53211-c2d9476115 at the 2026-12-19 snapshot)",
+   "toolbox": "llama-build-rocm723",
+   "commit": "4276af8fc",
+   "base_commit": "1f48d0c2d",
+   "prs": [
+    33873,
+    34386
+   ],
+   "build_tag": "m5-33873-34386"
+  },
+  "confidence": "high",
+  "server": {
+   "ctx": 512,
+   "batch": 512,
+   "ubatch": 512,
+   "cache_k": "f16",
+   "cache_v": "f16",
+   "flash_attn": true,
+   "threads": 24,
+   "gpu_layers": 999,
+   "load_mode": "none",
+   "extra_args": "llama-perplexity -f wiki.test.raw --chunks 64"
+  }
+ },
+ "muse-glimmer-1.5-30b/g1-ppl-wikitext": {
+  "id": "muse-glimmer-1.5-30b/g1-ppl-wikitext",
+  "hardware": "evo-x2",
+  "evidence": [
+   "run_ppl_wikitext.sh",
+   "lab-configs/glimmer15-30b.sh"
+  ],
+  "notes": "llama-perplexity on wikitext-2 test (raw), 64 chunks of 512, g1-master build. No drafter.",
+  "model": {
+   "name": "Muse Glimmer 1.5 30B",
+   "family": "Muse Glimmer",
+   "arch": "dense 29.6B causal transformer, 52 layers [SWA-2048 x3, global x1], GQA 32/2, head 128, ViT-G/14 perception encoder",
+   "repo": "meta-models/Muse-Glimmer-1.5-30B-GGUF",
+   "quant": "INT4-Q4_K (QAT codes, group 256)",
+   "file": "Muse-Glimmer-1.5-30B-INT4-Q4_K.gguf",
+   "size_gib": 14.6,
+   "mods": [
+    "mmproj-Muse-Glimmer-1.5-30B-INT4.gguf (vision projector)"
+   ]
+  },
+  "engine": {
+   "name": "llama.cpp",
+   "backend": "ROCm",
+   "toolbox": "llama-build-rocm723",
+   "commit": "8f3abefc7",
+   "build_tag": "g1-master",
+   "build_number": 13516
+  },
+  "server": {
+   "ctx": 512,
+   "batch": 512,
+   "ubatch": 512,
+   "cache_k": "f16",
+   "cache_v": "f16",
+   "flash_attn": true,
+   "threads": 24,
+   "gpu_layers": 999,
+   "load_mode": "none",
+   "parallel": 1,
+   "extra_args": "llama-perplexity -f wiki.test.raw --chunks 64"
+  },
+  "confidence": "high"
+ },
+ "inkling2-mini/apexq-next3-s3-33595-ppl-wikitext": {
+  "id": "inkling2-mini/apexq-next3-s3-33595-ppl-wikitext",
+  "hardware": "evo-x2",
+  "evidence": [
+   "run_ppl_wikitext.sh",
+   "lab-configs/inkling2-mini-apex-quality-next-full.sh"
+  ],
+  "model": {
+   "name": "Inkling 2 Mini",
+   "family": "Inkling 2",
+   "arch": "inkling2_loop looped MoE: 24 layers, 128 experts / 8 active, layers 6-17 run 3x per token; layers 5/11/17/23 global attention, rest 1024-token SWA",
+   "repo": "mudler/Inkling-2-Mini-APEX-GGUF",
+   "quant": "APEX-I-Quality",
+   "file": "Inkling-2-Mini-APEX-I-Quality.gguf",
+   "sha256": "b0c7689b9b37fc9cc2ed385b488aeb63b73abec25f9debf6fe5aeac31043ecfc",
+   "size_gib": 18.68
+  },
+  "engine": {
+   "name": "llama.cpp",
+   "commit": "698a7d572",
+   "base_commit": "59b716523",
+   "prs": [
+    33582,
+    33595
+   ],
+   "build_number": 12978,
+   "build_tag": "next3/s3-33595",
+   "backend": "ROCm",
+   "backend_version": "ROCm 7.2.3",
+   "toolbox": "llama-build-rocm723"
+  },
+  "notes": "llama-perplexity on wikitext-2 test (raw), 64 chunks of 512, next3 s3 build. Replaces the old /tmp/ppl-text.txt numbers as the cross-model comparable one.",
+  "confidence": "high",
+  "server": {
+   "ctx": 512,
+   "batch": 512,
+   "ubatch": 512,
+   "cache_k": "f16",
+   "cache_v": "f16",
+   "flash_attn": true,
+   "threads": 24,
+   "load_mode": "none",
+   "extra_args": "llama-perplexity -f wiki.test.raw --chunks 64"
+  }
+ },
+ "gpt-oss-120b/n1-eagle32": {
+  "id": "gpt-oss-120b/n1-eagle32",
+  "hardware": "evo-x2",
+  "evidence": [
+   "lab-configs/_ab-gptoss-n2.sh"
+  ],
+  "notes": "draft-eagle3 drafter (eagle3-gpt-oss-120b-Q8_0.gguf), n-max 2.",
+  "model": {
+   "name": "gpt-oss-120b",
+   "family": "gpt-oss",
+   "arch": "MoE 117B total / 5.1B active, 36 layers, 128 experts (4 active), alternating banded/dense attention",
+   "repo": "ggml-org/gpt-oss-120b-GGUF",
+   "quant": "MXFP4",
+   "file": "gpt-oss-120b-MXFP4.gguf",
+   "size_gib": 59.0
+  },
+  "engine": {
+   "name": "llama.cpp",
+   "backend": "ROCm",
+   "toolbox": "llama-build-rocm723",
+   "commit": "f81a5a79b",
+   "build_tag": "n1-master",
+   "build_number": 13534
+  },
+  "server": {
+   "ctx": 131072,
+   "batch": 2048,
+   "ubatch": 1024,
+   "cache_k": "f16",
+   "cache_v": "f16",
+   "flash_attn": true,
+   "threads": 24,
+   "gpu_layers": 999,
+   "load_mode": "none",
+   "parallel": 1,
+   "spec": {
+    "type": "draft-eagle3",
+    "n_max": 2,
+    "drafter": "eagle3-gpt-oss-120b-Q8_0.gguf"
+   }
+  },
+  "confidence": "high"
+ },
+ "gpt-oss-120b/n1-eagle34": {
+  "id": "gpt-oss-120b/n1-eagle34",
+  "hardware": "evo-x2",
+  "evidence": [
+   "lab-configs/_ab-gptoss-n4.sh"
+  ],
+  "notes": "draft-eagle3 drafter (eagle3-gpt-oss-120b-Q8_0.gguf), n-max 4.",
+  "model": {
+   "name": "gpt-oss-120b",
+   "family": "gpt-oss",
+   "arch": "MoE 117B total / 5.1B active, 36 layers, 128 experts (4 active), alternating banded/dense attention",
+   "repo": "ggml-org/gpt-oss-120b-GGUF",
+   "quant": "MXFP4",
+   "file": "gpt-oss-120b-MXFP4.gguf",
+   "size_gib": 59.0
+  },
+  "engine": {
+   "name": "llama.cpp",
+   "backend": "ROCm",
+   "toolbox": "llama-build-rocm723",
+   "commit": "f81a5a79b",
+   "build_tag": "n1-master",
+   "build_number": 13534
+  },
+  "server": {
+   "ctx": 131072,
+   "batch": 2048,
+   "ubatch": 1024,
+   "cache_k": "f16",
+   "cache_v": "f16",
+   "flash_attn": true,
+   "threads": 24,
+   "gpu_layers": 999,
+   "load_mode": "none",
+   "parallel": 1,
+   "spec": {
+    "type": "draft-eagle3",
+    "n_max": 4,
+    "drafter": "eagle3-gpt-oss-120b-Q8_0.gguf"
+   }
+  },
+  "confidence": "high"
+ },
+ "gpt-oss-120b/n1-eagle37": {
+  "id": "gpt-oss-120b/n1-eagle37",
+  "hardware": "evo-x2",
+  "evidence": [
+   "lab-configs/_ab-gptoss-n7.sh"
+  ],
+  "notes": "draft-eagle3 drafter (eagle3-gpt-oss-120b-Q8_0.gguf), n-max 7.",
+  "model": {
+   "name": "gpt-oss-120b",
+   "family": "gpt-oss",
+   "arch": "MoE 117B total / 5.1B active, 36 layers, 128 experts (4 active), alternating banded/dense attention",
+   "repo": "ggml-org/gpt-oss-120b-GGUF",
+   "quant": "MXFP4",
+   "file": "gpt-oss-120b-MXFP4.gguf",
+   "size_gib": 59.0
+  },
+  "engine": {
+   "name": "llama.cpp",
+   "backend": "ROCm",
+   "toolbox": "llama-build-rocm723",
+   "commit": "f81a5a79b",
+   "build_tag": "n1-master",
+   "build_number": 13534
+  },
+  "server": {
+   "ctx": 131072,
+   "batch": 2048,
+   "ubatch": 1024,
+   "cache_k": "f16",
+   "cache_v": "f16",
+   "flash_attn": true,
+   "threads": 24,
+   "gpu_layers": 999,
+   "load_mode": "none",
+   "parallel": 1,
+   "spec": {
+    "type": "draft-eagle3",
+    "n_max": 7,
+    "drafter": "eagle3-gpt-oss-120b-Q8_0.gguf"
+   }
+  },
+  "confidence": "high"
+ },
+ "nemochonk-nano-95b/n1-mtp1": {
+  "id": "nemochonk-nano-95b/n1-mtp1",
+  "hardware": "evo-x2",
+  "evidence": [
+   "lab-configs/_ab-nemo-mtp1.sh"
+  ],
+  "notes": "draft-mtp drafter (mtp-NemoChonk-Nano-95B-A7B-Preview-MXFP4.gguf), n-max 1.",
+  "model": {
+   "name": "NemoChonk-Nano-95B-A7B-Preview",
+   "family": "Mistral NemoChonk",
+   "arch": "MoE 95.2B total / 6.7B active, 512 routed + 1 shared expert (10 active), 1 MTP layer, 1M context",
+   "repo": "ggml-org/NemoChonk-Nano-95B-A7B-Preview-GGUF",
+   "quant": "MXFP4 (experts) + Q8_0",
+   "file": "NemoChonk-Nano-95B-A7B-Preview-MXFP4.gguf",
+   "size_gib": 49.7
+  },
+  "engine": {
+   "name": "llama.cpp",
+   "backend": "ROCm",
+   "toolbox": "llama-build-rocm723",
+   "commit": "f81a5a79b",
+   "build_tag": "n1-master",
+   "build_number": 13534
+  },
+  "server": {
+   "ctx": 131072,
+   "batch": 2048,
+   "ubatch": 1024,
+   "cache_k": "f16",
+   "cache_v": "f16",
+   "flash_attn": true,
+   "threads": 24,
+   "gpu_layers": 999,
+   "load_mode": "none",
+   "parallel": 1,
+   "spec": {
+    "type": "draft-mtp",
+    "n_max": 1,
+    "drafter": "mtp-NemoChonk-Nano-95B-A7B-Preview-MXFP4.gguf"
+   }
+  },
+  "confidence": "high"
+ },
+ "nemochonk-nano-95b/n1-mtp2": {
+  "id": "nemochonk-nano-95b/n1-mtp2",
+  "hardware": "evo-x2",
+  "evidence": [
+   "lab-configs/_ab-nemo-mtp2.sh"
+  ],
+  "notes": "draft-mtp drafter (mtp-NemoChonk-Nano-95B-A7B-Preview-MXFP4.gguf), n-max 2.",
+  "model": {
+   "name": "NemoChonk-Nano-95B-A7B-Preview",
+   "family": "Mistral NemoChonk",
+   "arch": "MoE 95.2B total / 6.7B active, 512 routed + 1 shared expert (10 active), 1 MTP layer, 1M context",
+   "repo": "ggml-org/NemoChonk-Nano-95B-A7B-Preview-GGUF",
+   "quant": "MXFP4 (experts) + Q8_0",
+   "file": "NemoChonk-Nano-95B-A7B-Preview-MXFP4.gguf",
+   "size_gib": 49.7
+  },
+  "engine": {
+   "name": "llama.cpp",
+   "backend": "ROCm",
+   "toolbox": "llama-build-rocm723",
+   "commit": "f81a5a79b",
+   "build_tag": "n1-master",
+   "build_number": 13534
+  },
+  "server": {
+   "ctx": 131072,
+   "batch": 2048,
+   "ubatch": 1024,
+   "cache_k": "f16",
+   "cache_v": "f16",
+   "flash_attn": true,
+   "threads": 24,
+   "gpu_layers": 999,
+   "load_mode": "none",
+   "parallel": 1,
+   "spec": {
+    "type": "draft-mtp",
+    "n_max": 2,
+    "drafter": "mtp-NemoChonk-Nano-95B-A7B-Preview-MXFP4.gguf"
+   }
+  },
+  "confidence": "high"
+ },
+ "nemochonk-nano-95b/n1-mtp3": {
+  "id": "nemochonk-nano-95b/n1-mtp3",
+  "hardware": "evo-x2",
+  "evidence": [
+   "lab-configs/_ab-nemo-mtp3.sh"
+  ],
+  "notes": "draft-mtp drafter (mtp-NemoChonk-Nano-95B-A7B-Preview-MXFP4.gguf), n-max 3.",
+  "model": {
+   "name": "NemoChonk-Nano-95B-A7B-Preview",
+   "family": "Mistral NemoChonk",
+   "arch": "MoE 95.2B total / 6.7B active, 512 routed + 1 shared expert (10 active), 1 MTP layer, 1M context",
+   "repo": "ggml-org/NemoChonk-Nano-95B-A7B-Preview-GGUF",
+   "quant": "MXFP4 (experts) + Q8_0",
+   "file": "NemoChonk-Nano-95B-A7B-Preview-MXFP4.gguf",
+   "size_gib": 49.7
+  },
+  "engine": {
+   "name": "llama.cpp",
+   "backend": "ROCm",
+   "toolbox": "llama-build-rocm723",
+   "commit": "f81a5a79b",
+   "build_tag": "n1-master",
+   "build_number": 13534
+  },
+  "server": {
+   "ctx": 131072,
+   "batch": 2048,
+   "ubatch": 1024,
+   "cache_k": "f16",
+   "cache_v": "f16",
+   "flash_attn": true,
+   "threads": 24,
+   "gpu_layers": 999,
+   "load_mode": "none",
+   "parallel": 1,
+   "spec": {
+    "type": "draft-mtp",
+    "n_max": 3,
+    "drafter": "mtp-NemoChonk-Nano-95B-A7B-Preview-MXFP4.gguf"
+   }
+  },
+  "confidence": "high"
+ },
+ "inkling2-mini/apexq-next3-s3-srv-ub512-f16": {
+  "id": "inkling2-mini/apexq-next3-s3-srv-ub512-f16",
+  "hardware": "evo-x2",
+  "evidence": [
+   "lab-configs/_ab-inkling-kv-f16.sh",
+   "lab-configs/inkling2-mini-apex-quality-next-full.sh"
+  ],
+  "model": {
+   "name": "Inkling 2 Mini",
+   "family": "Inkling 2",
+   "arch": "inkling2_loop looped MoE: 24 layers, 128 experts / 8 active, layers 6-17 run 3x per token; layers 5/11/17/23 global attention, rest 1024-token SWA",
+   "repo": "mudler/Inkling-2-Mini-APEX-GGUF",
+   "quant": "APEX-I-Quality",
+   "file": "Inkling-2-Mini-APEX-I-Quality.gguf",
+   "sha256": "b0c7689b9b37fc9cc2ed385b488aeb63b73abec25f9debf6fe5aeac31043ecfc",
+   "size_gib": 18.68
+  },
+  "engine": {
+   "name": "llama.cpp",
+   "commit": "698a7d572",
+   "base_commit": "59b716523",
+   "prs": [
+    33582,
+    33595
+   ],
+   "build_number": 12978,
+   "build_tag": "next3/s3-33595",
+   "backend": "ROCm",
+   "backend_version": "ROCm 7.2.3",
+   "toolbox": "llama-build-rocm723"
+  },
+  "notes": "Live :8999 Inkling config on the next3 s3 build with f16 KV (KV A/B 2026-12-20).",
+  "confidence": "high",
+  "server": {
+   "ctx_size": 131072,
+   "batch": 2048,
+   "ubatch": 512,
+   "cache_k": "f16",
+   "cache_v": "f16",
+   "flash_attn": true,
+   "threads": 24,
+   "parallel": 1,
+   "load_mode": "none",
+   "sampling": {
+    "temp": 1.0,
+    "top_p": 1.0,
+    "top_k": 0,
+    "min_p": 0.0
+   }
+  }
+ },
+ "inkling2-mini/apexq-next3-s3-srv-ub512-q8_0": {
+  "id": "inkling2-mini/apexq-next3-s3-srv-ub512-q8_0",
+  "hardware": "evo-x2",
+  "evidence": [
+   "lab-configs/_ab-inkling-kv-q8_0.sh",
+   "lab-configs/inkling2-mini-apex-quality-next-full.sh"
+  ],
+  "model": {
+   "name": "Inkling 2 Mini",
+   "family": "Inkling 2",
+   "arch": "inkling2_loop looped MoE: 24 layers, 128 experts / 8 active, layers 6-17 run 3x per token; layers 5/11/17/23 global attention, rest 1024-token SWA",
+   "repo": "mudler/Inkling-2-Mini-APEX-GGUF",
+   "quant": "APEX-I-Quality",
+   "file": "Inkling-2-Mini-APEX-I-Quality.gguf",
+   "sha256": "b0c7689b9b37fc9cc2ed385b488aeb63b73abec25f9debf6fe5aeac31043ecfc",
+   "size_gib": 18.68
+  },
+  "engine": {
+   "name": "llama.cpp",
+   "commit": "698a7d572",
+   "base_commit": "59b716523",
+   "prs": [
+    33582,
+    33595
+   ],
+   "build_number": 12978,
+   "build_tag": "next3/s3-33595",
+   "backend": "ROCm",
+   "backend_version": "ROCm 7.2.3",
+   "toolbox": "llama-build-rocm723"
+  },
+  "notes": "Live :8999 Inkling config on the next3 s3 build with q8_0 KV (KV A/B 2026-12-20).",
+  "confidence": "high",
+  "server": {
+   "ctx_size": 131072,
+   "batch": 2048,
+   "ubatch": 512,
+   "cache_k": "q8_0",
+   "cache_v": "q8_0",
+   "flash_attn": true,
+   "threads": 24,
+   "parallel": 1,
+   "load_mode": "none",
+   "sampling": {
+    "temp": 1.0,
+    "top_p": 1.0,
+    "top_k": 0,
+    "min_p": 0.0
+   }
+  }
+ },
+ "inkling2-mini/apexq-next3-s3-33595-matrix": {
+  "id": "inkling2-mini/apexq-next3-s3-33595-matrix",
+  "hardware": "evo-x2",
+  "evidence": [
+   "observed:results/matrix/20261220-151134-inkling2-mini-apex-quality-next-full-rocm-standard/bench.jsonl",
+   "observed:results/matrix/20261220-151134-inkling2-mini-apex-quality-next-full-rocm-standard/meta.json"
+  ],
+  "model": {
+   "name": "Inkling 2 Mini",
+   "family": "Inkling 2",
+   "arch": "inkling2_loop looped MoE: 24 layers, 128 experts / 8 active, layers 6-17 run 3x per token; layers 5/11/17/23 global attention, rest 1024-token SWA",
+   "repo": "mudler/Inkling-2-Mini-APEX-GGUF",
+   "quant": "APEX-I-Quality",
+   "file": "Inkling-2-Mini-APEX-I-Quality.gguf",
+   "sha256": "b0c7689b9b37fc9cc2ed385b488aeb63b73abec25f9debf6fe5aeac31043ecfc",
+   "size_gib": 18.68
+  },
+  "engine": {
+   "name": "llama.cpp",
+   "commit": "698a7d572",
+   "base_commit": "59b716523",
+   "prs": [
+    33582,
+    33595
+   ],
+   "build_number": 12978,
+   "build_tag": "next3/s3-33595",
+   "backend": "ROCm",
+   "backend_version": "ROCm 7.2.3",
+   "toolbox": "llama-build-rocm723"
+  },
+  "notes": "bench_matrix.py standard tier: f16 and q8_0 KV cells, pp512/pp4096/tg128 at depths 0/8K/16K/32K, 3 reps.",
+  "confidence": "high",
+  "server": {
+   "batch": 2048,
+   "ubatch": 512,
+   "cache_k": "f16",
+   "cache_v": "f16",
+   "flash_attn": true,
+   "threads": 24,
+   "load_mode": "none",
+   "extra_args": "llama-bench (bench_matrix.py standard tier, f16 and q8_0 KV cells)",
+   "gpu_layers": 999
+  },
+  "model_class": "moe",
+  "power_profile": "Balanced"
+ },
+ "muse-glimmer-1.5-30b/g1-matrix": {
+  "id": "muse-glimmer-1.5-30b/g1-matrix",
+  "hardware": "evo-x2",
+  "evidence": [
+   "observed:results/matrix/20261220-145312-glimmer15-30b-rocm-standard/bench.jsonl"
+  ],
+  "notes": "bench_matrix.py standard tier: f16 and q8_0 KV cells, pp512/pp4096/tg128 at depths 0/8K/16K/32K, 3 reps.",
+  "model": {
+   "name": "Muse Glimmer 1.5 30B",
+   "family": "Muse Glimmer",
+   "arch": "dense 29.6B causal transformer, 52 layers [SWA-2048 x3, global x1], GQA 32/2, head 128, ViT-G/14 perception encoder",
+   "repo": "meta-models/Muse-Glimmer-1.5-30B-GGUF",
+   "quant": "INT4-Q4_K (QAT codes, group 256)",
+   "file": "Muse-Glimmer-1.5-30B-INT4-Q4_K.gguf",
+   "size_gib": 14.6,
+   "mods": [
+    "mmproj-Muse-Glimmer-1.5-30B-INT4.gguf (vision projector)"
+   ]
+  },
+  "engine": {
+   "name": "llama.cpp",
+   "backend": "ROCm",
+   "toolbox": "llama-build-rocm723",
+   "commit": "8f3abefc7",
+   "build_tag": "g1-master",
+   "build_number": 13516
+  },
+  "server": {
+   "ctx": 131072,
+   "batch": 2048,
+   "ubatch": 1024,
+   "cache_k": "f16",
+   "cache_v": "f16",
+   "flash_attn": true,
+   "threads": 24,
+   "gpu_layers": 999,
+   "load_mode": "none",
+   "parallel": 1,
+   "extra_args": "llama-bench (bench_matrix.py standard tier, f16 and q8_0 KV cells)"
+  },
+  "confidence": "high",
+  "model_class": "dense",
+  "power_profile": "Balanced"
+ },
  "qwen38-27b/lb-a-q8": {
   "id": "qwen38-27b/lb-a-q8",
   "hardware": "evo-x2",
@@ -4088,5 +4872,110 @@
    }
   },
   "confidence": "high"
+ },
+ "auto/qwen4-35b-a3b-rocm-4276af8fc": {
+  "id": "auto/qwen4-35b-a3b-rocm-4276af8fc",
+  "hardware": "evo-x2",
+  "confidence": "high",
+  "evidence": [
+   "observed:results/matrix/20261220-142945-qwen4-35b-a3b-rocm-standard/bench.jsonl",
+   "observed:results/matrix/20261220-142945-qwen4-35b-a3b-rocm-standard/meta.json"
+  ],
+  "notes": "auto-generated from bench_matrix.py run (standard tier)",
+  "model_class": "moe",
+  "power_profile": "Balanced",
+  "model": {
+   "name": "Qwen4-35B-A3B",
+   "repo": "unsloth/Qwen4-35B-A3B-GGUF",
+   "quant": "UD-Q6_K_XL",
+   "file": "Qwen4-35B-A3B-UD-Q6_K_XL-00001-of-00002.gguf",
+   "type": "qwen4exp 35B.A3B Q6_K",
+   "size_gib": 48.6
+  },
+  "engine": {
+   "name": "llama.cpp",
+   "commit": "4276af8fc",
+   "build_number": 13211,
+   "backend": "ROCm",
+   "toolbox": "llama-build-rocm723",
+   "build_tag": "m5-33873-34386"
+  },
+  "server": {
+   "threads": 24,
+   "batch": 2048,
+   "load_mode": "none",
+   "gpu_layers": 999
+  },
+  "auto": true
+ },
+ "auto/gpt-oss-120b-rocm-f81a5a79b": {
+  "id": "auto/gpt-oss-120b-rocm-f81a5a79b",
+  "hardware": "evo-x2",
+  "confidence": "high",
+  "evidence": [
+   "observed:results/matrix/20261220-153142-gpt-oss-120b-rocm-standard/bench.jsonl",
+   "observed:results/matrix/20261220-153142-gpt-oss-120b-rocm-standard/meta.json"
+  ],
+  "notes": "auto-generated from bench_matrix.py run (standard tier)",
+  "model_class": "moe",
+  "power_profile": "Balanced",
+  "model": {
+   "name": "gpt-oss-120b",
+   "repo": "ggml-org/gpt-oss-120b-GGUF",
+   "quant": "MXFP4",
+   "file": "gpt-oss-120b-MXFP4.gguf",
+   "type": "gpt-oss 120B MXFP4 MoE",
+   "size_gib": 59.0
+  },
+  "engine": {
+   "name": "llama.cpp",
+   "commit": "f81a5a79b",
+   "build_number": 13534,
+   "backend": "ROCm",
+   "toolbox": "llama-build-rocm723",
+   "build_tag": "n1-master"
+  },
+  "server": {
+   "threads": 24,
+   "batch": 2048,
+   "load_mode": "none",
+   "gpu_layers": 999
+  },
+  "auto": true
+ },
+ "auto/nemochonk-nano-95b-rocm-f81a5a79b": {
+  "id": "auto/nemochonk-nano-95b-rocm-f81a5a79b",
+  "hardware": "evo-x2",
+  "confidence": "high",
+  "evidence": [
+   "observed:results/matrix/20261220-154126-nemochonk-nano-95b-rocm-standard/bench.jsonl",
+   "observed:results/matrix/20261220-154126-nemochonk-nano-95b-rocm-standard/meta.json"
+  ],
+  "notes": "auto-generated from bench_matrix.py run (standard tier)",
+  "model_class": "moe",
+  "power_profile": "Balanced",
+  "model": {
+   "name": "NemoChonk-Nano-95B-A7B-Preview",
+   "repo": "ggml-org/NemoChonk-Nano-95B-A7B-Preview-GGUF",
+   "quant": "MXFP4",
+   "file": "NemoChonk-Nano-95B-A7B-Preview-MXFP4.gguf",
+   "type": "nemochonk ?B MXFP4 MoE",
+   "size_gib": 49.7
+  },
+  "engine": {
+   "name": "llama.cpp",
+   "commit": "f81a5a79b",
+   "build_number": 13534,
+   "backend": "ROCm",
+   "toolbox": "llama-build-rocm723",
+   "build_tag": "n1-master"
+  },
+  "server": {
+   "threads": 24,
+   "batch": 2048,
+   "load_mode": "none",
+   "gpu_layers": 999
+  },
+  "auto": true
  }
 }

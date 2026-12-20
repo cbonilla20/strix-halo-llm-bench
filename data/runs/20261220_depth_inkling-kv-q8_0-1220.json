@@ -1,0 +1,160 @@
+{
+ "schema": "ailab.run/v1",
+ "run_id": "20261220_depth_inkling-kv-q8_0-1220",
+ "label": "inkling-kv-q8_0-1220",
+ "suite": "depth",
+ "date": "2026-12-20T16:25:25",
+ "date_source": "mtime",
+ "status": "ok",
+ "setup_id": "inkling2-mini/apexq-next3-s3-srv-ub512-q8_0",
+ "hardware_id": "evo-x2",
+ "hardware_epoch": {
+  "from": "2026-10-09",
+  "gtt_gib": 84
+ },
+ "confidence": "high",
+ "params": {
+  "harness": "bench_depth.py"
+ },
+ "metrics": [
+  {
+   "name": "prefill_tps",
+   "value": 518.3,
+   "unit": "tok/s",
+   "depth": 16032
+  },
+  {
+   "name": "decode_tps",
+   "value": 32.44,
+   "unit": "tok/s",
+   "depth": 16032
+  },
+  {
+   "name": "prefill_tps",
+   "value": 443.3,
+   "unit": "tok/s",
+   "depth": 32032
+  },
+  {
+   "name": "decode_tps",
+   "value": 30.41,
+   "unit": "tok/s",
+   "depth": 32032
+  }
+ ],
+ "observed_config": [
+  {
+   "source": "stamp.py",
+   "build_commit": "698a7d572",
+   "build_number": 12978,
+   "model_path": "hf://mudler/Inkling-2-Mini-APEX-GGUF@4d610273fb0de8e906d3140d2c6e6735cbc60adc/Inkling-2-Mini-APEX-I-Quality.gguf",
+   "n_ctx": 131072,
+   "default_params": {
+    "temperature": 1.0,
+    "top_k": 40,
+    "top_p": 1.0,
+    "min_p": 0.0,
+    "presence_penalty": 0.0,
+    "repeat_penalty": 1.0,
+    "samplers": [
+     "penalties",
+     "dry",
+     "top_n_sigma",
+     "top_k",
+     "typ_p",
+     "top_p",
+     "min_p",
+     "xtc",
+     "temperature"
+    ],
+    "reasoning_format": "none",
+    "speculative.types": "none",
+    "lora": [],
+    "chat_format": "Content-only",
+    "max_tokens": -1,
+    "n_predict": -1
+   },
+   "lora_adapters": [],
+   "argv": [
+    "<contrib>/builds/next3/s3-33595/bin/llama-server",
+    "--hf-repo",
+    "mudler/Inkling-2-Mini-APEX-GGUF",
+    "--hf-file",
+    "Inkling-2-Mini-APEX-I-Quality.gguf",
+    "--host",
+    "0.0.0.0",
+    "--port",
+    "8999",
+    "-c",
+    "131072",
+    "--temp",
+    "1.0",
+    "-ngl",
+    "999",
+    "--threads",
+    "24",
+    "--threads-batch",
+    "24",
+    "--batch-size",
+    "2048",
+    "--ubatch-size",
+    "512",
+    "--parallel",
+    "1",
+    "--cont-batching",
+    "--flash-attn",
+    "1",
+    "--cache-type-k",
+    "q8_0",
+    "--cache-type-v",
+    "q8_0",
+    "--metrics",
+    "--load-mode",
+    "none",
+    "--no-warmup",
+    "--top-p",
+    "1.0",
+    "--min-p",
+    "0.0",
+    "--jinja"
+   ],
+   "toolbox": "llama-build-rocm723",
+   "build_version": "698a7d572 Merge branch 'pr33595' into HEAD\n698a7d572 Merge branch 'pr33595' into HEAD\n0767f1578 Merge branch 'pr33582' into HEAD",
+   "host": {
+    "kernel": "7.3.4-300.fc45.x86_64",
+    "cmdline": "amd_iommu=off ttm.pages_limit=22020096 amdgpu.gttsize=86016",
+    "gtt_gib": "84",
+    "firmware": "linux-firmware-20261019-1.fc45.noarch",
+    "toolbox_runtime": "7.2.53211-c2d9476115"
+   },
+   "stamped_at": "2026-12-20T16:25:25"
+  }
+ ],
+ "items": [
+  {
+   "target": 16000,
+   "prompt_tok": 16032,
+   "prefill_tps": 518.3,
+   "gen_tok": 300,
+   "decode_tps": 32.44,
+   "draft_n": null,
+   "draft_acc": null
+  },
+  {
+   "target": 32000,
+   "prompt_tok": 32032,
+   "prefill_tps": 443.3,
+   "gen_tok": 300,
+   "decode_tps": 30.41,
+   "draft_n": null,
+   "draft_acc": null
+  }
+ ],
+ "notes": "KV A/B 2026-12-20, q8_0: the matrix showed q8_0 decoding faster at depth on this build.",
+ "source": {
+  "path": "results/depth-inkling-kv-q8_0-1220.json",
+  "format": "depth",
+  "sha256": "4e6e68a43fe7c1803eddfedc36700d3351eb4d4df1b92506b8596194092e0cfb",
+  "rule": "results/depth-inkling-kv-q8_0-1220.json"
+ }
+}

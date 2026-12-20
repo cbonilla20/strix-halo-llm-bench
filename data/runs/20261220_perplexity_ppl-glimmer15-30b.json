@@ -1,0 +1,39 @@
+{
+ "schema": "ailab.run/v1",
+ "run_id": "20261220_perplexity_ppl-glimmer15-30b",
+ "label": "ppl-glimmer15-30b",
+ "suite": "perplexity",
+ "date": "2026-12-20T15:28:16",
+ "date_source": "mtime",
+ "status": "ok",
+ "setup_id": "muse-glimmer-1.5-30b/g1-ppl-wikitext",
+ "hardware_id": "evo-x2",
+ "hardware_epoch": {
+  "from": "2026-10-09",
+  "gtt_gib": 84
+ },
+ "confidence": "high",
+ "params": {
+  "harness": "llama-perplexity",
+  "chunks": 64,
+  "n_ctx": 512,
+  "text": "wikitext-2 test raw",
+  "ctx": 512
+ },
+ "metrics": [
+  {
+   "name": "perplexity",
+   "value": 7.0514,
+   "stddev": 0.14321
+  }
+ ],
+ "observed_config": null,
+ "items": [],
+ "notes": "",
+ "source": {
+  "path": "results/ppl-wikitext-20261220/ppl-glimmer15-30b.log",
+  "format": "perplexity",
+  "sha256": "1c23d3c43f61d3dd71129f75fe19441eb5356a59e82d3bbdb41cb66aa2559b8a",
+  "rule": "results/ppl-wikitext-20261220/ppl-glimmer15-30b.log"
+ }
+}

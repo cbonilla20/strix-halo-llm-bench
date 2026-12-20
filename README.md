@@ -38,16 +38,20 @@ so cells in one row can come from different setups (build, flags). Every run, se
 | Model · Quant | Backend | `tg128` | `tg128` @ 16K | `pp512` | Server decode | Decode @ ~32K | Quality | PPL |
 | :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Inkling 2 Mini · APEX-I-Compact | ROCm | — | — | — | 27.5 | — | — | — |
-| Inkling 2 Mini · APEX-I-Quality | ROCm | 36.9 | 27.4 | 678.6 | 33.1 | 20.6 | 48/56 | 4.539 |
+| Inkling 2 Mini · APEX-I-Quality | ROCm | 35.7 | 33.1 | 774.1 | 35.2 | 30.4 | 48/56 | 6.915 |
 | Inkling 2 Mini · APEX-I-Quality | Vulkan | 20.8 | 18.0 | — | 20.2 | — | — | — |
 | Inkling 2 Mini · IQ4_NL | ROCm | — | — | — | 24.7 | — | — | — |
 | Inkling 2 Mini · Q8_0 | ROCm | — | — | — | 21.2 | — | — | — |
 | Inkling 2 Mini · UD-Q4_K_XL | ROCm | — | — | — | 20.4 | — | — | — |
 | Inkling 2 Mini · UD-Q8_K_XL | ROCm | — | — | — | 14.4 | — | — | — |
+| Muse Glimmer 1.5 30B · INT4-Q4_K | ROCm | 13.5 | 13.2 | 394.6 | — | 32.6 | — | 7.051 |
 | Muse Glimmer 1.5 30B · Q4_K | ROCm | — | — | — | 44.2 | — | 48/56 | — |
+| NemoChonk-Nano-95B-A7B-Preview · MXFP4 | ROCm | 29.4 | 28.1 | 582.3 | — | — | — | — |
+| NemoChonk-Nano-95B-A7B-Preview · MXFP4 (experts) + Q8_0 | ROCm | — | — | — | 35.7 | 34.6 | 53/56 | 6.680 |
 | Qwen3.8-27B · Q6_K | ROCm | 9.1 | — | — | 16.8 | 14.8 | 48/56 | — |
-| Qwen4-35B-A3B · UD-Q6_K_XL | ROCm | 40.7 | 36.4 | 1,014.6 | 59.5 | 46.5 | 48/56 | — |
+| Qwen4-35B-A3B · UD-Q6_K_XL | ROCm | 42.3 | 38.3 | 1,216.0 | 59.5 | 46.5 | 48/56 | 7.142 |
 | Swift-Qwen4-35B-A3B · Q6_K_XL | ROCm | — | — | — | 65.7 | — | 48/56 | — |
+| gpt-oss-120b · MXFP4 | ROCm | 50.6 | 41.6 | 962.4 | 29.0 | 36.8 | 47/56 | 251.168 |
 <!-- OVERVIEW:END -->
 
 - `tg128` / `pp512`: `llama-bench` tokens/s, at depth 0 unless noted (stddev and every repetition are in `data/`).

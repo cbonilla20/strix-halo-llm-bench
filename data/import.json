@@ -1,31 +1,32 @@
 {
-  "imported_at": "2026-12-20T00:16:33Z",
+  "imported_at": "2026-12-20T17:08:54Z",
   "source": "ai-lab publish-prep/out",
   "schema": "ailab.run/v1",
-  "runs": 192,
+  "runs": 220,
   "by_suite_status": {
     "bench-suite/ok": 2,
     "bench-suite/partial": 1,
-    "depth/ok": 17,
+    "depth/ok": 22,
     "depth/superseded": 1,
-    "llama-bench/ok": 57,
+    "llama-bench/ok": 62,
+    "llama-bench/partial": 1,
     "llama-bench/superseded": 6,
     "op-tests/ok": 32,
-    "perplexity/ok": 8,
-    "quality/ok": 10,
+    "perplexity/ok": 13,
+    "quality/ok": 12,
     "quality/partial": 2,
-    "speed/ok": 52,
+    "speed/ok": 62,
     "speed/partial": 1,
     "speed/superseded": 3
   },
   "date_range": [
     "2026-11-21",
-    "2026-12-19"
+    "2026-12-20"
   ],
   "sha256": {
-    "runs.csv": "8cbaba0f9634f4cccc3db32426e179a334207ad1211d7ef090c393d081465064",
-    "metrics.csv": "5d08d6d722636001e7b962cc89b47b7ee91be85acc815c9f29ac362c548efa4d",
-    "setups.json": "d845d1623478213b28b0ef082e94f60c4701149b95645e28a045d1cbe8d3f0f2",
+    "runs.csv": "11f4710bd7bbae2864f1440db2cee3a18e100d95c824ddef0cf1e2eae4d0d4cf",
+    "metrics.csv": "03eaf8079c9b24958c32c14c82b44025493f7273d693162fa902b0d52c0c1d70",
+    "setups.json": "4e8d0547790bc3d3c7adcd804ab99c5c93d420be4cc417aa6fed93dccfd2c392",
     "hardware.json": "4da9eac15629e134448ccffe136fa7a4aca737c7d40a593956f04f74164f98ba"
   }
 }
