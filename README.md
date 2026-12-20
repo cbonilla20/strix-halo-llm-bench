@@ -65,6 +65,10 @@ so cells in one row can come from different setups (build, flags). Every run, se
 - **Server decode**: median decode speed through `llama-server` over code, prose and reasoning prompts after a ~10K prefill; includes speculative decoding when the setup uses it.
 - **Decode @ ~32K**: server decode with a ~32K-token prompt.
 - **Quality**: items passed out of 56. **PPL** (perplexity) is only comparable within the same model and window.
+- **gpt-oss-120b PPL (251)** is how the model behaves, not a broken run: gpt-oss is trained on its harmony chat
+  format, so raw wikitext-2 scores badly. A Vulkan build gives the same result (441.7 ± 20.2 over 16 chunks vs. 436.3 at
+  chunk 16 here), its sanity answers in the speed runs are correct and it scores 47/56 on quality. Don't compare
+  it with other models' PPL.
 
 ## Comparisons
 

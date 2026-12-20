@@ -13,8 +13,10 @@ uses [Semantic Versioning](https://semver.org/) as defined in [Versioning](#vers
 - Issue chooser links: private security reports, submitting a benchmark, using the data, Discussions.
 - README badges: submission check, version, code and data licenses.
 - Dependabot proposes GitHub Actions updates monthly.
+- `assets/social-preview.png` (and its HTML source): the repository's social preview card.
 
 ### Changed
+- README: a footnote under the overview table explains gpt-oss-120b's perplexity of 251.
 - README, CITATION.cff and the suggested attribution no longer put 96 GB in the title: the project
   covers any Strix Halo machine; the lab baseline stays a 96 GB Ryzen AI Max+ 395.
 - Charts are drawn at README column width, in light and dark variants with transparent backgrounds,
