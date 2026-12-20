@@ -5,7 +5,7 @@ name: Check community submissions
 
 on:
   pull_request:
-    paths: ["community/**", "scripts/check_submission.py", "scripts/import_ailab.py"]
+    paths: ["community/**", "scripts/check_submission.py", "scripts/import_ailab.py", ".github/workflows/check-submissions.yml"]
   push:
     branches: [main]
     paths: ["community/**"]
