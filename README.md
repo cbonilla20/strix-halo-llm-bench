@@ -15,7 +15,19 @@ The goal is to go beyond cold `tok/s` numbers and measure what matters for daily
 - **Context scaling** from an empty context up to 32K+ tokens
 - **Backend and build comparisons**: ROCm vs. Vulkan, llama.cpp commits and PRs, KV cache quantization, ubatch size
 - **Speculative decoding** (MTP, draft models) and its real acceptance rate
-- **Quality**, not only speed: a 56-item quality suite, an agentic behaviour suite, perplexity and kernel correctness
+- **Quality**, not only speed: a [56-item quality suite](#the-quality-suite), an agentic behaviour suite, perplexity and kernel correctness
+
+## Key Takeaways
+
+*Lab data up to 2026-12-20, one 96 GB Ryzen AI Max+ 395. Numbers are decode tokens/s; details in the table and charts below.*
+
+- **Speculative decoding is the biggest lever, but it depends on the model.** Muse Glimmer 1.5 30B goes from
+  13.6 to 44.2 (×3.3, DFlash) and NemoChonk-Nano-95B from 29.0 to 38.0 (×1.3, MTP). gpt-oss-120b gains
+  nothing with EAGLE3 (50.0 vs. 50.4), and on Inkling 2 Mini's UD quants a draft model is slower than none.
+- **For long-context coding agents**, Qwen4-35B-A3B is the fastest at ~32K tokens (46.5 with MTP, 48/56 quality).
+  NemoChonk-Nano-95B gives up about a quarter of that speed (34.6 at ~32K) for the best quality score, 53/56.
+- **The llama.cpp build matters more than the backend.** On the same build, ROCm beats Vulkan by about 20%
+  through the server (24.7 vs. 20.9 on Inkling 2 Mini, master). A newer ROCm build adds about 40% on top (35.2).
 
 ---
 
@@ -42,29 +54,31 @@ One row per model · quant · backend. Each cell is the **most recent** `ok` run
 so cells in one row can come from different setups (build, flags). Every run, setup and metric is in [`data/`](data/).
 
 <!-- OVERVIEW:START -->
-| Model · Quant | Backend | `tg128` | `tg128` @ 16K | `pp512` | Server decode | Decode @ ~32K | Quality | PPL |
-| :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Inkling 2 Mini · APEX-I-Compact | ROCm | — | — | — | 27.5 | — | — | — |
-| Inkling 2 Mini · APEX-I-Quality | ROCm | 35.7 | 33.1 | 774.1 | 35.2 | 30.4 | 50/56 | 6.915 |
-| Inkling 2 Mini · APEX-I-Quality | Vulkan | 20.8 | 18.0 | — | 20.2 | — | — | — |
-| Inkling 2 Mini · IQ4_NL | ROCm | — | — | — | 24.7 | — | — | — |
-| Inkling 2 Mini · Q8_0 | ROCm | — | — | — | 21.2 | — | — | — |
-| Inkling 2 Mini · UD-Q4_K_XL | ROCm | — | — | — | 20.4 | — | — | — |
-| Inkling 2 Mini · UD-Q8_K_XL | ROCm | — | — | — | 14.4 | — | — | — |
-| Muse Glimmer 1.5 30B · INT4-Q4_K | ROCm | 13.5 | 13.2 | 394.6 | — | 32.6 | — | 7.051 |
-| Muse Glimmer 1.5 30B · Q4_K | ROCm | — | — | — | 44.2 | — | 48/56 | — |
-| NemoChonk-Nano-95B-A7B-Preview · MXFP4 | ROCm | 29.4 | 28.1 | 582.3 | — | — | — | — |
-| NemoChonk-Nano-95B-A7B-Preview · MXFP4 (experts) + Q8_0 | ROCm | — | — | — | 35.7 | 34.6 | 53/56 | 6.680 |
-| Qwen3.8-27B · Q6_K | ROCm | 9.1 | — | — | 16.8 | 14.8 | 48/56 | — |
-| Qwen4-35B-A3B · UD-Q6_K_XL | ROCm | 42.3 | 38.3 | 1,216.0 | 59.5 | 46.5 | 48/56 | 7.142 |
-| Swift-Qwen4-35B-A3B · Q6_K_XL | ROCm | — | — | — | 65.7 | — | 48/56 | — |
-| gpt-oss-120b · MXFP4 | ROCm | 50.6 | 41.6 | 962.4 | 29.0 | 36.8 | 47/56 | 251.168 |
+| Model · Quant | Backend | `tg128` | `tg128` @ 16K | `pp512` | Server decode | + spec. decoding | Decode @ ~32K | Quality | PPL |
+| :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| gpt-oss-120b · MXFP4 | ROCm | 50.6 | 41.6 | 962.4 | 50.0 | 50.4 | 36.8 | 47/56 | 251.168 |
+| Inkling 2 Mini · APEX-I-Quality | ROCm | 35.7 | 33.1 | 774.1 | 35.2 | 28.5 | 30.4 | 50/56 | 6.915 |
+| Muse Glimmer 1.5 30B · INT4-Q4_K | ROCm | 13.5 | 13.2 | 394.6 | 13.6 | 44.2 | 32.6 † | 48/56 | 7.051 |
+| NemoChonk-Nano-95B-A7B-Preview · MXFP4 (experts) + Q8_0 | ROCm | 29.4 | 28.1 | 582.3 | 29.0 | 38.0 | 34.6 † | 53/56 | 6.680 |
+| Qwen4-35B-A3B · UD-Q6_K_XL | ROCm | 42.3 | 38.3 | 1,216.0 | — | 63.7 | 46.5 † | 48/56 | 7.142 |
+| Qwen3.8-27B · Q6_K | ROCm | 9.1 | — | — | — | 16.9 | 14.8 † | 48/56 | — |
+| Inkling 2 Mini · APEX-I-Quality | Vulkan | 20.8 | 18.0 | — | 20.2 | — | — | — | — |
+| Inkling 2 Mini · UD-Q4_K_XL | ROCm | — | — | — | 22.4 | 20.4 | — | — | — |
+| Inkling 2 Mini · UD-Q8_K_XL | ROCm | — | — | — | 18.6 | 14.4 | — | — | — |
+| Swift-Qwen4-35B-A3B · Q6_K_XL | ROCm | — | — | — | — | 65.7 | — | 48/56 | — |
+| Inkling 2 Mini · APEX-I-Compact | ROCm | — | — | — | 27.5 | — | — | — | — |
+| Inkling 2 Mini · IQ4_NL | ROCm | — | — | — | 24.7 | — | — | — | — |
+| Inkling 2 Mini · Q8_0 | ROCm | — | — | — | 21.2 | — | — | — | — |
 <!-- OVERVIEW:END -->
 
 - `tg128` / `pp512`: `llama-bench` tokens/s, at depth 0 unless noted (stddev and every repetition are in `data/`).
-- **Server decode**: median decode speed through `llama-server` over code, prose and reasoning prompts after a ~10K prefill; includes speculative decoding when the setup uses it.
-- **Decode @ ~32K**: server decode with a ~32K-token prompt.
-- **Quality**: items passed out of 56. **PPL** (perplexity) is only comparable within the same model and window.
+- **Server decode**: median decode speed through `llama-server` over code, prose and reasoning prompts after a ~10K prefill, without speculative decoding.
+- **+ spec. decoding**: the same measurement with the fastest draft setup (MTP, EAGLE3, DFlash or a draft model); it can be
+  faster than `tg128` because several tokens are accepted per step. Method, draft length and acceptance rate are in the
+  [speculative decoding chart](#speculative-decoding). It can come from a different build than **Server decode**.
+- **Decode @ ~32K**: server decode with a ~32K-token prompt; † marks runs with speculative decoding.
+- **Quality**: items passed out of 56 in [the quality suite](#the-quality-suite). **PPL** (perplexity) is only comparable within the same model and window.
+- Rows with the most measurements come first; each cell is the most recent `ok` run of its kind.
 - **gpt-oss-120b PPL (251)** is how the model behaves, not a broken run: gpt-oss is trained on its harmony chat
   format, so raw wikitext-2 scores badly. A Vulkan build gives the same result (441.7 ± 20.2 over 16 chunks vs. 436.3 at
   chunk 16 here), its sanity answers in the speed runs are correct and it scores 47/56 on quality. Don't compare
@@ -137,6 +151,15 @@ They come from different machines and setups, so they are kept apart from the la
 3. **No cherry-picking.** Superseded, partial and failed runs are kept in [`data/`](data/) with notes explaining why. Charts and the overview table use `ok` runs only.
 4. **Scrubbed before import.** LAN addresses, home paths, user names and tokens are removed in the lab repo, then scanned again by [`scripts/import_ailab.py`](scripts/import_ailab.py) before anything lands here.
 5. **Power numbers are SMU readings.** `power_mean` comes from the amdgpu hwmon sensor (what the SMU reports), not a wall meter.
+
+### The quality suite
+
+56 automatically graded items: **15 math** and **10 logic** (exact answer), **12 instruction following**
+(IFEval-style format checks), **10 code** (the generated code is run and checked), **6 tool calling** (the expected tool
+call with the expected arguments) and **3 long-context retrieval**. Every quality run in
+[`data/runs/`](data/runs/) lists each item with its category, the start of the prompt, the expected and actual answer,
+tokens/s and the sampling settings. The full prompts are not published yet. Scores for the same model on different
+builds vary by up to 3 items (Inkling 2 Mini: 48 to 51), so treat gaps of 1–3 items as noise.
 
 ---
 

@@ -16,6 +16,13 @@ uses [Semantic Versioning](https://semver.org/) as defined in [Versioning](#vers
 - `assets/social-preview.png` (and its HTML source): the repository's social preview card.
 
 ### Changed
+- README: a "Key Takeaways" section, a description of the 56-item quality suite, and an overview legend
+  that explains every column.
+- Overview table: "Server decode" is now without speculative decoding, and a new "+ spec. decoding" column shows
+  the fastest draft setup (as in the speculative decoding chart), so faster-than-`tg128` numbers are explained.
+  † marks ~32K runs with speculative decoding. Rows with the most measurements come first, and one model file
+  under two quant labels (Muse Glimmer, NemoChonk) is one row.
+- Social preview card shows each model's fastest server decode.
 - README: a footnote under the overview table explains gpt-oss-120b's perplexity of 251.
 - README, CITATION.cff and the suggested attribution no longer put 96 GB in the title: the project
   covers any Strix Halo machine; the lab baseline stays a 96 GB Ryzen AI Max+ 395.

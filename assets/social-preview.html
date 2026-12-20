@@ -45,17 +45,17 @@
     </div>
   </div>
   <div class="right">
-    <h2>Server decode, tokens/s</h2>
-    <p class="note">llama-server after a ~10K prefill · lab machine</p>
+    <h2>Fastest server decode, tokens/s</h2>
+    <p class="note">llama-server, ~10K prefill · best setup per model</p>
     <div id="bars"></div>
     <div class="foot">Community results from any memory size welcome</div>
   </div>
   <div class="url">github.com/cbonilla20/strix-halo-llm-bench</div>
 </div>
 <script>
-  // From the README overview table ("Server decode", best quant per model).
-  const rows = [["Swift-Qwen4 35B",65.7],["Qwen4 35B-A3B",59.5],["Glimmer 1.5 30B",44.2],
-                ["NemoChonk 95B",35.7],["Inkling 2 Mini",35.2],["gpt-oss-120b",29.0],["Qwen3.8-27B",16.8]];
+  // From the README overview table: the faster of "Server decode" and "+ spec. decoding", main quant per model.
+  const rows = [["Swift-Qwen4 35B",65.7],["Qwen4 35B-A3B",63.7],["gpt-oss-120b",50.4],["Glimmer 1.5 30B",44.2],
+                ["NemoChonk 95B",38.0],["Inkling 2 Mini",35.2],["Qwen3.8-27B",16.9]];
   const max = rows[0][1];
   document.getElementById('bars').innerHTML = rows.map(([m,v],i) =>
     `<div class="row${i===0?' top':''}"><div class="m">${m}</div><div><div class="bar" style="width:${v/max*100}%"></div></div><div class="v">${v.toFixed(1)}</div></div>`).join('');
