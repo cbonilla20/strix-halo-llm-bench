@@ -1,8 +1,8 @@
 {
-  "imported_at": "2026-12-20T17:08:54Z",
+  "imported_at": "2026-12-20T18:26:52Z",
   "source": "ai-lab publish-prep/out",
   "schema": "ailab.run/v1",
-  "runs": 220,
+  "runs": 221,
   "by_suite_status": {
     "bench-suite/ok": 2,
     "bench-suite/partial": 1,
@@ -13,7 +13,7 @@
     "llama-bench/superseded": 6,
     "op-tests/ok": 32,
     "perplexity/ok": 13,
-    "quality/ok": 12,
+    "quality/ok": 13,
     "quality/partial": 2,
     "speed/ok": 62,
     "speed/partial": 1,
@@ -24,8 +24,8 @@
     "2026-12-20"
   ],
   "sha256": {
-    "runs.csv": "11f4710bd7bbae2864f1440db2cee3a18e100d95c824ddef0cf1e2eae4d0d4cf",
-    "metrics.csv": "03eaf8079c9b24958c32c14c82b44025493f7273d693162fa902b0d52c0c1d70",
+    "runs.csv": "ffe6b93ff3784f2b6daec3e9da513e937c61d268cd5d07fd673ae14107f9c9ff",
+    "metrics.csv": "4141b74380412089bdee560389be5cb7123056ce4c0c94e73260a1f3a127b9b3",
     "setups.json": "4e8d0547790bc3d3c7adcd804ab99c5c93d420be4cc417aa6fed93dccfd2c392",
     "hardware.json": "4da9eac15629e134448ccffe136fa7a4aca737c7d40a593956f04f74164f98ba"
   }

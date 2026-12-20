@@ -1,0 +1,841 @@
+{
+ "schema": "ailab.run/v1",
+ "run_id": "20261220_quality_inkling-q8_0-quality-1220",
+ "label": "inkling-q8_0-quality-1220",
+ "suite": "quality",
+ "date": "2026-12-20T18:09:30",
+ "date_source": "embedded",
+ "status": "ok",
+ "setup_id": "inkling2-mini/apexq-next3-s3-srv-ub512-q8_0",
+ "hardware_id": "evo-x2",
+ "hardware_epoch": {
+  "from": "2026-10-09",
+  "gtt_gib": 84
+ },
+ "confidence": "high",
+ "params": {
+  "harness": "quality_suite.py",
+  "temp": 0.6,
+  "reasoning_effort": "high",
+  "served_model": null,
+  "endpoint": "http://lab:8999"
+ },
+ "metrics": [
+  {
+   "name": "score",
+   "value": 50,
+   "n": 56
+  },
+  {
+   "name": "score",
+   "value": 13,
+   "n": 15,
+   "variant": "math"
+  },
+  {
+   "name": "score",
+   "value": 9,
+   "n": 10,
+   "variant": "logic"
+  },
+  {
+   "name": "score",
+   "value": 9,
+   "n": 10,
+   "variant": "code"
+  },
+  {
+   "name": "score",
+   "value": 11,
+   "n": 12,
+   "variant": "ifeval"
+  },
+  {
+   "name": "score",
+   "value": 2,
+   "n": 3,
+   "variant": "longctx"
+  },
+  {
+   "name": "score",
+   "value": 6,
+   "n": 6,
+   "variant": "tools"
+  },
+  {
+   "name": "truncated_items",
+   "value": 6,
+   "n": 56
+  },
+  {
+   "name": "decode_tps_median",
+   "value": 34.85,
+   "unit": "tok/s"
+  },
+  {
+   "name": "wall_time",
+   "value": 41.4,
+   "unit": "min"
+  }
+ ],
+ "observed_config": [
+  {
+   "source": "stamp.py",
+   "build_commit": "698a7d572",
+   "build_number": 12978,
+   "model_path": "hf://mudler/Inkling-2-Mini-APEX-GGUF@4d610273fb0de8e906d3140d2c6e6735cbc60adc/Inkling-2-Mini-APEX-I-Quality.gguf",
+   "n_ctx": 131072,
+   "default_params": {
+    "temperature": 1.0,
+    "top_k": 40,
+    "top_p": 1.0,
+    "min_p": 0.0,
+    "presence_penalty": 0.0,
+    "repeat_penalty": 1.0,
+    "samplers": [
+     "penalties",
+     "dry",
+     "top_n_sigma",
+     "top_k",
+     "typ_p",
+     "top_p",
+     "min_p",
+     "xtc",
+     "temperature"
+    ],
+    "reasoning_format": "none",
+    "speculative.types": "none",
+    "lora": [],
+    "chat_format": "Content-only",
+    "max_tokens": -1,
+    "n_predict": -1
+   },
+   "lora_adapters": [],
+   "argv": [
+    "<contrib>/builds/next3/s3-33595/bin/llama-server",
+    "--hf-repo",
+    "mudler/Inkling-2-Mini-APEX-GGUF",
+    "--hf-file",
+    "Inkling-2-Mini-APEX-I-Quality.gguf",
+    "--host",
+    "0.0.0.0",
+    "--port",
+    "8999",
+    "-c",
+    "131072",
+    "--temp",
+    "1.0",
+    "-ngl",
+    "999",
+    "--threads",
+    "24",
+    "--threads-batch",
+    "24",
+    "--batch-size",
+    "2048",
+    "--ubatch-size",
+    "512",
+    "--parallel",
+    "1",
+    "--cont-batching",
+    "--flash-attn",
+    "1",
+    "--cache-type-k",
+    "q8_0",
+    "--cache-type-v",
+    "q8_0",
+    "--metrics",
+    "--load-mode",
+    "none",
+    "--no-warmup",
+    "--top-p",
+    "1.0",
+    "--min-p",
+    "0.0",
+    "--jinja"
+   ],
+   "toolbox": "llama-build-rocm723",
+   "build_version": "698a7d572 Merge branch 'pr33595' into HEAD\n698a7d572 Merge branch 'pr33595' into HEAD\n0767f1578 Merge branch 'pr33582' into HEAD",
+   "host": {
+    "kernel": "7.3.4-300.fc45.x86_64",
+    "cmdline": "amd_iommu=off ttm.pages_limit=22020096 amdgpu.gttsize=86016",
+    "gtt_gib": "84",
+    "firmware": "linux-firmware-20261019-1.fc45.noarch",
+    "toolbox_runtime": "7.2.53211-c2d9476115"
+   },
+   "stamped_at": "2026-12-20T18:50:53"
+  }
+ ],
+ "items": [
+  {
+   "cat": "math",
+   "item": "How many ordered pairs (a, b) of positive integers",
+   "ok": true,
+   "truncated": false,
+   "gen_n": 560,
+   "tps": 35.8,
+   "wall": 16.0,
+   "reason_chars": 1004,
+   "expected": 189,
+   "got": 189
+  },
+  {
+   "cat": "math",
+   "item": "How many integers n with 1 <= n <= 2026 make n^2 +",
+   "ok": true,
+   "truncated": false,
+   "gen_n": 564,
+   "tps": 35.4,
+   "wall": 16.2,
+   "reason_chars": 1089,
+   "expected": 579,
+   "got": 579
+  },
+  {
+   "cat": "math",
+   "item": "What is the remainder when 1^1 + 2^2 + 3^3 + ... +",
+   "ok": false,
+   "truncated": true,
+   "gen_n": 6000,
+   "tps": 34.3,
+   "wall": 175.4,
+   "reason_chars": 13196,
+   "expected": 920,
+   "got": null
+  },
+  {
+   "cat": "math",
+   "item": "How many subsets of {1, 2, ..., 15} (including the",
+   "ok": true,
+   "truncated": false,
+   "gen_n": 416,
+   "tps": 35.4,
+   "wall": 12.0,
+   "reason_chars": 794,
+   "expected": 1597,
+   "got": 1597
+  },
+  {
+   "cat": "math",
+   "item": "In how many ways can a 3 x 10 rectangle be tiled w",
+   "ok": true,
+   "truncated": false,
+   "gen_n": 4730,
+   "tps": 34.3,
+   "wall": 138.2,
+   "reason_chars": 11823,
+   "expected": 571,
+   "got": 571
+  },
+  {
+   "cat": "math",
+   "item": "How many lattice points (x, y), with x and y integ",
+   "ok": true,
+   "truncated": false,
+   "gen_n": 3128,
+   "tps": 34.4,
+   "wall": 91.1,
+   "reason_chars": 6077,
+   "expected": 3149,
+   "got": 3149
+  },
+  {
+   "cat": "math",
+   "item": "How many positive integers less than 1,000,000 hav",
+   "ok": true,
+   "truncated": false,
+   "gen_n": 845,
+   "tps": 35.1,
+   "wall": 24.4,
+   "reason_chars": 1964,
+   "expected": 35127,
+   "got": 35127
+  },
+  {
+   "cat": "math",
+   "item": "How many permutations p of {1, 2, ..., 8} satisfy ",
+   "ok": false,
+   "truncated": true,
+   "gen_n": 6000,
+   "tps": 34.1,
+   "wall": 176.2,
+   "reason_chars": 15892,
+   "expected": 5413,
+   "got": null
+  },
+  {
+   "cat": "math",
+   "item": "Let S be the set of positive divisors of 10^6. How",
+   "ok": true,
+   "truncated": false,
+   "gen_n": 1200,
+   "tps": 34.9,
+   "wall": 34.7,
+   "reason_chars": 2632,
+   "expected": 735,
+   "got": 735
+  },
+  {
+   "cat": "math",
+   "item": "How many solutions in nonnegative integers does x ",
+   "ok": true,
+   "truncated": false,
+   "gen_n": 1357,
+   "tps": 34.8,
+   "wall": 39.3,
+   "reason_chars": 2532,
+   "expected": 541,
+   "got": 541
+  },
+  {
+   "cat": "math",
+   "item": "What are the last three digits of 2^2026 + 3^2026?",
+   "ok": true,
+   "truncated": false,
+   "gen_n": 1138,
+   "tps": 34.9,
+   "wall": 32.9,
+   "reason_chars": 2176,
+   "expected": 193,
+   "got": 193
+  },
+  {
+   "cat": "math",
+   "item": "Ten people are split into 5 unordered pairs. In ho",
+   "ok": true,
+   "truncated": false,
+   "gen_n": 452,
+   "tps": 35.3,
+   "wall": 13.1,
+   "reason_chars": 1055,
+   "expected": 840,
+   "got": 840
+  },
+  {
+   "cat": "math",
+   "item": "What is the sum of all primes p < 200 such that p ",
+   "ok": true,
+   "truncated": false,
+   "gen_n": 2005,
+   "tps": 34.6,
+   "wall": 58.3,
+   "reason_chars": 4313,
+   "expected": 1297,
+   "got": 1297
+  },
+  {
+   "cat": "math",
+   "item": "A frog starts at 0 and each move jumps +1 or +2. H",
+   "ok": true,
+   "truncated": false,
+   "gen_n": 2737,
+   "tps": 34.4,
+   "wall": 79.8,
+   "reason_chars": 7156,
+   "expected": 832,
+   "got": 832
+  },
+  {
+   "cat": "math",
+   "item": "What is the expected number of rolls of a fair six",
+   "ok": true,
+   "truncated": false,
+   "gen_n": 724,
+   "tps": 35.0,
+   "wall": 20.9,
+   "reason_chars": 1640,
+   "expected": 42,
+   "got": 42
+  },
+  {
+   "cat": "logic",
+   "item": "Three people: A says 'B is a knave.' B says 'A and",
+   "ok": true,
+   "truncated": false,
+   "gen_n": 612,
+   "tps": 35.1,
+   "wall": 17.9,
+   "reason_chars": 1927,
+   "expected": "A",
+   "got": "A"
+  },
+  {
+   "cat": "logic",
+   "item": "Five people A, B, C, D, E stand in a row, position",
+   "ok": true,
+   "truncated": false,
+   "gen_n": 889,
+   "tps": 34.9,
+   "wall": 25.9,
+   "reason_chars": 2311,
+   "expected": 2,
+   "got": "2"
+  },
+  {
+   "cat": "logic",
+   "item": "Four houses in a row, numbered 1 to 4 from left to",
+   "ok": true,
+   "truncated": false,
+   "gen_n": 683,
+   "tps": 34.9,
+   "wall": 20.0,
+   "reason_chars": 2238,
+   "expected": "green",
+   "got": "green"
+  },
+  {
+   "cat": "logic",
+   "item": "You have a 7-litre jug and an 11-litre jug, both e",
+   "ok": false,
+   "truncated": true,
+   "gen_n": 5000,
+   "tps": 34.1,
+   "wall": 146.8,
+   "reason_chars": 10769,
+   "expected": 10,
+   "got": ""
+  },
+  {
+   "cat": "logic",
+   "item": "In the multiplication AB x C = DDD, each letter is",
+   "ok": true,
+   "truncated": false,
+   "gen_n": 1274,
+   "tps": 34.8,
+   "wall": 37.0,
+   "reason_chars": 3108,
+   "expected": 74,
+   "got": "74"
+  },
+  {
+   "cat": "logic",
+   "item": "What is the smaller angle, in degrees, between the",
+   "ok": true,
+   "truncated": false,
+   "gen_n": 314,
+   "tps": 35.2,
+   "wall": 9.2,
+   "reason_chars": 944,
+   "expected": 1,
+   "got": "1"
+  },
+  {
+   "cat": "logic",
+   "item": "On what day of the week will 29 February 2032 fall",
+   "ok": true,
+   "truncated": false,
+   "gen_n": 1194,
+   "tps": 34.8,
+   "wall": 34.6,
+   "reason_chars": 3081,
+   "expected": "Sunday",
+   "got": "Sunday"
+  },
+  {
+   "cat": "logic",
+   "item": "How many rectangles of any size (with sides along ",
+   "ok": true,
+   "truncated": false,
+   "gen_n": 203,
+   "tps": 35.2,
+   "wall": 6.1,
+   "reason_chars": 721,
+   "expected": 150,
+   "got": "150"
+  },
+  {
+   "cat": "logic",
+   "item": "A clock gains 3 minutes every hour. It is set corr",
+   "ok": true,
+   "truncated": false,
+   "gen_n": 1214,
+   "tps": 34.8,
+   "wall": 35.2,
+   "reason_chars": 4276,
+   "expected": 240,
+   "got": "240"
+  },
+  {
+   "cat": "logic",
+   "item": "I am thinking of a number between 1 and 100. It le",
+   "ok": true,
+   "truncated": false,
+   "gen_n": 348,
+   "tps": 35.2,
+   "wall": 10.2,
+   "reason_chars": 628,
+   "expected": 23,
+   "got": "23"
+  },
+  {
+   "cat": "code",
+   "item": "class LRUCache",
+   "ok": true,
+   "truncated": false,
+   "gen_n": 634,
+   "tps": 35.1,
+   "wall": 18.5,
+   "reason_chars": 1613,
+   "err": ""
+  },
+  {
+   "cat": "code",
+   "item": "longest_valid_parens",
+   "ok": true,
+   "truncated": false,
+   "gen_n": 1230,
+   "tps": 34.8,
+   "wall": 35.7,
+   "reason_chars": 3076,
+   "err": ""
+  },
+  {
+   "cat": "code",
+   "item": "calc",
+   "ok": true,
+   "truncated": false,
+   "gen_n": 4376,
+   "tps": 34.2,
+   "wall": 128.3,
+   "reason_chars": 11229,
+   "err": ""
+  },
+  {
+   "cat": "code",
+   "item": "wildcard_match",
+   "ok": true,
+   "truncated": false,
+   "gen_n": 1027,
+   "tps": 34.9,
+   "wall": 29.8,
+   "reason_chars": 1903,
+   "err": ""
+  },
+  {
+   "cat": "code",
+   "item": "min_window",
+   "ok": true,
+   "truncated": false,
+   "gen_n": 1802,
+   "tps": 34.5,
+   "wall": 52.6,
+   "reason_chars": 5349,
+   "err": ""
+  },
+  {
+   "cat": "code",
+   "item": "int_to_words",
+   "ok": true,
+   "truncated": false,
+   "gen_n": 2295,
+   "tps": 34.4,
+   "wall": 67.0,
+   "reason_chars": 5088,
+   "err": ""
+  },
+  {
+   "cat": "code",
+   "item": "median_sliding_window",
+   "ok": false,
+   "truncated": true,
+   "gen_n": 6000,
+   "tps": 34.0,
+   "wall": 176.7,
+   "reason_chars": 20529,
+   "err": "NameError: name 'median_sliding_window' is not defined"
+  },
+  {
+   "cat": "code",
+   "item": "regex_match",
+   "ok": true,
+   "truncated": false,
+   "gen_n": 3699,
+   "tps": 34.2,
+   "wall": 108.3,
+   "reason_chars": 12008,
+   "err": ""
+  },
+  {
+   "cat": "code",
+   "item": "decode_ways",
+   "ok": true,
+   "truncated": false,
+   "gen_n": 2982,
+   "tps": 34.3,
+   "wall": 87.2,
+   "reason_chars": 6698,
+   "err": ""
+  },
+  {
+   "cat": "code",
+   "item": "shortest_paths",
+   "ok": true,
+   "truncated": false,
+   "gen_n": 887,
+   "tps": 34.9,
+   "wall": 25.8,
+   "reason_chars": 1939,
+   "err": ""
+  },
+  {
+   "cat": "ifeval",
+   "item": "Write exactly 3 bullet points about why sleep matt",
+   "ok": true,
+   "truncated": false,
+   "gen_n": 331,
+   "tps": 35.2,
+   "wall": 9.6,
+   "reason_chars": 968,
+   "got": "- Sleep restores memory, mood, focus, and immune defense.\n- It lowers stress, su"
+  },
+  {
+   "cat": "ifeval",
+   "item": "Escribe exactamente dos párrafos en español sobre ",
+   "ok": true,
+   "truncated": false,
+   "gen_n": 785,
+   "tps": 35.0,
+   "wall": 22.7,
+   "reason_chars": 2338,
+   "got": "Mar del Plata es una ciudad costera de Argentina, conocida por sus largas playas"
+  },
+  {
+   "cat": "ifeval",
+   "item": "Write one sentence about rain that has exactly 17 ",
+   "ok": true,
+   "truncated": false,
+   "gen_n": 293,
+   "tps": 35.2,
+   "wall": 8.5,
+   "reason_chars": 1014,
+   "got": "Rain stitches gray streets with silver threads while quiet windows glow softly i"
+  },
+  {
+   "cat": "ifeval",
+   "item": "Write a 4-line poem where every line ends with the",
+   "ok": true,
+   "truncated": false,
+   "gen_n": 340,
+   "tps": 35.2,
+   "wall": 9.9,
+   "reason_chars": 1119,
+   "got": "The porch holds its breath for the coming light\nA moth, unsure, circles the warm"
+  },
+  {
+   "cat": "ifeval",
+   "item": "Output only a JSON object, no code fences, with ke",
+   "ok": true,
+   "truncated": false,
+   "gen_n": 275,
+   "tps": 35.2,
+   "wall": 8.1,
+   "reason_chars": 819,
+   "got": "{\"name\":\"The Saffron Crust\",\"tags\":[\"artisan\",\"lavender\",\"morning-light\"],\"score"
+  },
+  {
+   "cat": "ifeval",
+   "item": "Write a paragraph of at least 30 words about the o",
+   "ok": false,
+   "truncated": true,
+   "gen_n": 4000,
+   "tps": 34.2,
+   "wall": 117.2,
+   "reason_chars": 8405,
+   "got": ""
+  },
+  {
+   "cat": "ifeval",
+   "item": "List four planets of our solar system, comma-separ",
+   "ok": true,
+   "truncated": false,
+   "gen_n": 150,
+   "tps": 35.2,
+   "wall": 4.5,
+   "reason_chars": 489,
+   "got": "MERCURY, VENUS, EARTH, MARS"
+  },
+  {
+   "cat": "ifeval",
+   "item": "Write a title wrapped in double angle brackets, li",
+   "ok": true,
+   "truncated": false,
+   "gen_n": 887,
+   "tps": 34.9,
+   "wall": 25.7,
+   "reason_chars": 2769,
+   "got": "<<The Quiet Engine of Two Wheels>>\nA bicycle turns effort into motion with almos"
+  },
+  {
+   "cat": "ifeval",
+   "item": "Reverse the word order of 'The quick brown fox jum",
+   "ok": true,
+   "truncated": false,
+   "gen_n": 248,
+   "tps": 35.2,
+   "wall": 7.3,
+   "reason_chars": 771,
+   "got": "dog lazy the over jumps fox brown quick the"
+  },
+  {
+   "cat": "ifeval",
+   "item": "Escribe 5 palabras distintas en español que empiec",
+   "ok": true,
+   "truncated": false,
+   "gen_n": 216,
+   "tps": 35.2,
+   "wall": 6.4,
+   "reason_chars": 679,
+   "got": "zorro, zapato, zafiro, zanahoria, zumo"
+  },
+  {
+   "cat": "ifeval",
+   "item": "Write exactly 3 lines. The first line must start w",
+   "ok": true,
+   "truncated": false,
+   "gen_n": 363,
+   "tps": 35.2,
+   "wall": 10.7,
+   "reason_chars": 1305,
+   "got": "Morning light spills across the kitchen counter.\nThe kettle hums softly, gatheri"
+  },
+  {
+   "cat": "ifeval",
+   "item": "Give a numbered list of 6 fruits, formatted '1. wo",
+   "ok": true,
+   "truncated": false,
+   "gen_n": 217,
+   "tps": 35.1,
+   "wall": 6.4,
+   "reason_chars": 644,
+   "got": "1. apple\n2. banana\n3. cherry\n4. grape\n5. mango\n6. orange"
+  },
+  {
+   "cat": "longctx",
+   "item": "In which city's office is the manager of Hernán Qu",
+   "ok": true,
+   "truncated": false,
+   "gen_n": 418,
+   "tps": 33.0,
+   "wall": 31.8,
+   "reason_chars": 1545,
+   "expected": "Tandil",
+   "got": "Tandil"
+  },
+  {
+   "cat": "longctx",
+   "item": "Which office is Marta Molina currently based in? A",
+   "ok": true,
+   "truncated": false,
+   "gen_n": 261,
+   "tps": 33.0,
+   "wall": 9.3,
+   "reason_chars": 980,
+   "expected": "Córdoba",
+   "got": "Córdoba"
+  },
+  {
+   "cat": "longctx",
+   "item": "How many staff members work in the Legal departmen",
+   "ok": false,
+   "truncated": true,
+   "gen_n": 4000,
+   "tps": 32.9,
+   "wall": 122.8,
+   "reason_chars": 13168,
+   "expected": 3,
+   "got": ""
+  },
+  {
+   "cat": "tools",
+   "item": "fx",
+   "ok": true,
+   "truncated": false,
+   "gen_n": 344,
+   "tps": 34.6,
+   "wall": 11.2,
+   "reason_chars": 681,
+   "calls": [
+    "get_exchange_rate({\"frm\": \"EUR\", \"to\": \"JPY\"})"
+   ],
+   "got": "250 EUR × 162.37 JPY/EUR = **40,592.5 JPY** (about **40,593 yen**).\n\nNote: this "
+  },
+  {
+   "cat": "tools",
+   "item": "infer_city",
+   "ok": true,
+   "truncated": false,
+   "gen_n": 247,
+   "tps": 34.3,
+   "wall": 7.8,
+   "reason_chars": 774,
+   "calls": [
+    "get_weather({\"city\": \"Lima\"})"
+   ],
+   "got": "The temperature right now in Lima, Peru is 19°C."
+  },
+  {
+   "cat": "tools",
+   "item": "chain",
+   "ok": true,
+   "truncated": false,
+   "gen_n": 379,
+   "tps": 34.4,
+   "wall": 12.0,
+   "reason_chars": 673,
+   "calls": [
+    "list_orders({\"email\": \"alice@example.com\"})",
+    "get_order_status({\"order_id\": \"A-1188\"})"
+   ],
+   "got": "The most recent order for alice@example.com is A-1188 (2026-11-14). It is shippe"
+  },
+  {
+   "cat": "tools",
+   "item": "recover",
+   "ok": true,
+   "truncated": false,
+   "gen_n": 749,
+   "tps": 34.6,
+   "wall": 22.5,
+   "reason_chars": 2482,
+   "calls": [
+    "get_weather({\"city\": \"Bs As\"})",
+    "get_weather({\"city\": \"Buenos Aires\"})"
+   ],
+   "got": "The city name \"Bs As\" wasn't recognized by the weather service (error: city not "
+  },
+  {
+   "cat": "tools",
+   "item": "compare",
+   "ok": true,
+   "truncated": false,
+   "gen_n": 355,
+   "tps": 34.7,
+   "wall": 10.9,
+   "reason_chars": 914,
+   "calls": [
+    "get_weather({\"city\": \"Oslo\"})",
+    "get_weather({\"city\": \"Cairo\"})"
+   ],
+   "got": "Cairo is warmer right now — 27°C vs Oslo’s −3°C, so by 30°C (about 54°F)."
+  },
+  {
+   "cat": "tools",
+   "item": "no_tool",
+   "ok": true,
+   "truncated": false,
+   "gen_n": 509,
+   "tps": 34.6,
+   "wall": 14.9,
+   "reason_chars": 1677,
+   "calls": [],
+   "got": "I can’t book a hotel room—I don’t have a hotel booking tool available, so I can’"
+  }
+ ],
+ "notes": "",
+ "source": {
+  "path": "results/quality-inkling-q8_0-quality-1220.json",
+  "format": "quality",
+  "sha256": "7e573c534741ede6dce287352cb65c1b8fb93be12de23f1f01dee923802c27a0",
+  "rule": "results/quality-inkling-q8_0-quality-1220.json"
+ }
+}

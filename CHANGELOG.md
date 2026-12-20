@@ -8,6 +8,7 @@ uses [Semantic Versioning](https://semver.org/) as defined in [Versioning](#vers
 
 ### Added
 - Lab data 2026-12-20: 28 runs added: Inkling 2 Mini (depth 2, llama-bench 1, perplexity 1, speed 2), Muse Glimmer 1.5 30B (depth 1, llama-bench 2, perplexity 1), NemoChonk-Nano-95B-A7B-Preview (depth 1, llama-bench 1, perplexity 1, quality 1, speed 4), Qwen4-35B-A3B (llama-bench 1, perplexity 1), gpt-oss-120b (depth 1, llama-bench 1, perplexity 1, quality 1, speed 4).
+- Lab data 2026-12-20: 1 run added: Inkling 2 Mini (quality 1).
 
 ### Changed
 - Charts are drawn at README column width, in light and dark variants with transparent backgrounds,
@@ -15,6 +16,8 @@ uses [Semantic Versioning](https://semver.org/) as defined in [Versioning](#vers
 - README: "Updating the Data" replaced by "Using the Data" (files, a pandas example, redrawing charts);
   the import workflow moved to CONTRIBUTING.md under "For maintainers".
 - Overview table: model and quant in one column, shorter quant and backend names.
+- Speculative decoding chart: horizontal bars, one main quant per model and the fastest configuration
+  per draft method, labelled with speedup over no draft, draft length and acceptance rate.
 
 ## [0.1.0] - 2026-12-20
 

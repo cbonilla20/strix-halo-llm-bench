@@ -38,7 +38,7 @@ so cells in one row can come from different setups (build, flags). Every run, se
 | Model · Quant | Backend | `tg128` | `tg128` @ 16K | `pp512` | Server decode | Decode @ ~32K | Quality | PPL |
 | :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Inkling 2 Mini · APEX-I-Compact | ROCm | — | — | — | 27.5 | — | — | — |
-| Inkling 2 Mini · APEX-I-Quality | ROCm | 35.7 | 33.1 | 774.1 | 35.2 | 30.4 | 48/56 | 6.915 |
+| Inkling 2 Mini · APEX-I-Quality | ROCm | 35.7 | 33.1 | 774.1 | 35.2 | 30.4 | 50/56 | 6.915 |
 | Inkling 2 Mini · APEX-I-Quality | Vulkan | 20.8 | 18.0 | — | 20.2 | — | — | — |
 | Inkling 2 Mini · IQ4_NL | ROCm | — | — | — | 24.7 | — | — | — |
 | Inkling 2 Mini · Q8_0 | ROCm | — | — | — | 21.2 | — | — | — |

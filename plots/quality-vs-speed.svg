@@ -1852,12 +1852,60 @@ z
    </g>
    <g id="PathCollection_18">
     <g clip-path="url(#pad817eb186)">
-     <use xlink:href="#m2076924eb1" x="115.955456" y="79.127692" style="fill: #06b6d4; stroke: #0f172a; stroke-width: 0.6"/>
+     <use xlink:href="#m2076924eb1" x="161.378237" y="101.516923" style="fill: #06b6d4; stroke: #0f172a; stroke-width: 0.6"/>
     </g>
    </g>
    <g id="text_27">
+    <!-- apexq-next3-s3-srv-ub512-q8_0 -->
+    <g style="fill: #64748b" transform="translate(167.378237 113.516923) scale(0.08 -0.08)">
+     <defs>
+      <path id="HelveticaNeue-46" d="M 0 -474 
+L 0 -794 
+L 3200 -794 
+L 3200 -474 
+L 0 -474 
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#HelveticaNeue-48"/>
+     <use xlink:href="#HelveticaNeue-57" transform="translate(53.703125 0)"/>
+     <use xlink:href="#HelveticaNeue-4c" transform="translate(113 0)"/>
+     <use xlink:href="#HelveticaNeue-5f" transform="translate(166.703125 0)"/>
+     <use xlink:href="#HelveticaNeue-58" transform="translate(218.5 0)"/>
+     <use xlink:href="#HelveticaNeue-14" transform="translate(277.796875 0)"/>
+     <use xlink:href="#HelveticaNeue-55" transform="translate(316.703125 0)"/>
+     <use xlink:href="#HelveticaNeue-4c" transform="translate(372.296875 0)"/>
+     <use xlink:href="#HelveticaNeue-5f" transform="translate(426 0)"/>
+     <use xlink:href="#HelveticaNeue-5b" transform="translate(477.796875 0)"/>
+     <use xlink:href="#HelveticaNeue-1a" transform="translate(509.296875 0)"/>
+     <use xlink:href="#HelveticaNeue-14" transform="translate(564.890625 0)"/>
+     <use xlink:href="#HelveticaNeue-5a" transform="translate(603.796875 0)"/>
+     <use xlink:href="#HelveticaNeue-1a" transform="translate(653.796875 0)"/>
+     <use xlink:href="#HelveticaNeue-14" transform="translate(709.390625 0)"/>
+     <use xlink:href="#HelveticaNeue-5a" transform="translate(748.296875 0)"/>
+     <use xlink:href="#HelveticaNeue-59" transform="translate(798.296875 0)"/>
+     <use xlink:href="#HelveticaNeue-5d" transform="translate(831.59375 0)"/>
+     <use xlink:href="#HelveticaNeue-14" transform="translate(881.59375 0)"/>
+     <use xlink:href="#HelveticaNeue-5c" transform="translate(920.5 0)"/>
+     <use xlink:href="#HelveticaNeue-49" transform="translate(976.09375 0)"/>
+     <use xlink:href="#HelveticaNeue-1c" transform="translate(1035.390625 0)"/>
+     <use xlink:href="#HelveticaNeue-18" transform="translate(1090.984375 0)"/>
+     <use xlink:href="#HelveticaNeue-19" transform="translate(1146.578125 0)"/>
+     <use xlink:href="#HelveticaNeue-14" transform="translate(1202.171875 0)"/>
+     <use xlink:href="#HelveticaNeue-58" transform="translate(1241.078125 0)"/>
+     <use xlink:href="#HelveticaNeue-1f" transform="translate(1300.375 0)"/>
+     <use xlink:href="#HelveticaNeue-46" transform="translate(1355.96875 0)"/>
+     <use xlink:href="#HelveticaNeue-17" transform="translate(1405.96875 0)"/>
+    </g>
+   </g>
+   <g id="PathCollection_19">
+    <g clip-path="url(#pad817eb186)">
+     <use xlink:href="#m2076924eb1" x="115.955456" y="79.127692" style="fill: #06b6d4; stroke: #0f172a; stroke-width: 0.6"/>
+    </g>
+   </g>
+   <g id="text_28">
     <!-- b12600-apexq -->
-    <g style="fill: #64748b" transform="translate(121.955456 91.127692) scale(0.08 -0.08)">
+    <g style="fill: #64748b" transform="translate(121.955456 73.127692) scale(0.08 -0.08)">
      <use xlink:href="#HelveticaNeue-49"/>
      <use xlink:href="#HelveticaNeue-18" transform="translate(59.296875 0)"/>
      <use xlink:href="#HelveticaNeue-19" transform="translate(114.890625 0)"/>
@@ -1872,7 +1920,7 @@ z
      <use xlink:href="#HelveticaNeue-58" transform="translate(594.671875 0)"/>
     </g>
    </g>
-   <g id="PathCollection_19">
+   <g id="PathCollection_20">
     <defs>
      <path id="m12ee416ecc" d="M 0 4.1833 
 C 1.109424 4.1833 2.173559 3.742521 2.95804 2.95804 
@@ -1890,9 +1938,9 @@ z
      <use xlink:href="#m12ee416ecc" x="192.37767" y="34.349231" style="fill: #0f172a; stroke: #0f172a; stroke-width: 0.6"/>
     </g>
    </g>
-   <g id="text_28">
+   <g id="text_29">
     <!-- n1-mtp2 -->
-    <g style="fill: #64748b" transform="translate(198.37767 28.349231) scale(0.08 -0.08)">
+    <g style="fill: #64748b" transform="translate(198.37767 46.349231) scale(0.08 -0.08)">
      <use xlink:href="#HelveticaNeue-55"/>
      <use xlink:href="#HelveticaNeue-18" transform="translate(55.59375 0)"/>
      <use xlink:href="#HelveticaNeue-14" transform="translate(111.1875 0)"/>
@@ -1903,12 +1951,12 @@ z
     </g>
    </g>
    <g id="legend_1">
-    <g id="PathCollection_20">
+    <g id="PathCollection_21">
      <g>
       <use xlink:href="#m2076924eb1" x="398.08119" y="77.470154" style="fill: #06b6d4; stroke: #0f172a; stroke-width: 0.6"/>
      </g>
     </g>
-    <g id="text_29">
+    <g id="text_30">
      <!-- Inkling 2 Mini · APEX-I-Quality -->
      <g style="fill: #0f172a" transform="translate(415.18119 79.963904) scale(0.095 -0.095)">
       <defs>
@@ -2113,12 +2161,12 @@ z
       <use xlink:href="#HelveticaNeue-60" transform="translate(1289.1875 0)"/>
      </g>
     </g>
-    <g id="PathCollection_21">
+    <g id="PathCollection_22">
      <g>
       <use xlink:href="#mc2c2e8fb48" x="398.08119" y="93.287654" style="fill: #f59e0b; stroke: #0f172a; stroke-width: 0.6"/>
      </g>
     </g>
-    <g id="text_30">
+    <g id="text_31">
      <!-- Muse Glimmer 1.5 30B · Q4_K (INT4 QAT, group 256) -->
      <g style="fill: #0f172a" transform="translate(415.18119 95.781404) scale(0.095 -0.095)">
       <defs>
@@ -2203,13 +2251,6 @@ Q 3488 1555 3488 1331
 Q 3488 947 3261 729 
 Q 3034 512 2630 512 
 L 1107 512 
-z
-" transform="scale(0.015625)"/>
-       <path id="HelveticaNeue-46" d="M 0 -474 
-L 0 -794 
-L 3200 -794 
-L 3200 -474 
-L 0 -474 
 z
 " transform="scale(0.015625)"/>
        <path id="HelveticaNeue-32" d="M 499 4570 
@@ -2319,12 +2360,12 @@ z
       <use xlink:href="#HelveticaNeue-10" transform="translate(2339.9375 0)"/>
      </g>
     </g>
-    <g id="PathCollection_22">
+    <g id="PathCollection_23">
      <g>
       <use xlink:href="#m12ee416ecc" x="398.08119" y="109.105154" style="fill: #0f172a; stroke: #0f172a; stroke-width: 0.6"/>
      </g>
     </g>
-    <g id="text_31">
+    <g id="text_32">
      <!-- NemoChonk-Nano-95B-A7B-Preview · MXFP4 (experts) + Q8_0 -->
      <g style="fill: #0f172a" transform="translate(415.18119 111.598904) scale(0.095 -0.095)">
       <defs>
@@ -2492,12 +2533,12 @@ z
       <use xlink:href="#HelveticaNeue-17" transform="translate(2795.59375 0)"/>
      </g>
     </g>
-    <g id="PathCollection_23">
+    <g id="PathCollection_24">
      <g>
       <use xlink:href="#m4a658e1eff" x="398.08119" y="124.922654" style="fill: #64748b; stroke: #0f172a; stroke-width: 0.6"/>
      </g>
     </g>
-    <g id="text_32">
+    <g id="text_33">
      <!-- Qwen3.8-27B · Q6_K -->
      <g style="fill: #0f172a" transform="translate(415.18119 127.416404) scale(0.095 -0.095)">
       <use xlink:href="#HelveticaNeue-38"/>
@@ -2520,12 +2561,12 @@ z
       <use xlink:href="#HelveticaNeue-32" transform="translate(883.65625 0)"/>
      </g>
     </g>
-    <g id="PathCollection_24">
+    <g id="PathCollection_25">
      <g>
       <use xlink:href="#m703431b8cd" x="398.08119" y="140.740154" style="fill: #0e7490; stroke: #0f172a; stroke-width: 0.6"/>
      </g>
     </g>
-    <g id="text_33">
+    <g id="text_34">
      <!-- Qwen4-35B-A3B · UD-Q6_K_XL -->
      <g style="fill: #0f172a" transform="translate(415.18119 143.233904) scale(0.095 -0.095)">
       <defs>
@@ -2611,12 +2652,12 @@ z
       <use xlink:href="#HelveticaNeue-33" transform="translate(1387.375 0)"/>
      </g>
     </g>
-    <g id="PathCollection_25">
+    <g id="PathCollection_26">
      <g>
       <use xlink:href="#m5066343492" x="398.08119" y="156.557654" style="fill: #b45309; stroke: #0f172a; stroke-width: 0.6"/>
      </g>
     </g>
-    <g id="text_34">
+    <g id="text_35">
      <!-- Swift-Qwen4-35B-A3B · Q6_K_XL -->
      <g style="fill: #0f172a" transform="translate(415.18119 159.051404) scale(0.095 -0.095)">
       <defs>
@@ -2703,12 +2744,12 @@ z
       <use xlink:href="#HelveticaNeue-33" transform="translate(1468.65625 0)"/>
      </g>
     </g>
-    <g id="PathCollection_26">
+    <g id="PathCollection_27">
      <g>
       <use xlink:href="#md72f4b0fc6" x="398.08119" y="172.375154" style="fill: #94a3b8; stroke: #0f172a; stroke-width: 0.6"/>
      </g>
     </g>
-    <g id="text_35">
+    <g id="text_36">
      <!-- gpt-oss-120b · MXFP4 -->
      <g style="fill: #0f172a" transform="translate(415.18119 174.868904) scale(0.095 -0.095)">
       <use xlink:href="#HelveticaNeue-4e"/>
