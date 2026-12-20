@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use these benchmarks, please cite them as below (data is CC BY 4.0)."
+title: "Strix Halo (96GB) Local LLM Benchmarks"
+type: dataset
+authors:
+  - alias: cbonilla20
+version: 0.1.0
+date-released: 2026-12-20
+repository-code: "https://github.com/cbonilla20/strix-halo-llm-bench"
+license: CC-BY-4.0
+keywords:
+  - llm
+  - benchmark
+  - llama.cpp
+  - amd strix halo
+  - ryzen ai max
+  - rocm
+  - vulkan

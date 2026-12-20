@@ -110,6 +110,20 @@ Hands-on impressions that numbers don't capture go in [`notes/real-world-usage.m
 
 ---
 
+## Roadmap
+
+- **Standard benchmark studies** (planned, not started): measurements from established suites such as
+  `lm-evaluation-harness` tasks (MMLU-Pro, GSM8K), code benchmarks (HumanEval+, LiveCodeBench) and
+  agentic coding benchmarks (Aider Polyglot, SWE-bench Verified subsets), so the lab's own quality
+  suite can be read against public numbers. They will arrive as new suites in the same run format,
+  in a MINOR release.
+
+## Versioning
+
+Releases are git tags following [Semantic Versioning](https://semver.org/): MAJOR for breaking changes
+to data formats or file layout, MINOR for new data, suites or charts, PATCH for corrections.
+Details and history in [`CHANGELOG.md`](CHANGELOG.md); cite a specific version via [`CITATION.cff`](CITATION.cff).
+
 ## Contributing
 
 Contributions are welcome: issues about numbers or charts, comparison requests, new charts,

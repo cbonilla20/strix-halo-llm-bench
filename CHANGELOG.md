@@ -1,0 +1,47 @@
+# Changelog
+
+All notable changes to this repository are documented here.
+The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the repository
+uses [Semantic Versioning](https://semver.org/) as defined in [Versioning](#versioning) below.
+
+## [Unreleased]
+
+## [0.1.0] - 2026-12-20
+
+### Added
+- Lab dataset: 192 runs (2026-11-21 to 2026-12-19) on a GMKtec EVO-X2 (Ryzen AI Max+ 395, 96 GB),
+  schema `ailab.run/v1`: llama-bench, server speed and depth, quality, behaviour suite, perplexity
+  and test-backend-ops suites.
+- `scripts/import_ailab.py`: gated import from the lab pipeline (prep check, leak scan, schema check).
+- `scripts/plot.py`: comparison charts (decode vs. depth, ROCm vs. Vulkan, speculative decoding,
+  quality vs. speed, build progression) and the README overview table.
+- Community benchmarks: `community/` submission format, `scripts/check_submission.py`, CI check,
+  contributing guide, issue and PR templates.
+- GitHub Sponsors funding link and `CITATION.cff`.
+- Dual license: MIT for code, CC BY 4.0 for data and documentation.
+
+---
+
+## Versioning
+
+The public interface of this repository is its **data formats and file layout**, plus the command-line
+options of the scripts. Versions are git tags `vMAJOR.MINOR.PATCH`.
+
+| Bump | When | Examples |
+| :--- | :--- | :--- |
+| **MAJOR** | Something that worked for a consumer of the data or a contributor stops working | new run schema (`ailab.run/v2`), files in `data/` renamed or removed, a community submission format that rejects existing submissions, a script option removed |
+| **MINOR** | New data or capabilities, backward compatible | a data import with new runs or models, a new suite or metric (e.g. standard benchmark studies), new charts, new optional fields in `system.toml`, new script options |
+| **PATCH** | Corrections that add nothing new | fixed setup mapping or labels, chart and doc fixes, re-import that only corrects existing runs |
+
+While the version is `0.x`, MINOR releases may still include breaking changes; they are called out
+under a **Changed** or **Removed** heading. Community submissions merged between releases go in the
+next MINOR release.
+
+### Releasing
+
+1. Move the entries under `[Unreleased]` into a new `## [x.y.z] - YYYY-MM-DD` section.
+2. Update `version` and `date-released` in `CITATION.cff`.
+3. Commit, then `git tag -a vx.y.z -m "vx.y.z"` and `git push --follow-tags`.
+
+[Unreleased]: https://github.com/cbonilla20/strix-halo-llm-bench/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/cbonilla20/strix-halo-llm-bench/releases/tag/v0.1.0
