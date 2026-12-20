@@ -65,6 +65,21 @@ Check the files yourself before pushing anyway.
 
 The same check runs in CI. Failed runs and OOMs are welcome too: put what happened in `notes.md`.
 
+## For maintainers
+
+Lab data flows one way, from the private lab pipeline into `data/`:
+
+```bash
+python3 publish-prep/prep.py all              # in the lab repo: rebuild and check the export
+python3 scripts/import_ailab.py --dry-run     # here: checks + diff only
+python3 scripts/import_ailab.py               # mirror into data/
+uv run scripts/plot.py                        # redraw plots/ and the generated README sections
+```
+
+`import_ailab.py` finds the export via `--source DIR`, `$AILAB_OUT`, or `../ai-lab/publish-prep/out`.
+`data/`, `plots/` and the README sections between `<!-- …:START -->` / `<!-- …:END -->` markers are
+generated: change the data or the scripts, not the output. Releases follow [`CHANGELOG.md`](CHANGELOG.md#releasing).
+
 ## License
 
 Code contributions are under the [MIT License](LICENSE); data and docs under [CC BY 4.0](LICENSE-DATA.md).

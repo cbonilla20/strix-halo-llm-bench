@@ -6,6 +6,13 @@ uses [Semantic Versioning](https://semver.org/) as defined in [Versioning](#vers
 
 ## [Unreleased]
 
+### Changed
+- Charts are drawn at README column width, in light and dark variants with transparent backgrounds,
+  and the README picks one per GitHub theme. Each chart has a short caption.
+- README: "Updating the Data" replaced by "Using the Data" (files, a pandas example, redrawing charts);
+  the import workflow moved to CONTRIBUTING.md under "For maintainers".
+- Overview table: model and quant in one column, shorter quant and backend names.
+
 ## [0.1.0] - 2026-12-20
 
 ### Added

@@ -35,37 +35,74 @@ One row per model · quant · backend. Each cell is the **most recent** `ok` run
 so cells in one row can come from different setups (build, flags). Every run, setup and metric is in [`data/`](data/).
 
 <!-- OVERVIEW:START -->
-| Model | Quant | Backend | `tg128` | `tg128` @ 16K | `pp512` | Server decode | Decode @ ~32K | Quality | Perplexity |
-| :--- | :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Inkling 2 Mini | APEX-I-Compact | ROCm | — | — | — | 27.5 | — | — | — |
-| Inkling 2 Mini | APEX-I-Quality | ROCm | 36.9 | 27.4 | 678.6 | 33.1 | 20.6 | 48/56 | 4.539 |
-| Inkling 2 Mini | APEX-I-Quality | Vulkan (RADV) | 20.8 | 18.0 | — | 20.2 | — | — | — |
-| Inkling 2 Mini | IQ4_NL | ROCm | — | — | — | 24.7 | — | — | — |
-| Inkling 2 Mini | Q8_0 | ROCm | — | — | — | 21.2 | — | — | — |
-| Inkling 2 Mini | UD-Q4_K_XL | ROCm | — | — | — | 20.4 | — | — | — |
-| Inkling 2 Mini | UD-Q8_K_XL | ROCm | — | — | — | 14.4 | — | — | — |
-| Muse Glimmer 1.5 30B | Q4_K (INT4 QAT, group 256) | ROCm | — | — | — | 44.2 | — | 48/56 | — |
-| Qwen3.8-27B | Q6_K | ROCm | 9.1 | — | — | 16.8 | 14.8 | 48/56 | — |
-| Qwen4-35B-A3B | UD-Q6_K_XL | ROCm | 40.7 | 36.4 | 1,014.6 | 59.5 | 46.5 | 48/56 | — |
-| Swift-Qwen4-35B-A3B | Q6_K_XL | ROCm | — | — | — | 65.7 | — | 48/56 | — |
+| Model · Quant | Backend | `tg128` | `tg128` @ 16K | `pp512` | Server decode | Decode @ ~32K | Quality | PPL |
+| :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Inkling 2 Mini · APEX-I-Compact | ROCm | — | — | — | 27.5 | — | — | — |
+| Inkling 2 Mini · APEX-I-Quality | ROCm | 36.9 | 27.4 | 678.6 | 33.1 | 20.6 | 48/56 | 4.539 |
+| Inkling 2 Mini · APEX-I-Quality | Vulkan | 20.8 | 18.0 | — | 20.2 | — | — | — |
+| Inkling 2 Mini · IQ4_NL | ROCm | — | — | — | 24.7 | — | — | — |
+| Inkling 2 Mini · Q8_0 | ROCm | — | — | — | 21.2 | — | — | — |
+| Inkling 2 Mini · UD-Q4_K_XL | ROCm | — | — | — | 20.4 | — | — | — |
+| Inkling 2 Mini · UD-Q8_K_XL | ROCm | — | — | — | 14.4 | — | — | — |
+| Muse Glimmer 1.5 30B · Q4_K | ROCm | — | — | — | 44.2 | — | 48/56 | — |
+| Qwen3.8-27B · Q6_K | ROCm | 9.1 | — | — | 16.8 | 14.8 | 48/56 | — |
+| Qwen4-35B-A3B · UD-Q6_K_XL | ROCm | 40.7 | 36.4 | 1,014.6 | 59.5 | 46.5 | 48/56 | — |
+| Swift-Qwen4-35B-A3B · Q6_K_XL | ROCm | — | — | — | 65.7 | — | 48/56 | — |
 <!-- OVERVIEW:END -->
 
-- `tg128` / `pp512`: `llama-bench` tokens/s (mean ± stddev), at depth 0 unless noted.
+- `tg128` / `pp512`: `llama-bench` tokens/s, at depth 0 unless noted (stddev and every repetition are in `data/`).
 - **Server decode**: median decode speed through `llama-server` over code, prose and reasoning prompts after a ~10K prefill; includes speculative decoding when the setup uses it.
 - **Decode @ ~32K**: server decode with a ~32K-token prompt.
-- **Quality**: items passed out of 56. **Perplexity** is only comparable within the same model and window.
+- **Quality**: items passed out of 56. **PPL** (perplexity) is only comparable within the same model and window.
 
 ## Comparisons
 
-![Decode speed vs. context depth](plots/tg-vs-depth.svg)
+<!-- CHARTS:START -->
+### Decode speed vs. context depth
 
-![ROCm vs. Vulkan](plots/rocm-vs-vulkan.svg)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="plots/tg-vs-depth-dark.svg">
+  <img alt="Decode speed vs. context depth" src="plots/tg-vs-depth.svg">
+</picture>
 
-![Speculative decoding](plots/spec-decoding.svg)
+`llama-bench` `tg128` as the context fills up, one line per llama.cpp build. Dashed lines are Vulkan. This is the curve a coding agent lives on: sessions quickly reach 16–32K tokens.
 
-![Quality vs. speed](plots/quality-vs-speed.svg)
+### ROCm vs. Vulkan
 
-![llama.cpp build progression](plots/build-progression.svg)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="plots/rocm-vs-vulkan-dark.svg">
+  <img alt="ROCm vs. Vulkan" src="plots/rocm-vs-vulkan.svg">
+</picture>
+
+Same model, llama.cpp branch and KV cache type; only the GPU backend changes.
+
+### Speculative decoding
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="plots/spec-decoding-dark.svg">
+  <img alt="Speculative decoding" src="plots/spec-decoding.svg">
+</picture>
+
+Median decode through `llama-server` without a draft vs. each draft method. The second number on a bar is the draft acceptance rate.
+
+### Quality vs. speed
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="plots/quality-vs-speed-dark.svg">
+  <img alt="Quality vs. speed" src="plots/quality-vs-speed.svg">
+</picture>
+
+Each point is one run of the 56-item quality suite: items passed vs. decode speed measured in the same run.
+
+### llama.cpp build progression
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="plots/build-progression-dark.svg">
+  <img alt="llama.cpp build progression" src="plots/build-progression.svg">
+</picture>
+
+The same model across llama.cpp builds and PR branches on ROCm, in the order they were tested (`MM-DD`). Gaps mean a build was not measured for that test.
+<!-- CHARTS:END -->
 
 ## Community Benchmarks
 
@@ -88,25 +125,27 @@ different machines and setups, so they are kept apart from the lab data above.
 
 ---
 
-## Updating the Data
+## Using the Data
 
-Data is produced in the (private) lab repo and flows here in one direction:
+All numbers are plain files, free to reuse under [CC BY 4.0](LICENSE-DATA.md):
 
-```bash
-# in the lab repo: rebuild and check the export
-python3 publish-prep/prep.py all
+- [`data/metrics.csv`](data/metrics.csv): one row per measured value, the easiest entry point for your own analysis.
+- [`data/runs.csv`](data/runs.csv): one row per run, with model, quant, build, backend and status.
+- [`data/runs/`](data/runs/): the full record of each run, including per-item detail and notes. Format in [`data/README.md`](data/README.md).
+- [`data/setups.json`](data/setups.json): the exact model file, llama.cpp build and server flags behind each run.
 
-# here: check and mirror into data/, then redraw
-python3 scripts/import_ailab.py --dry-run     # checks + diff only
-python3 scripts/import_ailab.py               # import into data/
-uv run scripts/plot.py                        # plots/*.svg + the overview table above
+```python
+import pandas as pd
+
+m = pd.read_csv("data/metrics.csv").merge(pd.read_csv("data/runs.csv")[["run_id", "status", "model", "quant", "backend"]], on="run_id")
+m[(m.status == "ok") & (m.metric == "decode_tps") & (m.test == "tg128")].pivot_table(
+    index=["model", "quant", "backend"], columns="depth", values="value", aggfunc="max")
 ```
 
-`import_ailab.py` finds the export via `--source DIR`, `$AILAB_OUT`, or `../ai-lab/publish-prep/out`.
-`import_ailab.py` needs only Python 3.10+; `plot.py` declares its one dependency (matplotlib) inline, so `uv run` handles it.
-
-`data/`, `plots/` and the overview table between the `<!-- OVERVIEW -->` markers are generated: change the data or the scripts, not the output.
-Hands-on impressions that numbers don't capture go in [`notes/real-world-usage.md`](notes/real-world-usage.md).
+To redraw the charts and tables above after changing the data or [`scripts/plot.py`](scripts/plot.py),
+run `uv run scripts/plot.py` (matplotlib is declared inside the script). The data itself comes from the
+maintainer's lab pipeline described under [Methodology](#methodology); hands-on impressions that numbers
+don't capture live in [`notes/real-world-usage.md`](notes/real-world-usage.md).
 
 ---
 
