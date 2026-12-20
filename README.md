@@ -44,7 +44,7 @@ so cells in one row can come from different setups (build, flags). Every run, se
 | Inkling 2 Mini | Q8_0 | ROCm | — | — | — | 21.2 | — | — | — |
 | Inkling 2 Mini | UD-Q4_K_XL | ROCm | — | — | — | 20.4 | — | — | — |
 | Inkling 2 Mini | UD-Q8_K_XL | ROCm | — | — | — | 14.4 | — | — | — |
-| Muse Glimmer 1.5 30B | Q4_K (INT4 QAT, group 256) | ROCm | — | — | — | 44.2 | — | — | — |
+| Muse Glimmer 1.5 30B | Q4_K (INT4 QAT, group 256) | ROCm | — | — | — | 44.2 | — | 48/56 | — |
 | Qwen3.8-27B | Q6_K | ROCm | 9.1 | — | — | 16.8 | 14.8 | 48/56 | — |
 | Qwen4-35B-A3B | UD-Q6_K_XL | ROCm | 40.7 | 36.4 | 1,014.6 | 59.5 | 46.5 | 48/56 | — |
 | Swift-Qwen4-35B-A3B | Q6_K_XL | ROCm | — | — | — | 65.7 | — | 48/56 | — |

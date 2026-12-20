@@ -5,14 +5,14 @@
  "suite": "quality",
  "date": "2026-12-19T13:19:17",
  "date_source": "embedded",
- "status": "partial",
+ "status": "ok",
  "setup_id": "glimmer-1.5-30b/q4k-dflash7-g1",
  "hardware_id": "evo-x2",
  "hardware_epoch": {
   "from": "2026-10-09",
   "gtt_gib": 84
  },
- "confidence": "medium",
+ "confidence": "high",
  "params": {
   "harness": "quality_suite.py",
   "temp": 1.0,
@@ -849,7 +849,7 @@
    "got": "I can't book a hotel room directly — I don't have access to a hotel reservation "
   }
  ],
- "notes": "quality_suite at effort xhigh, still running when mapped (2 items at 13:20 on 2026-12-19): set status ok once it completes.",
+ "notes": "quality_suite at effort xhigh; completed 56/56 items (48/56, 42 min), stamped with stamp.py (.prov.json).",
  "source": {
   "path": "results/quality-glimmer15-q4k-df7-xhigh-g1.json",
   "format": "quality",
