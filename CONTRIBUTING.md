@@ -1,0 +1,71 @@
+# Contributing
+
+Thanks for helping. Useful contributions, from quickest to most involved:
+
+- **Issues**: wrong numbers, unclear charts, a comparison you'd like to see.
+- **Code and docs**: fixes and new charts in [`scripts/plot.py`](scripts/plot.py) (one function per chart). Keep the tooling small: standard library, plus matplotlib for plots.
+- **Benchmarks from your own Strix Halo**: see below. These go in [`community/`](community/).
+
+The lab data in `data/` is imported from the maintainer's lab pipeline and is not edited by hand,
+so please don't open PRs that change it. Open an issue instead.
+
+## Submitting a benchmark
+
+### 1. Run llama-bench
+
+Use a recent [llama.cpp](https://github.com/ggml-org/llama.cpp) build, Vulkan or ROCm (HIP). This is the
+standard sweep, matching the lab runs: prompt processing and generation at 0 / 8K / 16K / 32K context.
+
+```bash
+llama-bench -m /path/to/model.gguf \
+  -ngl 99 -fa 1 -mmp 0 \
+  -p 512 -n 128 -d 0,8192,16384,32768 -r 3 \
+  -o json > llama-bench.json
+```
+
+Add `-ctk q8_0 -ctv q8_0` if you want quantized KV cache. Any other flags are fine too: llama-bench
+records them in the JSON. Just say why in `notes.md`.
+
+### 2. Describe the machine
+
+Create `system.toml`:
+
+```toml
+machine = "Framework Desktop"            # brand / model
+apu = "Ryzen AI Max+ 395"
+ram_gb = 128
+gtt_gib = 110                            # optional: GTT available to the iGPU
+bios_uma = "512 MB"                      # optional: dedicated VRAM set in BIOS
+kernel_params = "amdgpu.gttsize=..."     # optional
+os = "Fedora 43"
+kernel = "6.17.1"
+backend = "vulkan"                       # vulkan | rocm
+backend_version = "Mesa 25.2.4"          # or "ROCm 7.0.2"
+power_profile = "performance"            # optional
+```
+
+### 3. Add the folder and check it
+
+```text
+community/<your-github-user>/<YYYY-MM-DD>_<short-label>/
+  llama-bench.json
+  system.toml
+  notes.md          # optional: what it feels like in a coding agent, anything unusual
+```
+
+```bash
+python3 scripts/check_submission.py community/<you>/<folder> --fix
+```
+
+`--fix` reduces `model_filename` to the bare file name: llama-bench records the full path, which
+usually contains your home directory. The checker also looks for IP addresses, emails and tokens.
+Check the files yourself before pushing anyway.
+
+### 4. Open a pull request
+
+The same check runs in CI. Failed runs and OOMs are welcome too: put what happened in `notes.md`.
+
+## License
+
+Code contributions are under the [MIT License](LICENSE); data and docs under [CC BY 4.0](LICENSE-DATA.md).
+By opening a PR you agree to license your contribution that way.

@@ -1,0 +1,15 @@
+name: Data or chart issue
+description: A number looks wrong, a chart is misleading, or a setup is mislabeled
+labels: [data]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What looks wrong
+      description: Link the chart, table row or run file (data/runs/... or community/...).
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected, and why

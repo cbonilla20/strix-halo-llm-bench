@@ -1,7 +1,7 @@
 # Data & Documentation License: CC BY 4.0
 
 Unless otherwise noted, the benchmark data, results, and documentation in this
-repository (`data/`, `plots/`, `hardware/`, `notes/`, and `README.md`) are licensed under the
+repository (`data/`, `community/`, `plots/`, `hardware/`, `notes/`, and `README.md`) are licensed under the
 **Creative Commons Attribution 4.0 International License (CC BY 4.0)**.
 
 - Human-readable summary: <https://creativecommons.org/licenses/by/4.0/>

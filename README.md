@@ -67,6 +67,15 @@ so cells in one row can come from different setups (build, flags). Every run, se
 
 ![llama.cpp build progression](plots/build-progression.svg)
 
+## Community Benchmarks
+
+Results from other Strix Halo machines, submitted through [`community/`](community/). They come from
+different machines and setups, so they are kept apart from the lab data above.
+
+<!-- COMMUNITY:START -->
+*No community submissions yet. Have a Strix Halo? See [`CONTRIBUTING.md`](CONTRIBUTING.md) and be the first.*
+<!-- COMMUNITY:END -->
+
 ---
 
 ## Methodology
@@ -103,8 +112,15 @@ Hands-on impressions that numbers don't capture go in [`notes/real-world-usage.m
 
 ## Contributing
 
-Corrections, questions and comparisons with other Strix Halo machines are welcome as issues.
-Benchmarks here all come from one lab through the pipeline above, so the data itself is not open for PRs.
+Contributions are welcome: issues about numbers or charts, comparison requests, new charts,
+and **benchmarks from your own Strix Halo** (64 / 96 / 128 GB, any kernel, ROCm or Vulkan).
+One `llama-bench` command plus a short `system.toml`; see [`CONTRIBUTING.md`](CONTRIBUTING.md).
+
+## Sponsoring
+
+Benchmarks take machine time, power and a lot of rebuilding llama.cpp branches. If this data saved you
+a purchase decision or a weekend of tuning, you can support it through
+[GitHub Sponsors](https://github.com/sponsors/cbonilla20). Thank you!
 
 ---
 
@@ -113,6 +129,6 @@ Benchmarks here all come from one lab through the pipeline above, so the data it
 This repository uses a dual license:
 
 - **Code & scripts** (`scripts/`): licensed under the [MIT License](LICENSE).
-- **Benchmark data, results, and documentation** (`data/`, `plots/`, `hardware/`, `notes/`, `README.md`): licensed under [Creative Commons Attribution 4.0 International (CC BY 4.0)](LICENSE-DATA.md).
+- **Benchmark data, results, and documentation** (`data/`, `community/`, `plots/`, `hardware/`, `notes/`, `README.md`): licensed under [Creative Commons Attribution 4.0 International (CC BY 4.0)](LICENSE-DATA.md).
 
 You are free to share, graph, and reference these benchmarks in articles, videos, or comparisons. Just include a link back to this repository.

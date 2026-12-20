@@ -1,0 +1,15 @@
+name: Comparison request
+description: A model, backend, flag or chart you'd like to see
+labels: [request]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What to compare
+      description: e.g. "Qwen4-35B-A3B Q4_K_M on Vulkan vs. ROCm at 32K".
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why it matters for you

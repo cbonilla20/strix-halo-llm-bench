@@ -1,0 +1,27 @@
+name: Check community submissions
+
+on:
+  pull_request:
+    paths: ["community/**", "scripts/check_submission.py", "scripts/import_ailab.py"]
+  push:
+    branches: [main]
+    paths: ["community/**"]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      # Plain git instead of actions/checkout: this is a SHA-256 repository, and `git clone`
+      # detects the object format from the server.
+      - name: Checkout
+        run: |
+          git clone --no-checkout --filter=blob:none "https://github.com/${{ github.repository }}.git" .
+          git fetch --depth 1 origin "${{ github.ref }}"
+          git checkout --detach FETCH_HEAD
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python3 scripts/check_submission.py

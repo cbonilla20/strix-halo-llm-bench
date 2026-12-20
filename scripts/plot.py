@@ -1,5 +1,5 @@
 # /// script
-# requires-python = ">=3.10"
+# requires-python = ">=3.11"
 # dependencies = ["matplotlib>=3.8"]
 # ///
 """Comparison charts and the README overview table, from data/ (ailab.run/v1).
@@ -16,6 +16,7 @@ import json
 import logging
 import re
 import sys
+import tomllib
 from collections import defaultdict
 from pathlib import Path
 
@@ -25,7 +26,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
-DATA, PLOTS, README = ROOT / "data", ROOT / "plots", ROOT / "README.md"
+DATA, PLOTS, README, COMMUNITY = ROOT / "data", ROOT / "plots", ROOT / "README.md", ROOT / "community"
 
 # Zarb palette: Deep Synth Slate, Clean Studio White, Electric Cyan, Warm Amber, Muted Slate (+ tints)
 INK, PAPER, MUTED = "#0F172A", "#F8FAFC", "#64748B"
@@ -251,6 +252,63 @@ def builds(runs, setups):
     return save(fig, "build-progression")
 
 
+# ----------------------------------------------------------------------------- community
+
+def load_community() -> list[dict]:
+    """community/<user>/<date>_<label>/{llama-bench.json, system.toml}, already validated by check_submission.py."""
+    subs = []
+    for d in sorted(p for p in COMMUNITY.glob("*/*") if p.is_dir()):
+        try:
+            rows = json.loads((d / "llama-bench.json").read_text())
+            system = tomllib.loads((d / "system.toml").read_text())
+        except (OSError, ValueError) as exc:
+            print(f"warning: skipping {d.relative_to(ROOT)}: {exc}", file=sys.stderr)
+            continue
+        cells = {}
+        for r in rows:
+            test = f"pp{r['n_prompt']}" if r["n_prompt"] and not r["n_gen"] else f"tg{r['n_gen']}"
+            cells[(test, r.get("n_depth") or 0)] = r["avg_ts"]
+        subs.append({"user": d.parent.name, "date": d.name[:10], "path": d.relative_to(ROOT).as_posix(),
+                     "system": system, "row": rows[0], "cells": cells})
+    return subs
+
+
+def community_chart(subs) -> str | None:
+    pts = [s for s in subs if sum(t == "tg128" for t, _ in s["cells"]) >= 2]
+    if not pts:
+        return None
+    fig, ax = plt.subplots(figsize=(8, 4.4))
+    for s in pts:
+        xs = sorted(d for t, d in s["cells"] if t == "tg128")
+        sy = s["system"]
+        ax.plot([x / 1024 for x in xs], [s["cells"][("tg128", x)] for x in xs], marker="o", lw=2,
+                ls="--" if sy["backend"] == "vulkan" else "-",
+                label=f"{s['user']} · {s['row']['model_type']} · {sy['backend']} · {sy['ram_gb']} GB")
+    ax.set(xlabel="context depth (K tokens)", ylabel="tg128 (tok/s)", ylim=(0, None),
+           title="Community: decode speed vs. context depth (llama-bench)")
+    ax.legend(fontsize=7, loc="center left", bbox_to_anchor=(1.02, 0.5))
+    return save(fig, "community")
+
+
+def community_section(subs) -> str:
+    chart = community_chart(subs)
+    if not chart:
+        (PLOTS / "community.svg").unlink(missing_ok=True)
+    if not subs:
+        return ("*No community submissions yet. Have a Strix Halo? "
+                "See [`CONTRIBUTING.md`](CONTRIBUTING.md) and be the first.*")
+    lines = ([f"![Community submissions](plots/{chart}.svg)", ""] if chart else []) + [
+        "| Contributor | Machine | RAM | Backend | Model | KV | `pp512` | `tg128` | `tg128` @ 16K | `tg128` @ 32K | Date |",
+        "| :--- | :--- | ---: | :--- | :--- | :--- | ---: | ---: | ---: | ---: | :--- |"]
+    for s in sorted(subs, key=lambda s: (s["row"]["model_type"], s["user"], s["date"])):
+        sy, r, c = s["system"], s["row"], s["cells"]
+        v = lambda k: f"{c[k]:,.1f}" if k in c else "—"
+        lines.append(f"| [{s['user']}]({s['path']}) | {sy['machine']} | {sy['ram_gb']} GB | "
+                     f"{sy['backend']} ({sy['backend_version']}) | {r['model_type']} | {r.get('type_k', '')} | "
+                     f"{v(('pp512', 0))} | {v(('tg128', 0))} | {v(('tg128', 16384))} | {v(('tg128', 32768))} | {s['date']} |")
+    return "\n".join(lines)
+
+
 # ----------------------------------------------------------------------------- README table
 
 def overview(runs, setups) -> str:
@@ -282,20 +340,21 @@ def overview(runs, setups) -> str:
     return "\n".join(lines)
 
 
-def write_readme(table: str) -> None:
-    start, end = "<!-- OVERVIEW:START -->", "<!-- OVERVIEW:END -->"
-    text = README.read_text()
+def write_section(text: str, name: str, body: str) -> str:
+    start, end = f"<!-- {name}:START -->", f"<!-- {name}:END -->"
     if start not in text or end not in text:
         sys.exit(f"error: README.md is missing {start} / {end}")
     head, rest = text.split(start, 1)
-    README.write_text(f"{head}{start}\n{table}\n{end}{rest.split(end, 1)[1]}")
+    return f"{head}{start}\n{body}\n{end}{rest.split(end, 1)[1]}"
 
 
 def main() -> None:
     runs, setups = load()
     made = [n for n in (f(runs, setups) for f in (tg_depth, backends, spec_decoding, quality_speed, builds)) if n]
-    write_readme(overview(runs, setups))
-    print(f"wrote plots/{{{','.join(made)}}}.svg and the README overview table")
+    subs = load_community()
+    text = write_section(README.read_text(), "OVERVIEW", overview(runs, setups))
+    README.write_text(write_section(text, "COMMUNITY", community_section(subs)))
+    print(f"wrote plots/{{{','.join(made)}}}.svg, README overview and community ({len(subs)} submissions)")
 
 
 if __name__ == "__main__":
