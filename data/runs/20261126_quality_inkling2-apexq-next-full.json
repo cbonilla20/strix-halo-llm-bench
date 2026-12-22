@@ -18,49 +18,66 @@
   "temp": 1.0,
   "reasoning_effort": "high",
   "served_model": null,
-  "endpoint": "http://lab:8999"
+  "endpoint": "http://lab:8999",
+  "suite_version": 1,
+  "max_tokens": null,
+  "caps": {
+   "math": 6000,
+   "logic": 5000,
+   "code": 6000,
+   "ifeval": 4000,
+   "longctx": 4000,
+   "tools": 3000
+  }
  },
  "metrics": [
   {
    "name": "score",
    "value": 48,
-   "n": 56
+   "n": 56,
+   "suite_version": 1
   },
   {
    "name": "score",
    "value": 12,
    "n": 15,
-   "variant": "math"
+   "variant": "math",
+   "suite_version": 1
   },
   {
    "name": "score",
    "value": 9,
    "n": 10,
-   "variant": "logic"
+   "variant": "logic",
+   "suite_version": 1
   },
   {
    "name": "score",
    "value": 8,
    "n": 10,
-   "variant": "code"
+   "variant": "code",
+   "suite_version": 1
   },
   {
    "name": "score",
    "value": 11,
    "n": 12,
-   "variant": "ifeval"
+   "variant": "ifeval",
+   "suite_version": 1
   },
   {
    "name": "score",
    "value": 2,
    "n": 3,
-   "variant": "longctx"
+   "variant": "longctx",
+   "suite_version": 1
   },
   {
    "name": "score",
    "value": 6,
    "n": 6,
-   "variant": "tools"
+   "variant": "tools",
+   "suite_version": 1
   },
   {
    "name": "truncated_items",

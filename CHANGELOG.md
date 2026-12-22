@@ -7,6 +7,11 @@ uses [Semantic Versioning](https://semver.org/) as defined in [Versioning](#vers
 ## [Unreleased]
 
 ### Added
+- Quality suite v2 (lab data 2026-12-21/22): the 56 items rerun on the seven README models with one 32K-token limit
+  per item instead of v1's 3–6K, same setups, builds and sampling. v1 runs are unchanged and now carry
+  `suite_version: 1` and their limits (`caps`). New v2 metrics: score by token budget and by minutes, tokens per
+  correct answer, items cut off while thinking (`data/README.md`).
+- Chart "Quality vs. output budget" and a "Quality v2" column next to v1 in the overview table.
 - Lab data 2026-12-20: 28 runs added: Inkling 2 Mini (depth 2, llama-bench 1, perplexity 1, speed 2), Muse Glimmer 1.5 30B (depth 1, llama-bench 2, perplexity 1), NemoChonk-Nano-95B-A7B-Preview (depth 1, llama-bench 1, perplexity 1, quality 1, speed 4), Qwen4-35B-A3B (llama-bench 1, perplexity 1), gpt-oss-120b (depth 1, llama-bench 1, perplexity 1, quality 1, speed 4).
 - Lab data 2026-12-20: 1 run added: Inkling 2 Mini (quality 1).
 - `CODE_OF_CONDUCT.md` (Contributor Covenant 2.0) and `SECURITY.md` (private reporting, what the tooling does).
@@ -16,6 +21,7 @@ uses [Semantic Versioning](https://semver.org/) as defined in [Versioning](#vers
 - `assets/social-preview.png` (and its HTML source): the repository's social preview card.
 
 ### Changed
+- README: key takeaways, the quality suite section and the "Quality vs. speed" caption (v1 only) updated for v2.
 - README: a "Key Takeaways" section, a description of the 56-item quality suite, and an overview legend
   that explains every column.
 - Overview table: "Server decode" is now without speculative decoding, and a new "+ spec. decoding" column shows

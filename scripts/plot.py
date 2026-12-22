@@ -271,13 +271,13 @@ def _days(iso: str) -> float:
 
 
 def quality_speed(runs, setups):
-    """Quality score vs. decode speed, both measured in the same quality-suite run."""
+    """Quality score vs. decode speed, both measured in the same quality-suite run (suite v1: many setups)."""
     pts = []
     for r in runs:
         if r["suite"] != "quality":
             continue
         ms = {m["name"]: m for m in r["metrics"] if not m.get("variant")}
-        if "score" in ms and "decode_tps_median" in ms:
+        if "score" in ms and "decode_tps_median" in ms and ms["score"].get("suite_version", 1) == 1:
             pts.append((ms["decode_tps_median"]["value"], ms["score"]["value"], ms["score"].get("n"), meta(r, setups)))
     if not pts:
         return None
@@ -295,6 +295,46 @@ def quality_speed(runs, setups):
     ax.margins(x=0.12, y=0.15)
     legend_right(ax)
     return save(fig, "quality-vs-speed")
+
+
+def quality_budget(runs, setups):
+    """Suite v2: items passed if the answer had to fit in N tokens (left) or N minutes on this machine (right).
+
+    Exact, not re-run: generation is left to right, so an item passes at budget B iff it passed in B or fewer.
+    One line per model (its latest v2 run).
+    """
+    best = {}
+    for r in runs:
+        if r["suite"] != "quality" or not any(m["name"] == "score" and not m.get("variant")
+                                              and m.get("suite_version") == 2 for m in r["metrics"]):
+            continue
+        mt = meta(r, setups)
+        if mt["model"] not in best or (r["date"], r["run_id"]) >= (best[mt["model"]][0]["date"], best[mt["model"]][0]["run_id"]):
+            best[mt["model"]] = (r, mt)
+    if not best:
+        return None
+    fig, (a1, a2) = plt.subplots(1, 2, figsize=(W, 3.9), sharey=True)
+    fig.subplots_adjust(wspace=0.08)
+    markers = "osD^vPX*"
+    n = 56
+    for i, (model, (r, mt)) in enumerate(sorted(best.items(), key=lambda kv: kv[0].lower())):
+        at = sorted((m["budget_tokens"], m["value"]) for m in r["metrics"] if m.get("variant") == "at_tokens")
+        wm = sorted((m["within_min"], m["value"]) for m in r["metrics"] if m.get("variant") == "within_min")
+        n = next((m.get("n") for m in r["metrics"] if m["name"] == "score" and not m.get("variant")), n)
+        style = dict(color=SERIES[i % len(SERIES)], marker=markers[i % len(markers)], markersize=5, lw=1.8)
+        a1.plot([t / 1024 for t, _ in at], [v for _, v in at], label=model, **style)
+        a2.plot([t for t, _ in wm], [v for _, v in wm], **style)
+    a1.axvspan(3, 6, color=MUTED, alpha=0.12, lw=0)
+    a1.text(4.25, 0.03, "v1 limits", transform=a1.get_xaxis_transform(), ha="center", fontsize=8.5, color=MUTED)
+    a1.set_xscale("log", base=2)
+    a1.set_xticks([2, 4, 8, 16, 32], ["2K", "4K", "8K", "16K", "32K"])
+    a1.set(xlabel="output budget per item (tokens, thinking included)", ylabel=f"items passed (of {n:g})")
+    a2.set_xscale("log")
+    a2.set_xticks([0.5, 1, 2, 5, 10, 20, 40], ["0.5", "1", "2", "5", "10", "20", "40"])
+    a2.set(xlabel="time budget per item (minutes, this machine)")
+    a1.set_ylim(min(30, a1.get_ylim()[0]), n + 1)
+    fig.legend(loc="upper center", bbox_to_anchor=(0.5, 1.1), ncol=4, handlelength=1.6, columnspacing=1.2)
+    return save(fig, "quality-vs-budget")
 
 
 def builds(runs, setups):
@@ -345,8 +385,14 @@ CHARTS = [  # (function, title, caption)
      "for one main quant per model. Labels give the speedup over no draft, the draft length (`n`) and the "
      "acceptance rate. The no-draft bar uses the same llama.cpp build as the drafts when it was measured, "
      "otherwise the closest run in time; every configuration is in `data/`."),
+    (quality_budget, "Quality vs. output budget",
+     "Quality suite v2 (32K-token limit per item): how many of the 56 items each model would pass if its answer, "
+     "thinking included, had to fit in N tokens (left) or N minutes on this machine (right). Computed exactly from "
+     "the same run. A curve that rises late means a model that is right but verbose; the shaded band is where "
+     "suite v1 cut answers off."),
     (quality_speed, "Quality vs. speed",
-     "Each point is one run of the 56-item quality suite: items passed vs. decode speed measured in the same run."),
+     "Each point is one run of quality suite v1 (3–6K-token limits per item): items passed vs. decode speed "
+     "measured in the same run. Most v1 misses were answers cut off by those limits; see the chart above."),
     (builds, "llama.cpp build progression",
      "The same model across llama.cpp builds and PR branches on ROCm, in the order they were tested (`MM-DD`). "
      "Gaps mean a build was not measured for that test."),
@@ -434,7 +480,8 @@ def overview(runs, setups) -> str:
         ("Server decode", "speed", server, "none", "latest", False),
         ("+ spec. decoding", "speed", server, "draft", "max", False),
         ("Decode @ ~32K", "depth", lambda m: m["name"] == "decode_tps" and bucket(m.get("depth")) == 32, None, "latest", True),
-        ("Quality", "quality", lambda m: m["name"] == "score" and not m.get("variant"), None, "latest", False),
+        ("Quality v2", "quality", lambda m: m["name"] == "score" and not m.get("variant") and m.get("suite_version") == 2, None, "latest", False),
+        ("v1", "quality", lambda m: m["name"] == "score" and not m.get("variant") and m.get("suite_version", 1) == 1, None, "latest", False),
         ("PPL", "perplexity", lambda m: m["name"] == "perplexity", None, "latest", False),
     ]
     short = lambda q: re.sub(r"\s*\(.*\)$", "", q)

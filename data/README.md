@@ -38,7 +38,8 @@ Do not edit by hand; the next import overwrites it. Licensed under [CC BY 4.0](.
 
 Metric dimensions: `n` (denominator for counts and scores), `depth` (context tokens), `prompt`
 (prompt class), `variant` (sub-category, e.g. quality category or ubatch/KV combination), `test`
-(llama-bench `pp512` / `tg128`), `stddev`, `samples`.
+(llama-bench `pp512` / `tg128`), `stddev`, `samples`, `suite_version` (quality suite 1 or 2), `budget_tokens`
+and `within_min` (quality budget curves, below).
 
 ## Metrics
 
@@ -53,6 +54,11 @@ Metric dimensions: `n` (denominator for counts and scores), `depth` (context tok
 | `score` | of `n` | items passed; no `variant` = total, with `variant` = per category |
 | `score_reported` | of `n` | the total the harness printed, kept only when it disagrees with the item count |
 | `truncated_items` | of `n` | quality items that hit the token limit |
+| `score` with `variant: at_tokens` | of `n` | suite v2: items that passed within `budget_tokens` generated tokens (thinking included; tool items count all turns) |
+| `score` with `variant: within_min` | of `n` | suite v2: items that passed within `within_min` minutes on this machine (depends on its decode speed) |
+| `gen_tokens_total`, `gen_tokens_median_pass` | tokens | suite v2: tokens generated over the suite, and the median per passed item |
+| `tokens_per_point` | tokens | suite v2: `gen_tokens_total` ÷ items passed |
+| `truncated_in_thinking_n` | of `n` | suite v2: items cut off before the model left its thinking block |
 | `wall_time` | min | duration of the suite |
 | `responses_with_leak`, `foreign_chars` | of `n`, count | foreign-script leakage in multilingual answers |
 | `power_mean` | W | mean amdgpu hwmon power (SMU-reported, not wall power) |
