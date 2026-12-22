@@ -19,13 +19,18 @@ The goal is to go beyond cold `tok/s` numbers and measure what matters for daily
 
 ## Key Takeaways
 
-*Lab data up to 2026-12-20, one 96 GB Ryzen AI Max+ 395. Numbers are decode tokens/s; details in the table and charts below.*
+*Lab data up to 2026-12-22, one 96 GB Ryzen AI Max+ 395. Numbers are decode tokens/s; details in the table and charts below.*
 
 - **Speculative decoding is the biggest lever, but it depends on the model.** Muse Glimmer 1.5 30B goes from
   13.6 to 44.2 (×3.3, DFlash) and NemoChonk-Nano-95B from 29.0 to 38.0 (×1.3, MTP). gpt-oss-120b gains
   nothing with EAGLE3 (50.0 vs. 50.4), and on Inkling 2 Mini's UD quants a draft model is slower than none.
-- **For long-context coding agents**, Qwen4-35B-A3B is the fastest at ~32K tokens (46.5 with MTP, 48/56 quality).
-  NemoChonk-Nano-95B gives up about a quarter of that speed (34.6 at ~32K) for the best quality score, 53/56.
+- **Most "wrong" answers were cut off, not wrong.** With room to finish (32K tokens per item), four of seven models
+  pass all 56 items. What separates them is how much they think: NemoChonk-Nano-95B passes 53 within 4K tokens
+  and 50 within a minute, while Qwen3.8-27B only reaches 56 when an item may take up to 40 minutes. Qwen4-35B-A3B and Swift-Qwen4
+  answer fast but stop at 52 and 51.
+- **For long-context coding agents**, Qwen4-35B-A3B is the fastest at ~32K tokens (46.5 with MTP).
+  NemoChonk-Nano-95B gives up about a quarter of that speed (34.6 at ~32K) for 56/56 with the fewest tokens per
+  correct answer (1,388).
 - **The llama.cpp build matters more than the backend.** On the same build, ROCm beats Vulkan by about 20%
   through the server (24.7 vs. 20.9 on Inkling 2 Mini, master). A newer ROCm build adds about 40% on top (35.2).
 
@@ -54,21 +59,21 @@ One row per model · quant · backend. Each cell is the **most recent** `ok` run
 so cells in one row can come from different setups (build, flags). Every run, setup and metric is in [`data/`](data/).
 
 <!-- OVERVIEW:START -->
-| Model · Quant | Backend | `tg128` | `tg128` @ 16K | `pp512` | Server decode | + spec. decoding | Decode @ ~32K | Quality | PPL |
-| :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| gpt-oss-120b · MXFP4 | ROCm | 50.6 | 41.6 | 962.4 | 50.0 | 50.4 | 36.8 | 47/56 | 251.168 |
-| Inkling 2 Mini · APEX-I-Quality | ROCm | 35.7 | 33.1 | 774.1 | 35.2 | 28.5 | 30.4 | 50/56 | 6.915 |
-| Muse Glimmer 1.5 30B · INT4-Q4_K | ROCm | 13.5 | 13.2 | 394.6 | 13.6 | 44.2 | 32.6 † | 48/56 | 7.051 |
-| NemoChonk-Nano-95B-A7B-Preview · MXFP4 (experts) + Q8_0 | ROCm | 29.4 | 28.1 | 582.3 | 29.0 | 38.0 | 34.6 † | 53/56 | 6.680 |
-| Qwen4-35B-A3B · UD-Q6_K_XL | ROCm | 42.3 | 38.3 | 1,216.0 | — | 63.7 | 46.5 † | 48/56 | 7.142 |
-| Qwen3.8-27B · Q6_K | ROCm | 9.1 | — | — | — | 16.9 | 14.8 † | 48/56 | — |
-| Inkling 2 Mini · APEX-I-Quality | Vulkan | 20.8 | 18.0 | — | 20.2 | — | — | — | — |
-| Inkling 2 Mini · UD-Q4_K_XL | ROCm | — | — | — | 22.4 | 20.4 | — | — | — |
-| Inkling 2 Mini · UD-Q8_K_XL | ROCm | — | — | — | 18.6 | 14.4 | — | — | — |
-| Swift-Qwen4-35B-A3B · Q6_K_XL | ROCm | — | — | — | — | 65.7 | — | 48/56 | — |
-| Inkling 2 Mini · APEX-I-Compact | ROCm | — | — | — | 27.5 | — | — | — | — |
-| Inkling 2 Mini · IQ4_NL | ROCm | — | — | — | 24.7 | — | — | — | — |
-| Inkling 2 Mini · Q8_0 | ROCm | — | — | — | 21.2 | — | — | — | — |
+| Model · Quant | Backend | `tg128` | `tg128` @ 16K | `pp512` | Server decode | + spec. decoding | Decode @ ~32K | Quality v2 | v1 | PPL |
+| :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| gpt-oss-120b · MXFP4 | ROCm | 50.6 | 41.6 | 962.4 | 50.0 | 50.4 | 36.8 | 54/56 | 47/56 | 251.168 |
+| Inkling 2 Mini · APEX-I-Quality | ROCm | 35.7 | 33.1 | 774.1 | 35.2 | 28.5 | 30.4 | 56/56 | 50/56 | 6.915 |
+| Muse Glimmer 1.5 30B · INT4-Q4_K | ROCm | 13.5 | 13.2 | 394.6 | 13.6 | 44.2 | 32.6 † | 56/56 | 48/56 | 7.051 |
+| NemoChonk-Nano-95B-A7B-Preview · MXFP4 (experts) + Q8_0 | ROCm | 29.4 | 28.1 | 582.3 | 29.0 | 38.0 | 34.6 † | 56/56 | 53/56 | 6.680 |
+| Qwen4-35B-A3B · UD-Q6_K_XL | ROCm | 42.3 | 38.3 | 1,216.0 | — | 63.7 | 46.5 † | 52/56 | 48/56 | 7.142 |
+| Qwen3.8-27B · Q6_K | ROCm | 9.1 | — | — | — | 16.9 | 14.8 † | 56/56 | 48/56 | — |
+| Inkling 2 Mini · APEX-I-Quality | Vulkan | 20.8 | 18.0 | — | 20.2 | — | — | — | — | — |
+| Swift-Qwen4-35B-A3B · Q6_K_XL | ROCm | — | — | — | — | 65.7 | — | 51/56 | 48/56 | — |
+| Inkling 2 Mini · UD-Q4_K_XL | ROCm | — | — | — | 22.4 | 20.4 | — | — | — | — |
+| Inkling 2 Mini · UD-Q8_K_XL | ROCm | — | — | — | 18.6 | 14.4 | — | — | — | — |
+| Inkling 2 Mini · APEX-I-Compact | ROCm | — | — | — | 27.5 | — | — | — | — | — |
+| Inkling 2 Mini · IQ4_NL | ROCm | — | — | — | 24.7 | — | — | — | — | — |
+| Inkling 2 Mini · Q8_0 | ROCm | — | — | — | 21.2 | — | — | — | — | — |
 <!-- OVERVIEW:END -->
 
 - `tg128` / `pp512`: `llama-bench` tokens/s, at depth 0 unless noted (stddev and every repetition are in `data/`).
@@ -77,11 +82,12 @@ so cells in one row can come from different setups (build, flags). Every run, se
   faster than `tg128` because several tokens are accepted per step. Method, draft length and acceptance rate are in the
   [speculative decoding chart](#speculative-decoding). It can come from a different build than **Server decode**.
 - **Decode @ ~32K**: server decode with a ~32K-token prompt; † marks runs with speculative decoding.
-- **Quality**: items passed out of 56 in [the quality suite](#the-quality-suite). **PPL** (perplexity) is only comparable within the same model and window.
+- **Quality v2**: items passed out of 56 with a 32K-token limit per item; **v1**: the same items with 3–6K-token limits,
+  where most misses were cut-off answers. See [the quality suite](#the-quality-suite). **PPL** (perplexity) is only comparable within the same model and window.
 - Rows with the most measurements come first; each cell is the most recent `ok` run of its kind.
 - **gpt-oss-120b PPL (251)** is how the model behaves, not a broken run: gpt-oss is trained on its harmony chat
   format, so raw wikitext-2 scores badly. A Vulkan build gives the same result (441.7 ± 20.2 over 16 chunks vs. 436.3 at
-  chunk 16 here), its sanity answers in the speed runs are correct and it scores 47/56 on quality. Don't compare
+  chunk 16 here), its sanity answers in the speed runs are correct and it scores 54/56 on quality v2. Don't compare
   it with other models' PPL.
 
 ## Comparisons
@@ -114,6 +120,15 @@ Same model, llama.cpp branch and KV cache type; only the GPU backend changes.
 
 Median decode through `llama-server` with no draft vs. the fastest configuration of each draft method, for one main quant per model. Labels give the speedup over no draft, the draft length (`n`) and the acceptance rate. The no-draft bar uses the same llama.cpp build as the drafts when it was measured, otherwise the closest run in time; every configuration is in `data/`.
 
+### Quality vs. output budget
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="plots/quality-vs-budget-dark.svg">
+  <img alt="Quality vs. output budget" src="plots/quality-vs-budget.svg">
+</picture>
+
+Quality suite v2 (32K-token limit per item): how many of the 56 items each model would pass if its answer, thinking included, had to fit in N tokens (left) or N minutes on this machine (right). Computed exactly from the same run. A curve that rises late means a model that is right but verbose; the shaded band is where suite v1 cut answers off.
+
 ### Quality vs. speed
 
 <picture>
@@ -121,7 +136,7 @@ Median decode through `llama-server` with no draft vs. the fastest configuration
   <img alt="Quality vs. speed" src="plots/quality-vs-speed.svg">
 </picture>
 
-Each point is one run of the 56-item quality suite: items passed vs. decode speed measured in the same run.
+Each point is one run of quality suite v1 (3–6K-token limits per item): items passed vs. decode speed measured in the same run. Most v1 misses were answers cut off by those limits; see the chart above.
 
 ### llama.cpp build progression
 
@@ -158,8 +173,19 @@ They come from different machines and setups, so they are kept apart from the la
 (IFEval-style format checks), **10 code** (the generated code is run and checked), **6 tool calling** (the expected tool
 call with the expected arguments) and **3 long-context retrieval**. Every quality run in
 [`data/runs/`](data/runs/) lists each item with its category, the start of the prompt, the expected and actual answer,
-tokens/s and the sampling settings. The full prompts are not published yet. Scores for the same model on different
-builds vary by up to 3 items (Inkling 2 Mini: 48 to 51), so treat gaps of 1–3 items as noise.
+tokens/s, whether it was cut off, and the sampling settings. The full prompts are not published yet.
+
+**Two versions.** *v1* gave each category its own output limit (3,000 to 6,000 tokens, thinking included), and a
+reader pointed out that 43 of the 50 misses across the seven models in the table were answers cut off by that limit.
+*v2* (2026-12-21) reruns the same 56 items on the same setups, builds and sampling settings with one limit of 32,768
+tokens for every item. v2 runs also record the score the model would have reached at smaller token budgets and
+within N minutes on this machine; these are exact, because an item passes at budget B only if its answer took B
+tokens or fewer ([chart](#quality-vs-output-budget)). The v1 runs are kept unchanged in `data/`.
+
+**How to read the scores.** One sample per item, so a v2 score is its own measurement, not v1 plus recovered
+items: 4 v1 passes failed in v2 and 5 of the 7 v1 wrong answers passed. Scores for the same model on different builds
+vary by up to 3 items (Inkling 2 Mini, v1: 48 to 51), so treat gaps of 1–3 items as noise. With four models at 56/56,
+v2 no longer separates the strongest ones; the budget curves and tokens per correct answer do.
 
 ---
 

@@ -18,19 +18,31 @@
   "temp": 0.6,
   "reasoning_effort": "xhigh",
   "served_model": null,
-  "endpoint": "http://lab:8999"
+  "endpoint": "http://lab:8999",
+  "suite_version": 1,
+  "max_tokens": null,
+  "caps": {
+   "math": 6000,
+   "logic": 5000,
+   "code": 6000,
+   "ifeval": 4000,
+   "longctx": 4000,
+   "tools": 3000
+  }
  },
  "metrics": [
   {
    "name": "score",
    "value": 1,
-   "n": 1
+   "n": 1,
+   "suite_version": 1
   },
   {
    "name": "score",
    "value": 1,
    "n": 1,
-   "variant": "math"
+   "variant": "math",
+   "suite_version": 1
   },
   {
    "name": "truncated_items",
