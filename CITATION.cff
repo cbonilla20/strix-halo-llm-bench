@@ -4,8 +4,8 @@ title: "Strix Halo Local LLM Benchmarks"
 type: dataset
 authors:
   - alias: cbonilla20
-version: 0.1.0
-date-released: 2026-12-20
+version: 0.2.0
+date-released: 2026-12-22
 repository-code: "https://github.com/cbonilla20/strix-halo-llm-bench"
 license: CC-BY-4.0
 keywords:
