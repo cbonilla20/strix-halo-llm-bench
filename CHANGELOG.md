@@ -13,6 +13,12 @@ uses [Semantic Versioning](https://semver.org/) as defined in [Versioning](#vers
 - README: a takeaway on the llama.cpp build of 2026-12-27, and a note that Qwen4-35B-A3B's drafting speeds use a local
   patch that is not in llama.cpp.
 
+### Fixed
+- `scripts/check_submission.py`: finds Windows paths (`C:\Users\<name>\...`), and `--fix` strips them. The lab import
+  uses the same pattern.
+- `scripts/check_submission.py`: rejects HTML, Markdown and URLs in the values that `scripts/plot.py` copies into the
+  README (`machine`, `backend_version`, `model_type`, `type_k`).
+
 ## [0.2.0] - 2026-12-22
 
 ### Added
