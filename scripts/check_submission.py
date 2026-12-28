@@ -36,7 +36,7 @@ ROW_KEYS = ("build_commit", "model_filename", "model_type", "n_prompt", "n_gen",
 # plot.py copies these values into README.md as they are, so they must be plain text: no HTML, Markdown
 # links or images, table pipes or URLs.
 RENDERED_SYSTEM = ("machine", "backend_version")
-RENDERED_ROW = ("model_type", "type_k")
+RENDERED_ROW = ("model_filename", "model_type", "type_k")
 PLAIN_RE = re.compile(r"[\w .,:;+\-/()=~%?'#]{0,120}")
 URL_RE = re.compile(r"://|www\.", re.IGNORECASE)
 
@@ -95,10 +95,6 @@ def check(sub: Path, fix: bool) -> list[str]:
             missing = [k for k in ROW_KEYS if k not in r]
             if missing:
                 errs.append(f"{rel}/llama-bench.json row {i}: missing {', '.join(missing)}")
-            for k in RENDERED_ROW:
-                if not is_plain(r.get(k, "")):
-                    errs.append(f"{rel}/llama-bench.json: '{k}' must be plain text up to 120 characters "
-                                f"(no HTML, Markdown or URLs): {r[k]!r}")
         if fix and any(has_folder(r) for r in rows):
             for r in rows:
                 # PureWindowsPath splits on both / and \, whatever system this runs on
@@ -107,6 +103,13 @@ def check(sub: Path, fix: bool) -> list[str]:
             print(f"fixed: model_filename reduced to the file name in {rel}/llama-bench.json")
         if any(has_folder(r) for r in rows):
             errs.append(f"{rel}/llama-bench.json: model_filename contains a folder path; run with --fix")
+        for r in rows:
+            for k in RENDERED_ROW:
+                if k == "model_filename" and has_folder(r):
+                    continue  # reported above
+                if not is_plain(r.get(k, "")):
+                    errs.append(f"{rel}/llama-bench.json: '{k}' must be plain text up to 120 characters "
+                                f"(no HTML, Markdown or URLs): {r[k]!r}")
 
     for f in sorted(sub.iterdir()):
         if f.is_file():

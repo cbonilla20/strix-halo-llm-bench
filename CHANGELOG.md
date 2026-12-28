@@ -8,8 +8,12 @@ uses [Semantic Versioning](https://semver.org/) as defined in [Versioning](#vers
 
 ### Added
 - Lab data 2026-12-28: 41 runs added: Muse Glimmer 1.5 30B (depth 4, llama-bench 1, quality 1, speed 4), NemoChonk-Nano-95B-A7B-Preview (depth 2, llama-bench 2, quality 1, speed 2), Qwen4-35B-A3B (depth 4, draft-ab 5, llama-bench 1, quality 10, speed 4).
+- First community benchmarks, by grumpygeoffrey (#7): Qwen4-35B-A3B GSQ-RCO IQ3_XXS and Abliterated UD-Q4_K_XL on a
+  GMKtec EVO-X2 (Windows 11, Vulkan), with a community table and chart in the README.
 
 ### Changed
+- Community table and chart: models are labelled by file name instead of llama-bench's `model_type`, which doesn't tell
+  fine-tunes apart.
 - README: a takeaway on the llama.cpp build of 2026-12-27, and a note that Qwen4-35B-A3B's drafting speeds use a local
   patch that is not in llama.cpp.
 
@@ -17,7 +21,7 @@ uses [Semantic Versioning](https://semver.org/) as defined in [Versioning](#vers
 - `scripts/check_submission.py`: finds Windows paths (`C:\Users\<name>\...`), and `--fix` strips them. The lab import
   uses the same pattern.
 - `scripts/check_submission.py`: rejects HTML, Markdown and URLs in the values that `scripts/plot.py` copies into the
-  README (`machine`, `backend_version`, `model_type`, `type_k`).
+  README (`machine`, `backend_version`, `model_filename`, `model_type`, `type_k`).
 
 ## [0.2.0] - 2026-12-22
 

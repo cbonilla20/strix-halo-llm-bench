@@ -425,6 +425,11 @@ def load_community() -> list[dict]:
     return subs
 
 
+def model_label(row) -> str:
+    """Model file name without the shard and .gguf suffix: it tells fine-tunes and quants apart, and model_type doesn't."""
+    return re.sub(r"(-\d{5}-of-\d{5})?\.gguf$", "", row["model_filename"], flags=re.IGNORECASE) or row["model_type"]
+
+
 def community_chart(subs) -> str | None:
     pts = [s for s in subs if sum(t == "tg128" for t, _ in s["cells"]) >= 2]
     if not pts:
@@ -436,8 +441,9 @@ def community_chart(subs) -> str | None:
         sy = s["system"]
         ax.plot([x / 1024 for x in xs], [s["cells"][("tg128", x)] for x in xs], marker="o",
                 ls="--" if sy["backend"] == "vulkan" else "-",
-                label=f"{s['user']} · {s['row']['model_type']} · {sy['backend']} · {sy['ram_gb']} GB")
-    ax.set(xlabel="context depth (K tokens)", ylabel="tg128 (tok/s)", ylim=(0, None))
+                label=f"{s['user']} · {model_label(s['row'])} · {sy['backend']} · {sy['ram_gb']} GB")
+    top = max(v for s in pts for (t, _), v in s["cells"].items() if t == "tg128")
+    ax.set(xlabel="context depth (K tokens)", ylabel="tg128 (tok/s)", ylim=(0, top * 1.08))  # room for the top marker
     legend_right(ax, fontsize=8.5)
     return save(fig, "community")
 
@@ -449,11 +455,11 @@ def community_section(subs, chart: str | None) -> str:
     lines = ([picture(chart, "Community decode speed vs. context depth"), ""] if chart else []) + [
         "| Contributor | Machine | RAM | Backend | Model | KV | `pp512` | `tg128` | `tg128` @ 16K | `tg128` @ 32K | Date |",
         "| :--- | :--- | ---: | :--- | :--- | :--- | ---: | ---: | ---: | ---: | :--- |"]
-    for s in sorted(subs, key=lambda s: (s["row"]["model_type"], s["user"], s["date"])):
+    for s in sorted(subs, key=lambda s: (model_label(s["row"]).lower(), s["user"], s["date"])):
         sy, r, c = s["system"], s["row"], s["cells"]
         v = lambda k: f"{c[k]:,.1f}" if k in c else "—"
         lines.append(f"| [{s['user']}]({s['path']}) | {sy['machine']} | {sy['ram_gb']} GB | "
-                     f"{sy['backend']} ({sy['backend_version']}) | {r['model_type']} | {r.get('type_k', '')} | "
+                     f"{sy['backend']} ({sy['backend_version']}) | {model_label(r)} | {r.get('type_k', '')} | "
                      f"{v(('pp512', 0))} | {v(('tg128', 0))} | {v(('tg128', 16384))} | {v(('tg128', 32768))} | {s['date']} |")
     return "\n".join(lines)
 
