@@ -20,7 +20,7 @@ import json
 import re
 import sys
 import tomllib
-from pathlib import Path
+from pathlib import Path, PureWindowsPath
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from import_ailab import ALLOW, DENY  # noqa: E402  (same leak patterns as the lab import)
@@ -33,6 +33,22 @@ REQUIRED_SYSTEM = {"machine": str, "apu": str, "ram_gb": int, "os": str, "kernel
                    "backend": str, "backend_version": str}
 BACKENDS = {"vulkan", "rocm"}
 ROW_KEYS = ("build_commit", "model_filename", "model_type", "n_prompt", "n_gen", "avg_ts", "stddev_ts")
+# plot.py copies these values into README.md as they are, so they must be plain text: no HTML, Markdown
+# links or images, table pipes or URLs.
+RENDERED_SYSTEM = ("machine", "backend_version")
+RENDERED_ROW = ("model_type", "type_k")
+PLAIN_RE = re.compile(r"[\w .,:;+\-/()=~%?'#]{0,120}")
+URL_RE = re.compile(r"://|www\.", re.IGNORECASE)
+
+
+def is_plain(value: object) -> bool:
+    text = str(value)
+    return bool(PLAIN_RE.fullmatch(text)) and not URL_RE.search(text)
+
+
+def has_folder(row: dict) -> bool:
+    """True if model_filename is a path, with / (Linux, macOS) or \\ (Windows) separators."""
+    return bool(re.search(r"[\\/]", str(row.get("model_filename", ""))))
 
 
 def check(sub: Path, fix: bool) -> list[str]:
@@ -61,6 +77,10 @@ def check(sub: Path, fix: bool) -> list[str]:
                 errs.append(f"{rel}/system.toml: '{k}' missing or not {t.__name__}")
         if system.get("backend") and system["backend"] not in BACKENDS:
             errs.append(f"{rel}/system.toml: backend must be one of {sorted(BACKENDS)}")
+        for k in RENDERED_SYSTEM:
+            if not is_plain(system.get(k, "")):
+                errs.append(f"{rel}/system.toml: '{k}' must be plain text up to 120 characters "
+                            f"(no HTML, Markdown or URLs): {system[k]!r}")
 
     if not benchf.is_file():
         errs.append(f"{rel}: missing llama-bench.json")
@@ -75,12 +95,17 @@ def check(sub: Path, fix: bool) -> list[str]:
             missing = [k for k in ROW_KEYS if k not in r]
             if missing:
                 errs.append(f"{rel}/llama-bench.json row {i}: missing {', '.join(missing)}")
-        if fix and any("/" in str(r.get("model_filename", "")) for r in rows):
+            for k in RENDERED_ROW:
+                if not is_plain(r.get(k, "")):
+                    errs.append(f"{rel}/llama-bench.json: '{k}' must be plain text up to 120 characters "
+                                f"(no HTML, Markdown or URLs): {r[k]!r}")
+        if fix and any(has_folder(r) for r in rows):
             for r in rows:
-                r["model_filename"] = Path(str(r.get("model_filename", ""))).name
+                # PureWindowsPath splits on both / and \, whatever system this runs on
+                r["model_filename"] = PureWindowsPath(str(r.get("model_filename", ""))).name
             benchf.write_text(json.dumps(rows, indent=2) + "\n")
             print(f"fixed: model_filename reduced to the file name in {rel}/llama-bench.json")
-        if any("/" in str(r.get("model_filename", "")) for r in rows):
+        if any(has_folder(r) for r in rows):
             errs.append(f"{rel}/llama-bench.json: model_filename contains a folder path; run with --fix")
 
     for f in sorted(sub.iterdir()):

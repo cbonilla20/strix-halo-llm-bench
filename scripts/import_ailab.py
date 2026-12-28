@@ -45,6 +45,7 @@ STATUSES = {"ok", "superseded", "partial", "unmapped"}
 DENY = {
     "private IPv4": r"\b(?:192\.168|10\.\d{1,3}|172\.(?:1[6-9]|2\d|3[01]))\.\d{1,3}\.\d{1,3}\b",
     "home path": r"(?:/Users/|/home/|/var/home/)[^/\s\"<]+",
+    "Windows home path": r"(?i:\\+Users[\\/]+)[^\\/\s\"<]+",  # \\+ : JSON doubles each backslash
     "email": r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}",
     "HF token": r"\bhf_[A-Za-z0-9]{20,}",
     "GitHub token": r"\bgh[pousr]_[A-Za-z0-9]{20,}",
