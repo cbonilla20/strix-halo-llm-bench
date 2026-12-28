@@ -161,7 +161,15 @@ Results from other Strix Halo machines, any memory size and any brand, submitted
 They come from different machines and setups, so they are kept apart from the lab data above.
 
 <!-- COMMUNITY:START -->
-*No community submissions yet. Have a Strix Halo? See [`CONTRIBUTING.md`](CONTRIBUTING.md) and be the first.*
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="plots/community-dark.svg">
+  <img alt="Community decode speed vs. context depth" src="plots/community.svg">
+</picture>
+
+| Contributor | Machine | RAM | Backend | Model | KV | `pp512` | `tg128` | `tg128` @ 16K | `tg128` @ 32K | Date |
+| :--- | :--- | ---: | :--- | :--- | :--- | ---: | ---: | ---: | ---: | :--- |
+| [grumpygeoffrey](community/grumpygeoffrey/2026-12-28_evo-x2-abliterated-vulkan) | GMKtec EVO-X2 | 128 GB | vulkan (AMD Radeon 8060S driver 32.0.31007.1017) | Qwen4-35B-A3B-Abliterated-UD-Q4_K_XL | q8_0 | 1,313.4 | 50.3 | 46.4 | 46.5 | 2026-12-28 |
+| [grumpygeoffrey](community/grumpygeoffrey/2026-12-28_evo-x2-iq3-vulkan) | GMKtec EVO-X2 | 128 GB | vulkan (AMD Radeon 8060S driver 32.0.31007.1017) | Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS | q8_0 | 1,213.0 | 56.2 | 51.6 | 50.8 | 2026-12-28 |
 <!-- COMMUNITY:END -->
 
 ---

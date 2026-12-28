@@ -63,7 +63,7 @@ python3 scripts/check_submission.py community/<you>/<folder> --fix
 `--fix` reduces `model_filename` to the bare file name: llama-bench records the full path, which
 usually contains your home directory (Linux, macOS and Windows paths). The checker also looks for IP
 addresses, emails and tokens, and keeps the values shown in the README to plain text: no HTML, Markdown or URLs.
-Check the files yourself before pushing anyway.
+Check the files yourself before pushing anyway. The README shows the file name as the model, so keep it descriptive.
 
 ### 4. Open a pull request
 
