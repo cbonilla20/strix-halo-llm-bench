@@ -1,0 +1,172 @@
+{
+ "schema": "ailab.run/v1",
+ "run_id": "20261227_depth_nemo-u1ab-new-r1",
+ "label": "nemo-u1ab-new-r1",
+ "suite": "depth",
+ "date": "2026-12-27T23:59:26",
+ "date_source": "mtime",
+ "status": "ok",
+ "setup_id": "nemochonk-nano-95b/u1-mtp2",
+ "hardware_id": "evo-x2",
+ "hardware_epoch": {
+  "from": "2026-10-09",
+  "gtt_gib": 84
+ },
+ "confidence": "high",
+ "params": {
+  "harness": "bench_depth.py"
+ },
+ "metrics": [
+  {
+   "name": "prefill_tps",
+   "value": 673.5,
+   "unit": "tok/s",
+   "depth": 13631
+  },
+  {
+   "name": "decode_tps",
+   "value": 34.33,
+   "unit": "tok/s",
+   "depth": 13631
+  },
+  {
+   "name": "prefill_tps",
+   "value": 612.4,
+   "unit": "tok/s",
+   "depth": 27231
+  },
+  {
+   "name": "decode_tps",
+   "value": 35.57,
+   "unit": "tok/s",
+   "depth": 27231
+  }
+ ],
+ "observed_config": [
+  {
+   "source": "stamp.py",
+   "build_commit": "d99afc58e",
+   "build_number": 13743,
+   "model_path": "<models>/nemochonk-nano/NemoChonk-Nano-95B-A7B-Preview-MXFP4.gguf",
+   "n_ctx": 131072,
+   "default_params": {
+    "temperature": 1.0,
+    "top_k": 40,
+    "top_p": 1.0,
+    "min_p": 0.004999999888241291,
+    "presence_penalty": 0.0,
+    "repeat_penalty": 1.0,
+    "samplers": [
+     "penalties",
+     "dry",
+     "top_n_sigma",
+     "top_k",
+     "typ_p",
+     "top_p",
+     "min_p",
+     "xtc",
+     "temperature"
+    ],
+    "reasoning_format": "none",
+    "speculative.types": "none",
+    "lora": [],
+    "chat_format": "Content-only",
+    "max_tokens": -1,
+    "n_predict": -1
+   },
+   "lora_adapters": [],
+   "argv": [
+    "<contrib>/builds/unified/u1-33873-34997-33921/bin/llama-server",
+    "-m",
+    "<models>/nemochonk-nano/NemoChonk-Nano-95B-A7B-Preview-MXFP4.gguf",
+    "--host",
+    "0.0.0.0",
+    "--port",
+    "8999",
+    "-c",
+    "131072",
+    "--temp",
+    "1.0",
+    "-ngl",
+    "999",
+    "--threads",
+    "24",
+    "--threads-batch",
+    "24",
+    "--batch-size",
+    "2048",
+    "--ubatch-size",
+    "1024",
+    "--parallel",
+    "1",
+    "--cont-batching",
+    "--flash-attn",
+    "1",
+    "--cache-type-k",
+    "f16",
+    "--cache-type-v",
+    "f16",
+    "--metrics",
+    "--load-mode",
+    "none",
+    "--no-warmup",
+    "--top-p",
+    "1.0",
+    "--min-p",
+    "0.005",
+    "--jinja",
+    "-fa",
+    "on",
+    "--reasoning-effort",
+    "high",
+    "--model-draft",
+    "<models>/nemochonk-nano/mtp-NemoChonk-Nano-95B-A7B-Preview-MXFP4.gguf",
+    "--spec-type",
+    "draft-mtp",
+    "--spec-draft-n-max",
+    "2",
+    "-ngld",
+    "999",
+    "--alias",
+    "NemoChonk-Nano-95B-A7B"
+   ],
+   "toolbox": "llama-build-rocm723",
+   "build_version": "d99afc58e local merge: master fd36a77cf (2026-12-27) + open PRs #33873, #34997, #33921 + local.patch\nlocal.patch: MTP draft list for Qwen4 (only active when LLAMA_DRAFT_LIST is set) and a one-line constructor fix for #33873 on this master",
+   "host": {
+    "kernel": "7.3.4-300.fc45.x86_64",
+    "cmdline": "amd_iommu=off ttm.pages_limit=22020096 amdgpu.gttsize=86016",
+    "gtt_gib": "84",
+    "firmware": "linux-firmware-20261019-1.fc45.noarch",
+    "toolbox_runtime": "7.2.53211-c2d9476115"
+   },
+   "stamped_at": "2026-12-27T23:59:26"
+  }
+ ],
+ "items": [
+  {
+   "target": 16000,
+   "prompt_tok": 13631,
+   "prefill_tps": 673.5,
+   "gen_tok": 300,
+   "decode_tps": 34.33,
+   "draft_n": 312,
+   "draft_acc": 142
+  },
+  {
+   "target": 32000,
+   "prompt_tok": 27231,
+   "prefill_tps": 612.4,
+   "gen_tok": 300,
+   "decode_tps": 35.57,
+   "draft_n": 289,
+   "draft_acc": 154
+  }
+ ],
+ "notes": "Build comparison, same evening and config: previous build (old) against the unified build u1 (new). One round.",
+ "source": {
+  "path": "results/depth-nemo-u1ab-new-r1.json",
+  "format": "depth",
+  "sha256": "77e0044f86321ffa973529360820a5c3df88d703db70b570d61896754a63781a",
+  "rule": "results/speed-nemo-u1ab-new-r*.json"
+ }
+}

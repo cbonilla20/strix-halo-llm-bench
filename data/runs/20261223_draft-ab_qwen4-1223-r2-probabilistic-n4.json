@@ -1,0 +1,541 @@
+{
+ "schema": "ailab.run/v1",
+ "run_id": "20261223_draft-ab_qwen4-1223-r2-probabilistic-n4",
+ "label": "qwen4-1223-r2-probabilistic-n4",
+ "suite": "draft-ab",
+ "date": "2026-12-23",
+ "date_source": "embedded",
+ "status": "ok",
+ "setup_id": "qwen4-35b-a3b/m5-mtp1207-mtp4-prob",
+ "hardware_id": "evo-x2",
+ "hardware_epoch": {
+  "from": "2026-10-09",
+  "gtt_gib": 84
+ },
+ "confidence": "high",
+ "params": {
+  "harness": "draft_ab.py",
+  "draft_sampling": "probabilistic",
+  "n_max": 4,
+  "max_tokens": 600,
+  "launches": 3
+ },
+ "metrics": [
+  {
+   "name": "decode_tps",
+   "value": 51.68,
+   "unit": "tok/s",
+   "n": 36
+  },
+  {
+   "name": "decode_tps",
+   "value": 60.12,
+   "unit": "tok/s",
+   "prompt": "code"
+  },
+  {
+   "name": "decode_tps",
+   "value": 42.07,
+   "unit": "tok/s",
+   "prompt": "prose"
+  },
+  {
+   "name": "decode_tps",
+   "value": 56.67,
+   "unit": "tok/s",
+   "prompt": "think"
+  },
+  {
+   "name": "draft_accept_rate",
+   "value": 0.452
+  },
+  {
+   "name": "draft_tokens",
+   "value": 30074
+  },
+  {
+   "name": "sanity_checks_passed",
+   "value": 6,
+   "n": 6
+  }
+ ],
+ "observed_config": [
+  {
+   "source": "stamp.py",
+   "build_commit": "4276af8fc",
+   "build_number": 13211,
+   "model_path": "<models>/qwen4/unsloth-Qwen4-35B-A3B-GGUF/UD-Q6_K_XL-mtp1207/Qwen4-35B-A3B-UD-Q6_K_XL-00001-of-00002.gguf",
+   "n_ctx": 131072,
+   "default_params": {
+    "temperature": 1.0,
+    "top_k": 20,
+    "top_p": 0.949999988079071,
+    "min_p": 0.0,
+    "presence_penalty": 0.0,
+    "repeat_penalty": 1.0,
+    "samplers": [
+     "penalties",
+     "dry",
+     "top_n_sigma",
+     "top_k",
+     "typ_p",
+     "top_p",
+     "min_p",
+     "xtc",
+     "temperature"
+    ],
+    "reasoning_format": "none",
+    "speculative.types": "none",
+    "lora": [],
+    "chat_format": "Content-only",
+    "max_tokens": -1,
+    "n_predict": -1
+   },
+   "lora_adapters": [
+    {
+     "id": 0,
+     "path": "<models>/qwen4/lora/qwen4-35b-a3b-multilingual-fix.gguf",
+     "scale": 0.699999988079071,
+     "task_name": "",
+     "prompt_prefix": ""
+    }
+   ],
+   "argv": [
+    "<contrib>/builds/qwen4/m5-33873-34386/bin/llama-server",
+    "-m",
+    "<models>/qwen4/unsloth-Qwen4-35B-A3B-GGUF/UD-Q6_K_XL-mtp1207/Qwen4-35B-A3B-UD-Q6_K_XL-00001-of-00002.gguf",
+    "--host",
+    "127.0.0.1",
+    "--port",
+    "8998",
+    "-c",
+    "131072",
+    "--temp",
+    "1.0",
+    "-ngl",
+    "999",
+    "--threads",
+    "24",
+    "--threads-batch",
+    "24",
+    "--batch-size",
+    "2048",
+    "--ubatch-size",
+    "1024",
+    "--parallel",
+    "1",
+    "--cont-batching",
+    "--flash-attn",
+    "1",
+    "--cache-type-k",
+    "f16",
+    "--cache-type-v",
+    "f16",
+    "--metrics",
+    "--load-mode",
+    "none",
+    "--no-warmup",
+    "--top-p",
+    "0.95",
+    "--top-k",
+    "20",
+    "--min-p",
+    "0.0",
+    "--jinja",
+    "--spec-type",
+    "draft-mtp",
+    "--spec-draft-n-max",
+    "4",
+    "--reasoning-effort",
+    "xhigh",
+    "--mmproj",
+    "<models>/qwen4/unsloth-Qwen4-35B-A3B-GGUF/mmproj-F16.gguf",
+    "--lora-scaled",
+    "<models>/qwen4/lora/qwen4-35b-a3b-multilingual-fix.gguf:0.7",
+    "--alias",
+    "Qwen4-35B-A3B",
+    "--spec-draft-sampling",
+    "probabilistic"
+   ],
+   "toolbox": "llama-build-rocm723",
+   "build_version": "4276af8fc Merge branches 'pr33873' and 'pr34386' into m5-prs\n4276af8fc Merge branches 'pr33873' and 'pr34386' into m5-prs",
+   "host": {
+    "kernel": "7.3.4-300.fc45.x86_64",
+    "cmdline": "amd_iommu=off ttm.pages_limit=22020096 amdgpu.gttsize=86016",
+    "gtt_gib": "84",
+    "firmware": "linux-firmware-20261019-1.fc45.noarch",
+    "toolbox_runtime": "7.2.53211-c2d9476115"
+   },
+   "stamped_at": "2026-12-23T13:10:11"
+  }
+ ],
+ "items": [
+  {
+   "launch": 2,
+   "prompt": "Write a Python function that parses an ISO-8601 duration string like 'P3DT4H12M' into total seconds. Include docstring and 5 doctest examples.",
+   "kind": "code",
+   "effort": "low",
+   "gen_tok": 600,
+   "decode_tps": 62.75,
+   "draft_n": 695,
+   "draft_acc": 424
+  },
+  {
+   "launch": 2,
+   "prompt": "Write a Python function that parses an ISO-8601 duration string like 'P3DT4H12M' into total seconds. Include docstring and 5 doctest examples.",
+   "kind": "code",
+   "effort": "low",
+   "gen_tok": 600,
+   "decode_tps": 56.82,
+   "draft_n": 765,
+   "draft_acc": 407
+  },
+  {
+   "launch": 2,
+   "prompt": "Write a TypeScript LRU cache class with TTL support, full typing and unit tests.",
+   "kind": "code",
+   "effort": "low",
+   "gen_tok": 600,
+   "decode_tps": 71.45,
+   "draft_n": 607,
+   "draft_acc": 447
+  },
+  {
+   "launch": 2,
+   "prompt": "Write a TypeScript LRU cache class with TTL support, full typing and unit tests.",
+   "kind": "code",
+   "effort": "low",
+   "gen_tok": 600,
+   "decode_tps": 59.83,
+   "draft_n": 732,
+   "draft_acc": 416
+  },
+  {
+   "launch": 2,
+   "prompt": "Explain to a new engineer how a write-ahead log makes a database crash-safe. About 400 words, plain language.",
+   "kind": "prose",
+   "effort": "low",
+   "gen_tok": 600,
+   "decode_tps": 45.32,
+   "draft_n": 966,
+   "draft_acc": 356
+  },
+  {
+   "launch": 2,
+   "prompt": "Explain to a new engineer how a write-ahead log makes a database crash-safe. About 400 words, plain language.",
+   "kind": "prose",
+   "effort": "low",
+   "gen_tok": 600,
+   "decode_tps": 45.45,
+   "draft_n": 961,
+   "draft_acc": 358
+  },
+  {
+   "launch": 2,
+   "prompt": "Escribe un texto de unas 400 palabras en español sobre la historia del tango en Buenos Aires.",
+   "kind": "prose",
+   "effort": "low",
+   "gen_tok": 600,
+   "decode_tps": 39.24,
+   "draft_n": 1143,
+   "draft_acc": 312
+  },
+  {
+   "launch": 2,
+   "prompt": "Escribe un texto de unas 400 palabras en español sobre la historia del tango en Buenos Aires.",
+   "kind": "prose",
+   "effort": "low",
+   "gen_tok": 600,
+   "decode_tps": 39.23,
+   "draft_n": 1140,
+   "draft_acc": 312
+  },
+  {
+   "launch": 2,
+   "prompt": "A train leaves at 09:40 and travels 237 km at 79 km/h. A second train leaves the same station at 10:10 on the same track at 94.8 km/h. At what clock time does it catch the first?",
+   "kind": "think",
+   "effort": "xhigh",
+   "gen_tok": 553,
+   "decode_tps": 67.69,
+   "draft_n": 588,
+   "draft_acc": 407
+  },
+  {
+   "launch": 2,
+   "prompt": "A train leaves at 09:40 and travels 237 km at 79 km/h. A second train leaves the same station at 10:10 on the same track at 94.8 km/h. At what clock time does it catch the first?",
+   "kind": "think",
+   "effort": "xhigh",
+   "gen_tok": 575,
+   "decode_tps": 66.92,
+   "draft_n": 620,
+   "draft_acc": 422
+  },
+  {
+   "launch": 2,
+   "prompt": "Design a SQL schema and one query to find customers whose monthly spend dropped for three consecutive months. Consider gaps in the data.",
+   "kind": "think",
+   "effort": "xhigh",
+   "gen_tok": 600,
+   "decode_tps": 48.86,
+   "draft_n": 889,
+   "draft_acc": 376
+  },
+  {
+   "launch": 2,
+   "prompt": "Design a SQL schema and one query to find customers whose monthly spend dropped for three consecutive months. Consider gaps in the data.",
+   "kind": "think",
+   "effort": "xhigh",
+   "gen_tok": 600,
+   "decode_tps": 46.77,
+   "draft_n": 931,
+   "draft_acc": 365
+  },
+  {
+   "launch": 4,
+   "prompt": "Write a Python function that parses an ISO-8601 duration string like 'P3DT4H12M' into total seconds. Include docstring and 5 doctest examples.",
+   "kind": "code",
+   "effort": "low",
+   "gen_tok": 600,
+   "decode_tps": 57.92,
+   "draft_n": 758,
+   "draft_acc": 409
+  },
+  {
+   "launch": 4,
+   "prompt": "Write a Python function that parses an ISO-8601 duration string like 'P3DT4H12M' into total seconds. Include docstring and 5 doctest examples.",
+   "kind": "code",
+   "effort": "low",
+   "gen_tok": 600,
+   "decode_tps": 54.56,
+   "draft_n": 798,
+   "draft_acc": 399
+  },
+  {
+   "launch": 4,
+   "prompt": "Write a TypeScript LRU cache class with TTL support, full typing and unit tests.",
+   "kind": "code",
+   "effort": "low",
+   "gen_tok": 600,
+   "decode_tps": 67.33,
+   "draft_n": 643,
+   "draft_acc": 438
+  },
+  {
+   "launch": 4,
+   "prompt": "Write a TypeScript LRU cache class with TTL support, full typing and unit tests.",
+   "kind": "code",
+   "effort": "low",
+   "gen_tok": 600,
+   "decode_tps": 64.69,
+   "draft_n": 675,
+   "draft_acc": 430
+  },
+  {
+   "launch": 4,
+   "prompt": "Explain to a new engineer how a write-ahead log makes a database crash-safe. About 400 words, plain language.",
+   "kind": "prose",
+   "effort": "low",
+   "gen_tok": 600,
+   "decode_tps": 43.88,
+   "draft_n": 1000,
+   "draft_acc": 348
+  },
+  {
+   "launch": 4,
+   "prompt": "Explain to a new engineer how a write-ahead log makes a database crash-safe. About 400 words, plain language.",
+   "kind": "prose",
+   "effort": "low",
+   "gen_tok": 600,
+   "decode_tps": 46.12,
+   "draft_n": 949,
+   "draft_acc": 360
+  },
+  {
+   "launch": 4,
+   "prompt": "Escribe un texto de unas 400 palabras en español sobre la historia del tango en Buenos Aires.",
+   "kind": "prose",
+   "effort": "low",
+   "gen_tok": 600,
+   "decode_tps": 41.66,
+   "draft_n": 1073,
+   "draft_acc": 330
+  },
+  {
+   "launch": 4,
+   "prompt": "Escribe un texto de unas 400 palabras en español sobre la historia del tango en Buenos Aires.",
+   "kind": "prose",
+   "effort": "low",
+   "gen_tok": 600,
+   "decode_tps": 41.17,
+   "draft_n": 1089,
+   "draft_acc": 325
+  },
+  {
+   "launch": 4,
+   "prompt": "A train leaves at 09:40 and travels 237 km at 79 km/h. A second train leaves the same station at 10:10 on the same track at 94.8 km/h. At what clock time does it catch the first?",
+   "kind": "think",
+   "effort": "xhigh",
+   "gen_tok": 424,
+   "decode_tps": 65.67,
+   "draft_n": 468,
+   "draft_acc": 309
+  },
+  {
+   "launch": 4,
+   "prompt": "A train leaves at 09:40 and travels 237 km at 79 km/h. A second train leaves the same station at 10:10 on the same track at 94.8 km/h. At what clock time does it catch the first?",
+   "kind": "think",
+   "effort": "xhigh",
+   "gen_tok": 485,
+   "decode_tps": 74.47,
+   "draft_n": 468,
+   "draft_acc": 370
+  },
+  {
+   "launch": 4,
+   "prompt": "Design a SQL schema and one query to find customers whose monthly spend dropped for three consecutive months. Consider gaps in the data.",
+   "kind": "think",
+   "effort": "xhigh",
+   "gen_tok": 600,
+   "decode_tps": 46.84,
+   "draft_n": 931,
+   "draft_acc": 366
+  },
+  {
+   "launch": 4,
+   "prompt": "Design a SQL schema and one query to find customers whose monthly spend dropped for three consecutive months. Consider gaps in the data.",
+   "kind": "think",
+   "effort": "xhigh",
+   "gen_tok": 600,
+   "decode_tps": 47.51,
+   "draft_n": 917,
+   "draft_acc": 369
+  },
+  {
+   "launch": 6,
+   "prompt": "Write a Python function that parses an ISO-8601 duration string like 'P3DT4H12M' into total seconds. Include docstring and 5 doctest examples.",
+   "kind": "code",
+   "effort": "low",
+   "gen_tok": 600,
+   "decode_tps": 46.43,
+   "draft_n": 946,
+   "draft_acc": 361
+  },
+  {
+   "launch": 6,
+   "prompt": "Write a Python function that parses an ISO-8601 duration string like 'P3DT4H12M' into total seconds. Include docstring and 5 doctest examples.",
+   "kind": "code",
+   "effort": "low",
+   "gen_tok": 600,
+   "decode_tps": 57.89,
+   "draft_n": 754,
+   "draft_acc": 410
+  },
+  {
+   "launch": 6,
+   "prompt": "Write a TypeScript LRU cache class with TTL support, full typing and unit tests.",
+   "kind": "code",
+   "effort": "low",
+   "gen_tok": 600,
+   "decode_tps": 61.96,
+   "draft_n": 703,
+   "draft_acc": 423
+  },
+  {
+   "launch": 6,
+   "prompt": "Write a TypeScript LRU cache class with TTL support, full typing and unit tests.",
+   "kind": "code",
+   "effort": "low",
+   "gen_tok": 600,
+   "decode_tps": 68.94,
+   "draft_n": 628,
+   "draft_acc": 441
+  },
+  {
+   "launch": 6,
+   "prompt": "Explain to a new engineer how a write-ahead log makes a database crash-safe. About 400 words, plain language.",
+   "kind": "prose",
+   "effort": "low",
+   "gen_tok": 600,
+   "decode_tps": 46.77,
+   "draft_n": 935,
+   "draft_acc": 364
+  },
+  {
+   "launch": 6,
+   "prompt": "Explain to a new engineer how a write-ahead log makes a database crash-safe. About 400 words, plain language.",
+   "kind": "prose",
+   "effort": "low",
+   "gen_tok": 600,
+   "decode_tps": 44.57,
+   "draft_n": 984,
+   "draft_acc": 352
+  },
+  {
+   "launch": 6,
+   "prompt": "Escribe un texto de unas 400 palabras en español sobre la historia del tango en Buenos Aires.",
+   "kind": "prose",
+   "effort": "low",
+   "gen_tok": 600,
+   "decode_tps": 37.35,
+   "draft_n": 1201,
+   "draft_acc": 298
+  },
+  {
+   "launch": 6,
+   "prompt": "Escribe un texto de unas 400 palabras en español sobre la historia del tango en Buenos Aires.",
+   "kind": "prose",
+   "effort": "low",
+   "gen_tok": 600,
+   "decode_tps": 37.26,
+   "draft_n": 1206,
+   "draft_acc": 297
+  },
+  {
+   "launch": 6,
+   "prompt": "A train leaves at 09:40 and travels 237 km at 79 km/h. A second train leaves the same station at 10:10 on the same track at 94.8 km/h. At what clock time does it catch the first?",
+   "kind": "think",
+   "effort": "xhigh",
+   "gen_tok": 524,
+   "decode_tps": 70.85,
+   "draft_n": 532,
+   "draft_acc": 391
+  },
+  {
+   "launch": 6,
+   "prompt": "A train leaves at 09:40 and travels 237 km at 79 km/h. A second train leaves the same station at 10:10 on the same track at 94.8 km/h. At what clock time does it catch the first?",
+   "kind": "think",
+   "effort": "xhigh",
+   "gen_tok": 590,
+   "decode_tps": 72.47,
+   "draft_n": 588,
+   "draft_acc": 445
+  },
+  {
+   "launch": 6,
+   "prompt": "Design a SQL schema and one query to find customers whose monthly spend dropped for three consecutive months. Consider gaps in the data.",
+   "kind": "think",
+   "effort": "xhigh",
+   "gen_tok": 600,
+   "decode_tps": 48.7,
+   "draft_n": 891,
+   "draft_acc": 376
+  },
+  {
+   "launch": 6,
+   "prompt": "Design a SQL schema and one query to find customers whose monthly spend dropped for three consecutive months. Consider gaps in the data.",
+   "kind": "think",
+   "effort": "xhigh",
+   "gen_tok": 600,
+   "decode_tps": 48.1,
+   "draft_n": 900,
+   "draft_acc": 373
+  }
+ ],
+ "notes": "Greedy vs probabilistic MTP drafting at temp 1.0 (--spec-draft-sampling, llama.cpp #27694). Six prompts, up to 600 tokens, 36 requests over 3 server launches rotated between setups. tok/s weighs the prompts equally: compare only within this suite. Second run, vs greedy n-max 3: probabilistic n-max 3 +6.7% (95% bootstrap CI +4.6 to +8.7), probabilistic n-max 4 -6.1% (-8.1 to -4.2).",
+ "source": {
+  "path": "results/draft-ab-qwen4-1223-r2-probabilistic-n4.json",
+  "format": "draft_ab",
+  "sha256": "b1b5f867e619874ebbfffb3d3c59f921b39fcf11063b62e9dee006696bd11ed1",
+  "rule": "results/draft-ab-qwen4-1223-r2-probabilistic-n4.json"
+ }
+}

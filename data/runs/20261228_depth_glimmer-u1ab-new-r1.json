@@ -1,0 +1,178 @@
+{
+ "schema": "ailab.run/v1",
+ "run_id": "20261228_depth_glimmer-u1ab-new-r1",
+ "label": "glimmer-u1ab-new-r1",
+ "suite": "depth",
+ "date": "2026-12-28T01:32:04",
+ "date_source": "mtime",
+ "status": "ok",
+ "setup_id": "muse-glimmer-1.5-30b/u1-df7",
+ "hardware_id": "evo-x2",
+ "hardware_epoch": {
+  "from": "2026-10-09",
+  "gtt_gib": 84
+ },
+ "confidence": "high",
+ "params": {
+  "harness": "bench_depth.py"
+ },
+ "metrics": [
+  {
+   "name": "prefill_tps",
+   "value": 320.5,
+   "unit": "tok/s",
+   "depth": 13768
+  },
+  {
+   "name": "decode_tps",
+   "value": 31.42,
+   "unit": "tok/s",
+   "depth": 13768
+  },
+  {
+   "name": "prefill_tps",
+   "value": 308.7,
+   "unit": "tok/s",
+   "depth": 27368
+  },
+  {
+   "name": "decode_tps",
+   "value": 29.62,
+   "unit": "tok/s",
+   "depth": 27368
+  }
+ ],
+ "observed_config": [
+  {
+   "source": "stamp.py",
+   "build_commit": "d99afc58e",
+   "build_number": 13743,
+   "model_path": "<models>/glimmer/meta-Muse-Glimmer-1.5-30B-GGUF/Muse-Glimmer-1.5-30B-INT4-Q4_K.gguf",
+   "n_ctx": 131072,
+   "default_params": {
+    "temperature": 1.0,
+    "top_k": 64,
+    "top_p": 0.949999988079071,
+    "min_p": 0.0,
+    "presence_penalty": 0.0,
+    "repeat_penalty": 1.0,
+    "samplers": [
+     "penalties",
+     "dry",
+     "top_n_sigma",
+     "top_k",
+     "typ_p",
+     "top_p",
+     "min_p",
+     "xtc",
+     "temperature"
+    ],
+    "reasoning_format": "none",
+    "speculative.types": "none",
+    "lora": [],
+    "chat_format": "Content-only",
+    "max_tokens": -1,
+    "n_predict": -1
+   },
+   "lora_adapters": [],
+   "argv": [
+    "<contrib>/builds/unified/u1-33873-34997-33921/bin/llama-server",
+    "-m",
+    "<models>/glimmer/meta-Muse-Glimmer-1.5-30B-GGUF/Muse-Glimmer-1.5-30B-INT4-Q4_K.gguf",
+    "--host",
+    "0.0.0.0",
+    "--port",
+    "8999",
+    "-c",
+    "131072",
+    "--temp",
+    "1.0",
+    "-ngl",
+    "999",
+    "--threads",
+    "24",
+    "--threads-batch",
+    "24",
+    "--batch-size",
+    "2048",
+    "--ubatch-size",
+    "1024",
+    "--parallel",
+    "1",
+    "--cont-batching",
+    "--flash-attn",
+    "1",
+    "--cache-type-k",
+    "f16",
+    "--cache-type-v",
+    "f16",
+    "--metrics",
+    "--load-mode",
+    "none",
+    "--no-warmup",
+    "--top-p",
+    "0.95",
+    "--top-k",
+    "64",
+    "--min-p",
+    "0.0",
+    "--jinja",
+    "-fa",
+    "on",
+    "--reasoning-effort",
+    "xhigh",
+    "--model-draft",
+    "<models>/glimmer/meta-Muse-Glimmer-1.5-30B-GGUF/dflash-Muse-Glimmer-1.5-30B-INT4-Q4_K.gguf",
+    "--spec-type",
+    "draft-dflash",
+    "--spec-draft-n-max",
+    "7",
+    "-ngld",
+    "999",
+    "--mmproj",
+    "<models>/glimmer/meta-Muse-Glimmer-1.5-30B-GGUF/mmproj-Muse-Glimmer-1.5-30B-INT4.gguf",
+    "--image-max-tokens",
+    "4096",
+    "--alias",
+    "Muse-Glimmer-1.5-30B"
+   ],
+   "toolbox": "llama-build-rocm723",
+   "build_version": "d99afc58e local merge: master fd36a77cf (2026-12-27) + open PRs #33873, #34997, #33921 + local.patch\nlocal.patch: MTP draft list for Qwen4 (only active when LLAMA_DRAFT_LIST is set) and a one-line constructor fix for #33873 on this master",
+   "host": {
+    "kernel": "7.3.4-300.fc45.x86_64",
+    "cmdline": "amd_iommu=off ttm.pages_limit=22020096 amdgpu.gttsize=86016",
+    "gtt_gib": "84",
+    "firmware": "linux-firmware-20261019-1.fc45.noarch",
+    "toolbox_runtime": "7.2.53211-c2d9476115"
+   },
+   "stamped_at": "2026-12-28T01:32:05"
+  }
+ ],
+ "items": [
+  {
+   "target": 16000,
+   "prompt_tok": 13768,
+   "prefill_tps": 320.5,
+   "gen_tok": 300,
+   "decode_tps": 31.42,
+   "draft_n": 624,
+   "draft_acc": 208
+  },
+  {
+   "target": 32000,
+   "prompt_tok": 27368,
+   "prefill_tps": 308.7,
+   "gen_tok": 300,
+   "decode_tps": 29.62,
+   "draft_n": 656,
+   "draft_acc": 204
+  }
+ ],
+ "notes": "Build comparison, same evening and config: previous build (old) against the unified build u1 (new). Two rounds, alternating.",
+ "source": {
+  "path": "results/depth-glimmer-u1ab-new-r1.json",
+  "format": "depth",
+  "sha256": "c448a0a3a2b8132cabe56d018ccd069aff3adb337226d8b83ef53a64d8188305",
+  "rule": "results/speed-glimmer-u1ab-new-r*.json"
+ }
+}

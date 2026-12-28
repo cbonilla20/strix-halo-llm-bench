@@ -1,0 +1,182 @@
+{
+ "schema": "ailab.run/v1",
+ "run_id": "20261228_depth_qwen4-u1ab-new-r2",
+ "label": "qwen4-u1ab-new-r2",
+ "suite": "depth",
+ "date": "2026-12-28T00:50:42",
+ "date_source": "mtime",
+ "status": "ok",
+ "setup_id": "qwen4-35b-a3b/u1-draftlist-mtp3-prob",
+ "hardware_id": "evo-x2",
+ "hardware_epoch": {
+  "from": "2026-10-09",
+  "gtt_gib": 84
+ },
+ "confidence": "high",
+ "params": {
+  "harness": "bench_depth.py"
+ },
+ "metrics": [
+  {
+   "name": "prefill_tps",
+   "value": 986.4,
+   "unit": "tok/s",
+   "depth": 16924
+  },
+  {
+   "name": "decode_tps",
+   "value": 67.11,
+   "unit": "tok/s",
+   "depth": 16924
+  },
+  {
+   "name": "prefill_tps",
+   "value": 939.2,
+   "unit": "tok/s",
+   "depth": 34023
+  },
+  {
+   "name": "decode_tps",
+   "value": 73.94,
+   "unit": "tok/s",
+   "depth": 34023
+  }
+ ],
+ "observed_config": [
+  {
+   "source": "stamp.py",
+   "build_commit": "d99afc58e",
+   "build_number": 13743,
+   "model_path": "<models>/qwen4/unsloth-Qwen4-35B-A3B-GGUF/UD-Q6_K_XL-mtp1207/Qwen4-35B-A3B-UD-Q6_K_XL-00001-of-00002.gguf",
+   "n_ctx": 131072,
+   "default_params": {
+    "temperature": 0.6000000238418579,
+    "top_k": 20,
+    "top_p": 0.949999988079071,
+    "min_p": 0.0,
+    "presence_penalty": 0.0,
+    "repeat_penalty": 1.0,
+    "samplers": [
+     "penalties",
+     "dry",
+     "top_n_sigma",
+     "top_k",
+     "typ_p",
+     "top_p",
+     "min_p",
+     "xtc",
+     "temperature"
+    ],
+    "reasoning_format": "none",
+    "speculative.types": "none",
+    "lora": [],
+    "chat_format": "Content-only",
+    "max_tokens": -1,
+    "n_predict": -1
+   },
+   "lora_adapters": [
+    {
+     "id": 0,
+     "path": "<models>/qwen4/lora/qwen4-35b-a3b-multilingual-fix.gguf",
+     "scale": 0.699999988079071,
+     "task_name": "",
+     "prompt_prefix": ""
+    }
+   ],
+   "argv": [
+    "<contrib>/builds/unified/u1-33873-34997-33921/bin/llama-server",
+    "-m",
+    "<models>/qwen4/unsloth-Qwen4-35B-A3B-GGUF/UD-Q6_K_XL-mtp1207/Qwen4-35B-A3B-UD-Q6_K_XL-00001-of-00002.gguf",
+    "--host",
+    "0.0.0.0",
+    "--port",
+    "8999",
+    "-c",
+    "131072",
+    "--temp",
+    "0.6",
+    "-ngl",
+    "999",
+    "--threads",
+    "24",
+    "--threads-batch",
+    "24",
+    "--batch-size",
+    "2048",
+    "--ubatch-size",
+    "1024",
+    "--parallel",
+    "1",
+    "--cont-batching",
+    "--flash-attn",
+    "1",
+    "--cache-type-k",
+    "f16",
+    "--cache-type-v",
+    "f16",
+    "--metrics",
+    "--load-mode",
+    "none",
+    "--no-warmup",
+    "--top-p",
+    "0.95",
+    "--top-k",
+    "20",
+    "--min-p",
+    "0.0",
+    "--jinja",
+    "--spec-type",
+    "draft-mtp",
+    "--spec-draft-n-max",
+    "3",
+    "--spec-draft-sampling",
+    "probabilistic",
+    "--reasoning-effort",
+    "xhigh",
+    "--mmproj",
+    "<models>/qwen4/unsloth-Qwen4-35B-A3B-GGUF/mmproj-F16.gguf",
+    "--lora-scaled",
+    "<models>/qwen4/lora/qwen4-35b-a3b-multilingual-fix.gguf:0.7",
+    "--alias",
+    "Qwen4-35B-A3B"
+   ],
+   "toolbox": "llama-build-rocm723",
+   "build_version": "d99afc58e local merge: master fd36a77cf (2026-12-27) + open PRs #33873, #34997, #33921 + local.patch\nlocal.patch: MTP draft list for Qwen4 (only active when LLAMA_DRAFT_LIST is set) and a one-line constructor fix for #33873 on this master",
+   "host": {
+    "kernel": "7.3.4-300.fc45.x86_64",
+    "cmdline": "amd_iommu=off ttm.pages_limit=22020096 amdgpu.gttsize=86016",
+    "gtt_gib": "84",
+    "firmware": "linux-firmware-20261019-1.fc45.noarch",
+    "toolbox_runtime": "7.2.53211-c2d9476115"
+   },
+   "stamped_at": "2026-12-28T00:50:43"
+  }
+ ],
+ "items": [
+  {
+   "target": 16000,
+   "prompt_tok": 16924,
+   "prefill_tps": 986.4,
+   "gen_tok": 300,
+   "decode_tps": 67.11,
+   "draft_n": 319,
+   "draft_acc": 192
+  },
+  {
+   "target": 32000,
+   "prompt_tok": 34023,
+   "prefill_tps": 939.2,
+   "gen_tok": 300,
+   "decode_tps": 73.94,
+   "draft_n": 277,
+   "draft_acc": 206
+  }
+ ],
+ "notes": "Build comparison, same evening and config: previous build (old) against the unified build u1 (new). Two rounds, alternating.",
+ "source": {
+  "path": "results/depth-qwen4-u1ab-new-r2.json",
+  "format": "depth",
+  "sha256": "c76641a052349f5dffb94af02f77f7f14cea1fb266286a3fd6c9239ee4aab5f8",
+  "rule": "results/speed-qwen4-u1ab-new-r*.json"
+ }
+}

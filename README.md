@@ -63,9 +63,9 @@ so cells in one row can come from different setups (build, flags). Every run, se
 | :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | gpt-oss-120b · MXFP4 | ROCm | 50.6 | 41.6 | 962.4 | 50.0 | 50.4 | 36.8 | 54/56 | 47/56 | 251.168 |
 | Inkling 2 Mini · APEX-I-Quality | ROCm | 35.7 | 33.1 | 774.1 | 35.2 | 28.5 | 30.4 | 56/56 | 50/56 | 6.915 |
-| Muse Glimmer 1.5 30B · INT4-Q4_K | ROCm | 13.5 | 13.2 | 394.6 | 13.6 | 44.2 | 32.6 † | 56/56 | 48/56 | 7.051 |
-| NemoChonk-Nano-95B-A7B-Preview · MXFP4 (experts) + Q8_0 | ROCm | 29.4 | 28.1 | 582.3 | 29.0 | 38.0 | 34.6 † | 56/56 | 53/56 | 6.680 |
-| Qwen4-35B-A3B · UD-Q6_K_XL | ROCm | 42.3 | 38.3 | 1,216.0 | — | 63.7 | 46.5 † | 52/56 | 48/56 | 7.142 |
+| Muse Glimmer 1.5 30B · INT4-Q4_K | ROCm | 13.6 | 13.2 | 407.3 | 13.6 | 44.6 | 28.4 † | 56/56 | 48/56 | 7.051 |
+| NemoChonk-Nano-95B-A7B-Preview · MXFP4 (experts) + Q8_0 | ROCm | 30.7 | 29.3 | 723.8 | 29.0 | 40.7 | 35.6 † | 56/56 | 53/56 | 6.680 |
+| Qwen4-35B-A3B · UD-Q6_K_XL | ROCm | 43.9 | 39.2 | 1,218.0 | — | 79.6 | 73.9 † | 51/56 | 48/56 | 7.142 |
 | Qwen3.8-27B · Q6_K | ROCm | 9.1 | — | — | — | 16.9 | 14.8 † | 56/56 | 48/56 | — |
 | Inkling 2 Mini · APEX-I-Quality | Vulkan | 20.8 | 18.0 | — | 20.2 | — | — | — | — | — |
 | Swift-Qwen4-35B-A3B · Q6_K_XL | ROCm | — | — | — | — | 65.7 | — | 51/56 | 48/56 | — |

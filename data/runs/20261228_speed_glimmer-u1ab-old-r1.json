@@ -1,0 +1,265 @@
+{
+ "schema": "ailab.run/v1",
+ "run_id": "20261228_speed_glimmer-u1ab-old-r1",
+ "label": "glimmer-u1ab-old-r1",
+ "suite": "speed",
+ "date": "2026-12-28T01:20:08",
+ "date_source": "mtime",
+ "status": "ok",
+ "setup_id": "muse-glimmer-1.5-30b/g1-df7",
+ "hardware_id": "evo-x2",
+ "hardware_epoch": {
+  "from": "2026-10-09",
+  "gtt_gib": 84
+ },
+ "confidence": "high",
+ "params": {
+  "harness": "bench_speed.py"
+ },
+ "metrics": [
+  {
+   "name": "decode_tps_median",
+   "value": 43.42,
+   "unit": "tok/s"
+  },
+  {
+   "name": "decode_tps_min",
+   "value": 24.32,
+   "unit": "tok/s"
+  },
+  {
+   "name": "decode_tps_max",
+   "value": 48.01,
+   "unit": "tok/s"
+  },
+  {
+   "name": "decode_tps_mean",
+   "value": 39.1,
+   "unit": "tok/s"
+  },
+  {
+   "name": "decode_tps_median",
+   "value": 43.42,
+   "unit": "tok/s",
+   "prompt": "code"
+  },
+  {
+   "name": "decode_tps_median",
+   "value": 26.7,
+   "unit": "tok/s",
+   "prompt": "prose"
+  },
+  {
+   "name": "decode_tps_median",
+   "value": 47.18,
+   "unit": "tok/s",
+   "prompt": "reason"
+  },
+  {
+   "name": "prefill_tps",
+   "value": 320.5,
+   "unit": "tok/s",
+   "depth": 8865
+  },
+  {
+   "name": "draft_accept_rate",
+   "value": 0.391
+  },
+  {
+   "name": "draft_tokens",
+   "value": 6859
+  },
+  {
+   "name": "sanity_checks_passed",
+   "value": 3,
+   "n": 3
+  }
+ ],
+ "observed_config": [
+  {
+   "source": "stamp.py",
+   "build_commit": "8f3abefc7",
+   "build_number": 13516,
+   "model_path": "<models>/glimmer/meta-Muse-Glimmer-1.5-30B-GGUF/Muse-Glimmer-1.5-30B-INT4-Q4_K.gguf",
+   "n_ctx": 131072,
+   "default_params": {
+    "temperature": 1.0,
+    "top_k": 64,
+    "top_p": 0.949999988079071,
+    "min_p": 0.0,
+    "presence_penalty": 0.0,
+    "repeat_penalty": 1.0,
+    "samplers": [
+     "penalties",
+     "dry",
+     "top_n_sigma",
+     "top_k",
+     "typ_p",
+     "top_p",
+     "min_p",
+     "xtc",
+     "temperature"
+    ],
+    "reasoning_format": "none",
+    "speculative.types": "none",
+    "lora": [],
+    "chat_format": "Content-only",
+    "max_tokens": -1,
+    "n_predict": -1
+   },
+   "lora_adapters": [],
+   "argv": [
+    "<contrib>/builds/glimmer/g1-master/bin/llama-server",
+    "-m",
+    "<models>/glimmer/meta-Muse-Glimmer-1.5-30B-GGUF/Muse-Glimmer-1.5-30B-INT4-Q4_K.gguf",
+    "--host",
+    "0.0.0.0",
+    "--port",
+    "8999",
+    "-c",
+    "131072",
+    "--temp",
+    "1.0",
+    "-ngl",
+    "999",
+    "--threads",
+    "24",
+    "--threads-batch",
+    "24",
+    "--batch-size",
+    "2048",
+    "--ubatch-size",
+    "1024",
+    "--parallel",
+    "1",
+    "--cont-batching",
+    "--flash-attn",
+    "1",
+    "--cache-type-k",
+    "f16",
+    "--cache-type-v",
+    "f16",
+    "--metrics",
+    "--load-mode",
+    "none",
+    "--no-warmup",
+    "--top-p",
+    "0.95",
+    "--top-k",
+    "64",
+    "--min-p",
+    "0.0",
+    "--jinja",
+    "-fa",
+    "on",
+    "--reasoning-effort",
+    "xhigh",
+    "--model-draft",
+    "<models>/glimmer/meta-Muse-Glimmer-1.5-30B-GGUF/dflash-Muse-Glimmer-1.5-30B-INT4-Q4_K.gguf",
+    "--spec-type",
+    "draft-dflash",
+    "--spec-draft-n-max",
+    "7",
+    "-ngld",
+    "999",
+    "--mmproj",
+    "<models>/glimmer/meta-Muse-Glimmer-1.5-30B-GGUF/mmproj-Muse-Glimmer-1.5-30B-INT4.gguf",
+    "--image-max-tokens",
+    "4096",
+    "--alias",
+    "Muse-Glimmer-1.5-30B"
+   ],
+   "toolbox": "llama-build-rocm723",
+   "build_version": "8f3abefc7 llama: re-create the KV cache when flash attention resolves to disabled (performance and layout bug) (#26460)\n8f3abefc7 llama: re-create the KV cache when flash attention resolves to disabled (performance and layout bug) (#26460)",
+   "host": {
+    "kernel": "7.3.4-300.fc45.x86_64",
+    "cmdline": "amd_iommu=off ttm.pages_limit=22020096 amdgpu.gttsize=86016",
+    "gtt_gib": "84",
+    "firmware": "linux-firmware-20261019-1.fc45.noarch",
+    "toolbox_runtime": "7.2.53211-c2d9476115"
+   },
+   "stamped_at": "2026-12-28T01:20:08"
+  }
+ ],
+ "items": [
+  {
+   "prompt": "code",
+   "rep": 0,
+   "gen_tok": 700,
+   "decode_tps": 41.98,
+   "draft_n": 1161,
+   "draft_acc": 533,
+   "wall_s": 16.94
+  },
+  {
+   "prompt": "code",
+   "rep": 1,
+   "gen_tok": 700,
+   "decode_tps": 44.86,
+   "draft_n": 1072,
+   "draft_acc": 545,
+   "wall_s": 15.8
+  },
+  {
+   "prompt": "prose",
+   "rep": 0,
+   "gen_tok": 700,
+   "decode_tps": 29.08,
+   "draft_n": 1686,
+   "draft_acc": 458,
+   "wall_s": 24.41
+  },
+  {
+   "prompt": "prose",
+   "rep": 1,
+   "gen_tok": 443,
+   "decode_tps": 24.32,
+   "draft_n": 1281,
+   "draft_acc": 259,
+   "wall_s": 18.54
+  },
+  {
+   "prompt": "reason",
+   "rep": 0,
+   "gen_tok": 528,
+   "decode_tps": 46.34,
+   "draft_n": 791,
+   "draft_acc": 414,
+   "wall_s": 11.74
+  },
+  {
+   "prompt": "reason",
+   "rep": 1,
+   "gen_tok": 600,
+   "decode_tps": 48.01,
+   "draft_n": 868,
+   "draft_acc": 475,
+   "wall_s": 12.72
+  },
+  {
+   "check": "What is 17 * 23? Reply with the number only.",
+   "want": "391",
+   "got": "391",
+   "ok": true
+  },
+  {
+   "check": "What is the capital of Australia? One word.",
+   "want": "canberra",
+   "got": "Canberra",
+   "ok": true
+  },
+  {
+   "check": "Reverse the string 'lattice'. Reply with the result only.",
+   "want": "ecittal",
+   "got": "ecittal",
+   "ok": true
+  }
+ ],
+ "notes": "Build comparison, same evening and config: previous build (old) against the unified build u1 (new). Two rounds, alternating.",
+ "source": {
+  "path": "results/speed-glimmer-u1ab-old-r1.json",
+  "format": "speed",
+  "sha256": "93f6bb3722f6e744e20254197e4a6a4ad7c23979aceafa9cb81b8d55f21f9f81",
+  "rule": "results/speed-glimmer-u1ab-old-r*.json"
+ }
+}

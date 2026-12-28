@@ -2486,7 +2486,7 @@
   "id": "gpt-oss-120b/n1-nospec",
   "hardware": "evo-x2",
   "evidence": [
-   "lab-configs/gpt-oss-120b.sh"
+   "archive/configs-removed-models-2026-12-24.tar.gz:lab-configs/gpt-oss-120b.sh"
   ],
   "notes": "No drafter (spec_n=0), reasoning effort high.",
   "model": {
@@ -2773,7 +2773,7 @@
   "id": "gpt-oss-120b/n1-eagle32",
   "hardware": "evo-x2",
   "evidence": [
-   "lab-configs/_ab-gptoss-n2.sh"
+   "archive/configs-removed-models-2026-12-24.tar.gz:lab-configs/_ab-gptoss-n2.sh"
   ],
   "notes": "draft-eagle3 drafter (eagle3-gpt-oss-120b-Q8_0.gguf), n-max 2.",
   "model": {
@@ -2816,7 +2816,7 @@
   "id": "gpt-oss-120b/n1-eagle34",
   "hardware": "evo-x2",
   "evidence": [
-   "lab-configs/_ab-gptoss-n4.sh"
+   "archive/configs-removed-models-2026-12-24.tar.gz:lab-configs/_ab-gptoss-n4.sh"
   ],
   "notes": "draft-eagle3 drafter (eagle3-gpt-oss-120b-Q8_0.gguf), n-max 4.",
   "model": {
@@ -2859,7 +2859,7 @@
   "id": "gpt-oss-120b/n1-eagle37",
   "hardware": "evo-x2",
   "evidence": [
-   "lab-configs/_ab-gptoss-n7.sh"
+   "archive/configs-removed-models-2026-12-24.tar.gz:lab-configs/_ab-gptoss-n7.sh"
   ],
   "notes": "draft-eagle3 drafter (eagle3-gpt-oss-120b-Q8_0.gguf), n-max 7.",
   "model": {
@@ -4417,7 +4417,7 @@
   "id": "qwen4-35b-a3b/m6-df2-n2",
   "hardware": "evo-x2",
   "evidence": [
-   "lab-configs/_ab-m6-df2-n2.sh",
+   "archive/configs-removed-models-2026-12-24.tar.gz:lab-configs/_ab-m6-df2-n2.sh",
    "memory:project_upstream_issue_map",
    "ssh ai-lab: ls models/qwen4/dflash2 (dflash-Qwen4-35B-A3B-Q8_0-attn.gguf, 431124608 bytes, 2026-12-16 18:50)"
   ],
@@ -4485,7 +4485,7 @@
   "id": "qwen4-35b-a3b/m6-df2-n3",
   "hardware": "evo-x2",
   "evidence": [
-   "lab-configs/_ab-m6-df2-n3.sh"
+   "archive/configs-removed-models-2026-12-24.tar.gz:lab-configs/_ab-m6-df2-n3.sh"
   ],
   "notes": "DFlash2 (attn tap) n-max 3.",
   "model": {
@@ -4551,7 +4551,7 @@
   "id": "qwen4-35b-a3b/m6-df2-n4",
   "hardware": "evo-x2",
   "evidence": [
-   "lab-configs/_ab-m6-df2-n4.sh"
+   "archive/configs-removed-models-2026-12-24.tar.gz:lab-configs/_ab-m6-df2-n4.sh"
   ],
   "notes": "DFlash2 (attn tap) n-max 4.",
   "model": {
@@ -4617,7 +4617,7 @@
   "id": "qwen4-35b-a3b/m6-df2-n5",
   "hardware": "evo-x2",
   "evidence": [
-   "lab-configs/_ab-m6-df2-n5.sh"
+   "archive/configs-removed-models-2026-12-24.tar.gz:lab-configs/_ab-m6-df2-n5.sh"
   ],
   "notes": "DFlash2 (attn tap) n-max 5.",
   "model": {
@@ -4683,7 +4683,7 @@
   "id": "qwen4-35b-a3b/m6-df2-n7",
   "hardware": "evo-x2",
   "evidence": [
-   "lab-configs/_ab-m6-df2-n7.sh"
+   "archive/configs-removed-models-2026-12-24.tar.gz:lab-configs/_ab-m6-df2-n7.sh"
   ],
   "notes": "DFlash2 (attn tap) n-max 7 (the depth the #33695 Blackwell numbers used).",
   "model": {
@@ -4749,7 +4749,7 @@
   "id": "qwen4-35b-a3b/m6-df2raw-n7",
   "hardware": "evo-x2",
   "evidence": [
-   "lab-configs/_ab-m6-df2raw-n7.sh",
+   "archive/configs-removed-models-2026-12-24.tar.gz:lab-configs/_ab-m6-df2raw-n7.sh",
    "memory:project_upstream_issue_map",
    "ssh ai-lab: ls models/qwen4/dflash2/MTP (431124544 bytes)"
   ],
@@ -4873,6 +4873,591 @@
   },
   "confidence": "high"
  },
+ "qwen4-35b-a3b/m5-mtp1207-mtp3-prob": {
+  "id": "qwen4-35b-a3b/m5-mtp1207-mtp3-prob",
+  "hardware": "evo-x2",
+  "evidence": [
+   "results/draft-ab-qwen4-1223-r2-probabilistic-n3.prov.json",
+   "bench-draft/README.md"
+  ],
+  "notes": "Dec-7 MTP, n-max 3, --spec-draft-sampling probabilistic (llama.cpp #27694).",
+  "model": {
+   "name": "Qwen4-35B-A3B",
+   "family": "Qwen4",
+   "arch": "qwen4exp MoE: 35B total, 3B active; 3x Gated DeltaNet + 1x Qwen Sparse Attention per block, 256 experts (8+1 active), 20B n-gram engram table, 1-layer MTP head",
+   "repo": "unsloth/Qwen4-35B-A3B-GGUF",
+   "quant": "UD-Q6_K_XL",
+   "file": "UD-Q6_K_XL-mtp1207/Qwen4-35B-A3B-UD-Q6_K_XL-00001-of-00002.gguf",
+   "size_gib": 48.6,
+   "mods": [
+    "MTP head: Dec-7 release grafted with unsloth MTP/graft_mtp.py (MTP sha256 106ea147..., old 078773...)",
+    "mmproj-F16.gguf (vision projector)"
+   ],
+   "lora": {
+    "repo": "LPFchan/Qwen4-35B-A3B-Multilingual-Fix-LoRA",
+    "revision": "2e357d56",
+    "scale": 0.7
+   }
+  },
+  "engine": {
+   "name": "llama.cpp",
+   "backend": "ROCm",
+   "backend_version": "ROCm 7.2.3 (HIP 7.2.53211-c2d9476115 at the 2026-12-19 snapshot)",
+   "toolbox": "llama-build-rocm723",
+   "commit": "4276af8fc",
+   "base_commit": "1f48d0c2d",
+   "prs": [
+    33873,
+    34386
+   ],
+   "build_tag": "m5-33873-34386"
+  },
+  "server": {
+   "ctx_size": 131072,
+   "batch": 2048,
+   "ubatch": 1024,
+   "cache_k": "f16",
+   "cache_v": "f16",
+   "flash_attn": true,
+   "threads": 24,
+   "threads_batch": 24,
+   "gpu_layers": 999,
+   "parallel": 1,
+   "load_mode": "none",
+   "sampling": {
+    "temp": 1.0,
+    "top_p": 0.95,
+    "top_k": 20,
+    "min_p": 0.0
+   },
+   "extra_args": "--jinja --alias Qwen4-35B-A3B",
+   "reasoning_effort": "xhigh",
+   "spec": {
+    "type": "draft-mtp",
+    "n_max": 3,
+    "drafter": "MTP head inside the target GGUF",
+    "sampling": "probabilistic"
+   }
+  },
+  "confidence": "high"
+ },
+ "qwen4-35b-a3b/m5-mtp1207-mtp4-prob": {
+  "id": "qwen4-35b-a3b/m5-mtp1207-mtp4-prob",
+  "hardware": "evo-x2",
+  "evidence": [
+   "results/draft-ab-qwen4-1223-r2-probabilistic-n4.prov.json",
+   "bench-draft/README.md"
+  ],
+  "notes": "Dec-7 MTP, n-max 4, --spec-draft-sampling probabilistic (llama.cpp #27694).",
+  "model": {
+   "name": "Qwen4-35B-A3B",
+   "family": "Qwen4",
+   "arch": "qwen4exp MoE: 35B total, 3B active; 3x Gated DeltaNet + 1x Qwen Sparse Attention per block, 256 experts (8+1 active), 20B n-gram engram table, 1-layer MTP head",
+   "repo": "unsloth/Qwen4-35B-A3B-GGUF",
+   "quant": "UD-Q6_K_XL",
+   "file": "UD-Q6_K_XL-mtp1207/Qwen4-35B-A3B-UD-Q6_K_XL-00001-of-00002.gguf",
+   "size_gib": 48.6,
+   "mods": [
+    "MTP head: Dec-7 release grafted with unsloth MTP/graft_mtp.py (MTP sha256 106ea147..., old 078773...)",
+    "mmproj-F16.gguf (vision projector)"
+   ],
+   "lora": {
+    "repo": "LPFchan/Qwen4-35B-A3B-Multilingual-Fix-LoRA",
+    "revision": "2e357d56",
+    "scale": 0.7
+   }
+  },
+  "engine": {
+   "name": "llama.cpp",
+   "backend": "ROCm",
+   "backend_version": "ROCm 7.2.3 (HIP 7.2.53211-c2d9476115 at the 2026-12-19 snapshot)",
+   "toolbox": "llama-build-rocm723",
+   "commit": "4276af8fc",
+   "base_commit": "1f48d0c2d",
+   "prs": [
+    33873,
+    34386
+   ],
+   "build_tag": "m5-33873-34386"
+  },
+  "server": {
+   "ctx_size": 131072,
+   "batch": 2048,
+   "ubatch": 1024,
+   "cache_k": "f16",
+   "cache_v": "f16",
+   "flash_attn": true,
+   "threads": 24,
+   "threads_batch": 24,
+   "gpu_layers": 999,
+   "parallel": 1,
+   "load_mode": "none",
+   "sampling": {
+    "temp": 1.0,
+    "top_p": 0.95,
+    "top_k": 20,
+    "min_p": 0.0
+   },
+   "extra_args": "--jinja --alias Qwen4-35B-A3B",
+   "reasoning_effort": "xhigh",
+   "spec": {
+    "type": "draft-mtp",
+    "n_max": 4,
+    "drafter": "MTP head inside the target GGUF",
+    "sampling": "probabilistic"
+   }
+  },
+  "confidence": "high"
+ },
+ "qwen4-35b-a3b/m5-mtp1207-mtp3-prob-t06": {
+  "id": "qwen4-35b-a3b/m5-mtp1207-mtp3-prob-t06",
+  "hardware": "evo-x2",
+  "evidence": [
+   "observed:results/quality-qwen4-live-1224-t06-xhigh-v2-r1.prov.json"
+  ],
+  "notes": "Same as m5-mtp1207-mtp3-prob with server temp 0.6 (live setting since 2026-12-24).",
+  "model": {
+   "name": "Qwen4-35B-A3B",
+   "family": "Qwen4",
+   "arch": "qwen4exp MoE: 35B total, 3B active; 3x Gated DeltaNet + 1x Qwen Sparse Attention per block, 256 experts (8+1 active), 20B n-gram engram table, 1-layer MTP head",
+   "repo": "unsloth/Qwen4-35B-A3B-GGUF",
+   "quant": "UD-Q6_K_XL",
+   "file": "UD-Q6_K_XL-mtp1207/Qwen4-35B-A3B-UD-Q6_K_XL-00001-of-00002.gguf",
+   "size_gib": 48.6,
+   "mods": [
+    "MTP head: Dec-7 release grafted with unsloth MTP/graft_mtp.py (MTP sha256 106ea147..., old 078773...)",
+    "mmproj-F16.gguf (vision projector)"
+   ],
+   "lora": {
+    "repo": "LPFchan/Qwen4-35B-A3B-Multilingual-Fix-LoRA",
+    "revision": "2e357d56",
+    "scale": 0.7
+   }
+  },
+  "engine": {
+   "name": "llama.cpp",
+   "backend": "ROCm",
+   "backend_version": "ROCm 7.2.3 (HIP 7.2.53211-c2d9476115 at the 2026-12-19 snapshot)",
+   "toolbox": "llama-build-rocm723",
+   "commit": "4276af8fc",
+   "base_commit": "1f48d0c2d",
+   "prs": [
+    33873,
+    34386
+   ],
+   "build_tag": "m5-33873-34386"
+  },
+  "server": {
+   "ctx_size": 131072,
+   "batch": 2048,
+   "ubatch": 1024,
+   "cache_k": "f16",
+   "cache_v": "f16",
+   "flash_attn": true,
+   "threads": 24,
+   "threads_batch": 24,
+   "gpu_layers": 999,
+   "parallel": 1,
+   "load_mode": "none",
+   "sampling": {
+    "temp": 0.6,
+    "top_p": 0.95,
+    "top_k": 20,
+    "min_p": 0.0
+   },
+   "extra_args": "--jinja --alias Qwen4-35B-A3B",
+   "reasoning_effort": "xhigh",
+   "spec": {
+    "type": "draft-mtp",
+    "n_max": 3,
+    "drafter": "MTP head inside the target GGUF",
+    "sampling": "probabilistic"
+   }
+  },
+  "confidence": "high"
+ },
+ "qwen4-35b-a3b/m5-draftlist-mtp3-prob": {
+  "id": "qwen4-35b-a3b/m5-draftlist-mtp3-prob",
+  "hardware": "evo-x2",
+  "evidence": [
+   "wsp/draft-time/README.md",
+   "observed:results/speed-qwen4-u1ab-old-r1.prov.json"
+  ],
+  "notes": "MTP drafting scores only a fixed list of 32,768 tokens instead of all 248,320 (local patch, not in llama.cpp); the full model still checks every token. m5 build, temp 0.6.",
+  "model": {
+   "name": "Qwen4-35B-A3B",
+   "family": "Qwen4",
+   "arch": "qwen4exp MoE: 35B total, 3B active; 3x Gated DeltaNet + 1x Qwen Sparse Attention per block, 256 experts (8+1 active), 20B n-gram engram table, 1-layer MTP head",
+   "repo": "unsloth/Qwen4-35B-A3B-GGUF",
+   "quant": "UD-Q6_K_XL",
+   "file": "UD-Q6_K_XL-mtp1207/Qwen4-35B-A3B-UD-Q6_K_XL-00001-of-00002.gguf",
+   "size_gib": 48.6,
+   "mods": [
+    "MTP head: Dec-7 release grafted with unsloth MTP/graft_mtp.py (MTP sha256 106ea147..., old 078773...)",
+    "mmproj-F16.gguf (vision projector)"
+   ],
+   "lora": {
+    "repo": "LPFchan/Qwen4-35B-A3B-Multilingual-Fix-LoRA",
+    "revision": "2e357d56",
+    "scale": 0.7
+   }
+  },
+  "engine": {
+   "name": "llama.cpp",
+   "backend": "ROCm",
+   "backend_version": "ROCm 7.2.3 (HIP 7.2.53211-c2d9476115 at the 2026-12-19 snapshot)",
+   "toolbox": "llama-build-rocm723",
+   "commit": "4276af8fc",
+   "base_commit": "1f48d0c2d",
+   "prs": [
+    33873,
+    34386
+   ],
+   "build_tag": "m5-33873-34386-draftlist"
+  },
+  "server": {
+   "ctx_size": 131072,
+   "batch": 2048,
+   "ubatch": 1024,
+   "cache_k": "f16",
+   "cache_v": "f16",
+   "flash_attn": true,
+   "threads": 24,
+   "threads_batch": 24,
+   "gpu_layers": 999,
+   "parallel": 1,
+   "load_mode": "none",
+   "sampling": {
+    "temp": 0.6,
+    "top_p": 0.95,
+    "top_k": 20,
+    "min_p": 0.0
+   },
+   "extra_args": "--jinja --alias Qwen4-35B-A3B",
+   "reasoning_effort": "xhigh",
+   "spec": {
+    "type": "draft-mtp",
+    "n_max": 3,
+    "drafter": "MTP head inside the target GGUF",
+    "sampling": "probabilistic",
+    "draft_list": 32768
+   }
+  },
+  "confidence": "high"
+ },
+ "qwen4-35b-a3b/u1-draftlist-mtp3-prob": {
+  "id": "qwen4-35b-a3b/u1-draftlist-mtp3-prob",
+  "hardware": "evo-x2",
+  "evidence": [
+   "lab-configs/qwen4-35b-a3b-u1.sh",
+   "observed:results/speed-qwen4-u1ab-new-r1.prov.json"
+  ],
+  "notes": "Commit d99afc58e is a local merge, not on GitHub: master fd36a77cf (2026-12-27) + open PRs #33873, #34997, #33921 + a small local patch (constructor fix for #33873; draft list for Qwen4 MTP, active only when its environment variable is set). MTP drafting scores only a fixed list of 32,768 tokens instead of all 248,320 (local patch, not in llama.cpp); the full model still checks every token.",
+  "model": {
+   "name": "Qwen4-35B-A3B",
+   "family": "Qwen4",
+   "arch": "qwen4exp MoE: 35B total, 3B active; 3x Gated DeltaNet + 1x Qwen Sparse Attention per block, 256 experts (8+1 active), 20B n-gram engram table, 1-layer MTP head",
+   "repo": "unsloth/Qwen4-35B-A3B-GGUF",
+   "quant": "UD-Q6_K_XL",
+   "file": "UD-Q6_K_XL-mtp1207/Qwen4-35B-A3B-UD-Q6_K_XL-00001-of-00002.gguf",
+   "size_gib": 48.6,
+   "mods": [
+    "MTP head: Dec-7 release grafted with unsloth MTP/graft_mtp.py (MTP sha256 106ea147..., old 078773...)",
+    "mmproj-F16.gguf (vision projector)"
+   ],
+   "lora": {
+    "repo": "LPFchan/Qwen4-35B-A3B-Multilingual-Fix-LoRA",
+    "revision": "2e357d56",
+    "scale": 0.7
+   }
+  },
+  "engine": {
+   "name": "llama.cpp",
+   "backend": "ROCm",
+   "backend_version": "ROCm 7.2.3 (HIP 7.2.53211-c2d9476115 at the 2026-12-19 snapshot)",
+   "toolbox": "llama-build-rocm723",
+   "commit": "d99afc58e",
+   "base_commit": "fd36a77cf",
+   "prs": [
+    33873,
+    34997,
+    33921
+   ],
+   "build_tag": "u1-33873-34997-33921",
+   "build_number": 13743
+  },
+  "server": {
+   "ctx_size": 131072,
+   "batch": 2048,
+   "ubatch": 1024,
+   "cache_k": "f16",
+   "cache_v": "f16",
+   "flash_attn": true,
+   "threads": 24,
+   "threads_batch": 24,
+   "gpu_layers": 999,
+   "parallel": 1,
+   "load_mode": "none",
+   "sampling": {
+    "temp": 0.6,
+    "top_p": 0.95,
+    "top_k": 20,
+    "min_p": 0.0
+   },
+   "extra_args": "--jinja --alias Qwen4-35B-A3B",
+   "reasoning_effort": "xhigh",
+   "spec": {
+    "type": "draft-mtp",
+    "n_max": 3,
+    "drafter": "MTP head inside the target GGUF",
+    "sampling": "probabilistic",
+    "draft_list": 32768
+   }
+  },
+  "confidence": "high"
+ },
+ "nemochonk-nano-95b/u1-mtp2": {
+  "id": "nemochonk-nano-95b/u1-mtp2",
+  "hardware": "evo-x2",
+  "evidence": [
+   "lab-configs/nemochonk-nano-95b-u1.sh",
+   "observed:results/speed-nemo-u1ab-new-r1.prov.json"
+  ],
+  "notes": "Commit d99afc58e is a local merge, not on GitHub: master fd36a77cf (2026-12-27) + open PRs #33873, #34997, #33921 + a small local patch (constructor fix for #33873; draft list for Qwen4 MTP, active only when its environment variable is set). Includes the merged #35314 (small-K MXFP4 kernel for gfx1151). MTP drafter, n-max 2.",
+  "model": {
+   "name": "NemoChonk-Nano-95B-A7B-Preview",
+   "family": "Mistral NemoChonk",
+   "arch": "MoE 95.2B total / 6.7B active, 512 routed + 1 shared expert (10 active), 1 MTP layer, 1M context",
+   "repo": "ggml-org/NemoChonk-Nano-95B-A7B-Preview-GGUF",
+   "quant": "MXFP4 (experts) + Q8_0",
+   "file": "NemoChonk-Nano-95B-A7B-Preview-MXFP4.gguf",
+   "size_gib": 49.7
+  },
+  "engine": {
+   "name": "llama.cpp",
+   "backend": "ROCm",
+   "toolbox": "llama-build-rocm723",
+   "commit": "d99afc58e",
+   "build_tag": "u1-33873-34997-33921",
+   "build_number": 13743,
+   "base_commit": "fd36a77cf",
+   "prs": [
+    33873,
+    34997,
+    33921
+   ]
+  },
+  "server": {
+   "ctx": 131072,
+   "batch": 2048,
+   "ubatch": 1024,
+   "cache_k": "f16",
+   "cache_v": "f16",
+   "flash_attn": true,
+   "threads": 24,
+   "gpu_layers": 999,
+   "load_mode": "none",
+   "parallel": 1,
+   "spec": {
+    "type": "draft-mtp",
+    "n_max": 2,
+    "drafter": "mtp-NemoChonk-Nano-95B-A7B-Preview-MXFP4.gguf"
+   }
+  },
+  "confidence": "high"
+ },
+ "muse-glimmer-1.5-30b/u1-df7": {
+  "id": "muse-glimmer-1.5-30b/u1-df7",
+  "hardware": "evo-x2",
+  "evidence": [
+   "lab-configs/glimmer15-30b-u1.sh",
+   "observed:results/speed-glimmer-u1ab-new-r1.prov.json"
+  ],
+  "notes": "Commit d99afc58e is a local merge, not on GitHub: master fd36a77cf (2026-12-27) + open PRs #33873, #34997, #33921 + a small local patch (constructor fix for #33873; draft list for Qwen4 MTP, active only when its environment variable is set). DFlash-2 drafter, n-max 7.",
+  "model": {
+   "name": "Muse Glimmer 1.5 30B",
+   "family": "Muse Glimmer",
+   "arch": "dense 29.6B causal transformer, 52 layers [SWA-2048 x3, global x1], GQA 32/2, head 128, ViT-G/14 perception encoder",
+   "repo": "meta-models/Muse-Glimmer-1.5-30B-GGUF",
+   "quant": "INT4-Q4_K (QAT codes, group 256)",
+   "file": "Muse-Glimmer-1.5-30B-INT4-Q4_K.gguf",
+   "size_gib": 14.6,
+   "mods": [
+    "mmproj-Muse-Glimmer-1.5-30B-INT4.gguf (vision projector)"
+   ]
+  },
+  "engine": {
+   "name": "llama.cpp",
+   "backend": "ROCm",
+   "toolbox": "llama-build-rocm723",
+   "commit": "d99afc58e",
+   "build_tag": "u1-33873-34997-33921",
+   "build_number": 13743,
+   "base_commit": "fd36a77cf",
+   "prs": [
+    33873,
+    34997,
+    33921
+   ]
+  },
+  "server": {
+   "ctx": 131072,
+   "batch": 2048,
+   "ubatch": 1024,
+   "cache_k": "f16",
+   "cache_v": "f16",
+   "flash_attn": true,
+   "threads": 24,
+   "gpu_layers": 999,
+   "load_mode": "none",
+   "parallel": 1,
+   "spec": {
+    "type": "draft-dflash2",
+    "n_max": 7,
+    "drafter": "dflash-Muse-Glimmer-1.5-30B-INT4-Q4_K.gguf"
+   }
+  },
+  "confidence": "high"
+ },
+ "nemochonk-nano-95b/u1-matrix": {
+  "id": "nemochonk-nano-95b/u1-matrix",
+  "hardware": "evo-x2",
+  "evidence": [
+   "observed:results/matrix/20261227-233816-nemochonk-nano-95b-u1-rocm-standard/bench.jsonl"
+  ],
+  "notes": "bench_matrix.py standard tier: f16 and q8_0 KV cells, pp512/pp4096/tg128 at depths 0/8K/16K/32K, 3 reps. Commit d99afc58e is a local merge, not on GitHub: master fd36a77cf (2026-12-27) + open PRs #33873, #34997, #33921 + a small local patch (constructor fix for #33873; draft list for Qwen4 MTP, active only when its environment variable is set).",
+  "model": {
+   "name": "NemoChonk-Nano-95B-A7B-Preview",
+   "family": "Mistral NemoChonk",
+   "arch": "MoE 95.2B total / 6.7B active, 512 routed + 1 shared expert (10 active), 1 MTP layer, 1M context",
+   "repo": "ggml-org/NemoChonk-Nano-95B-A7B-Preview-GGUF",
+   "quant": "MXFP4 (experts) + Q8_0",
+   "file": "NemoChonk-Nano-95B-A7B-Preview-MXFP4.gguf",
+   "size_gib": 49.7
+  },
+  "engine": {
+   "name": "llama.cpp",
+   "backend": "ROCm",
+   "toolbox": "llama-build-rocm723",
+   "commit": "d99afc58e",
+   "build_tag": "u1-33873-34997-33921",
+   "build_number": 13743,
+   "base_commit": "fd36a77cf",
+   "prs": [
+    33873,
+    34997,
+    33921
+   ]
+  },
+  "server": {
+   "ctx": 131072,
+   "batch": 2048,
+   "ubatch": 1024,
+   "cache_k": "f16",
+   "cache_v": "f16",
+   "flash_attn": true,
+   "threads": 24,
+   "gpu_layers": 999,
+   "load_mode": "none",
+   "parallel": 1,
+   "extra_args": "llama-bench (bench_matrix.py standard tier, f16 and q8_0 KV cells)"
+  },
+  "confidence": "high",
+  "model_class": "moe",
+  "power_profile": "Balanced"
+ },
+ "muse-glimmer-1.5-30b/u1-matrix": {
+  "id": "muse-glimmer-1.5-30b/u1-matrix",
+  "hardware": "evo-x2",
+  "evidence": [
+   "lab-configs/glimmer15-30b-u1.sh"
+  ],
+  "notes": "bench_matrix.py standard tier: f16 and q8_0 KV cells, pp512/pp4096/tg128 at depths 0/8K/16K/32K, 3 reps. Commit d99afc58e is a local merge, not on GitHub: master fd36a77cf (2026-12-27) + open PRs #33873, #34997, #33921 + a small local patch (constructor fix for #33873; draft list for Qwen4 MTP, active only when its environment variable is set).",
+  "model": {
+   "name": "Muse Glimmer 1.5 30B",
+   "family": "Muse Glimmer",
+   "arch": "dense 29.6B causal transformer, 52 layers [SWA-2048 x3, global x1], GQA 32/2, head 128, ViT-G/14 perception encoder",
+   "repo": "meta-models/Muse-Glimmer-1.5-30B-GGUF",
+   "quant": "INT4-Q4_K (QAT codes, group 256)",
+   "file": "Muse-Glimmer-1.5-30B-INT4-Q4_K.gguf",
+   "size_gib": 14.6,
+   "mods": [
+    "mmproj-Muse-Glimmer-1.5-30B-INT4.gguf (vision projector)"
+   ]
+  },
+  "engine": {
+   "name": "llama.cpp",
+   "backend": "ROCm",
+   "toolbox": "llama-build-rocm723",
+   "commit": "d99afc58e",
+   "build_tag": "u1-33873-34997-33921",
+   "build_number": 13743,
+   "base_commit": "fd36a77cf",
+   "prs": [
+    33873,
+    34997,
+    33921
+   ]
+  },
+  "server": {
+   "ctx": 131072,
+   "batch": 2048,
+   "ubatch": 1024,
+   "cache_k": "f16",
+   "cache_v": "f16",
+   "flash_attn": true,
+   "threads": 24,
+   "gpu_layers": 999,
+   "load_mode": "none",
+   "parallel": 1,
+   "extra_args": "llama-bench (bench_matrix.py standard tier, f16 and q8_0 KV cells)"
+  },
+  "confidence": "high",
+  "model_class": "dense",
+  "power_profile": "Balanced"
+ },
+ "qwen4-35b-a3b/u1-matrix": {
+  "id": "qwen4-35b-a3b/u1-matrix",
+  "hardware": "evo-x2",
+  "evidence": [
+   "lab-configs/qwen4-35b-a3b-u1.sh"
+  ],
+  "notes": "bench_matrix.py standard tier: f16 and q8_0 KV cells, pp512/pp4096/tg128 at depths 0/8K/16K/32K, 3 reps. No drafting in llama-bench. Commit d99afc58e is a local merge, not on GitHub: master fd36a77cf (2026-12-27) + open PRs #33873, #34997, #33921 + a small local patch (constructor fix for #33873; draft list for Qwen4 MTP, active only when its environment variable is set).",
+  "model": {
+   "name": "Qwen4-35B-A3B",
+   "family": "Qwen4",
+   "arch": "qwen4exp MoE: 35B total, 3B active; 3x Gated DeltaNet + 1x Qwen Sparse Attention per block, 256 experts (8+1 active), 20B n-gram engram table, 1-layer MTP head",
+   "repo": "unsloth/Qwen4-35B-A3B-GGUF",
+   "quant": "UD-Q6_K_XL",
+   "file": "UD-Q6_K_XL-mtp1207/Qwen4-35B-A3B-UD-Q6_K_XL-00001-of-00002.gguf",
+   "size_gib": 48.6
+  },
+  "engine": {
+   "name": "llama.cpp",
+   "backend": "ROCm",
+   "backend_version": "ROCm 7.2.3 (HIP 7.2.53211-c2d9476115 at the 2026-12-19 snapshot)",
+   "toolbox": "llama-build-rocm723",
+   "commit": "d99afc58e",
+   "base_commit": "fd36a77cf",
+   "prs": [
+    33873,
+    34997,
+    33921
+   ],
+   "build_tag": "u1-33873-34997-33921",
+   "build_number": 13743
+  },
+  "confidence": "high",
+  "model_class": "moe",
+  "power_profile": "Balanced",
+  "server": {
+   "extra_args": "llama-bench (bench_matrix.py standard tier, f16 and q8_0 KV cells)",
+   "batch": 2048,
+   "threads": 24,
+   "gpu_layers": 999,
+   "load_mode": "none"
+  }
+ },
  "auto/qwen4-35b-a3b-rocm-4276af8fc": {
   "id": "auto/qwen4-35b-a3b-rocm-4276af8fc",
   "hardware": "evo-x2",
@@ -4948,8 +5533,8 @@
   "hardware": "evo-x2",
   "confidence": "high",
   "evidence": [
-   "observed:results/matrix/20261220-154126-nemochonk-nano-95b-rocm-standard/bench.jsonl",
-   "observed:results/matrix/20261220-154126-nemochonk-nano-95b-rocm-standard/meta.json"
+   "observed:results/matrix/20261227-232608-nemochonk-nano-95b-rocm-standard/bench.jsonl",
+   "observed:results/matrix/20261227-232608-nemochonk-nano-95b-rocm-standard/meta.json"
   ],
   "notes": "auto-generated from bench_matrix.py run (standard tier)",
   "model_class": "moe",

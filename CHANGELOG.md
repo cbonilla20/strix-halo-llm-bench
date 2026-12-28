@@ -6,6 +6,10 @@ uses [Semantic Versioning](https://semver.org/) as defined in [Versioning](#vers
 
 ## [Unreleased]
 
+
+### Added
+- Lab data 2026-12-28: 41 runs added: Muse Glimmer 1.5 30B (depth 4, llama-bench 1, quality 1, speed 4), NemoChonk-Nano-95B-A7B-Preview (depth 2, llama-bench 2, quality 1, speed 2), Qwen4-35B-A3B (depth 4, draft-ab 5, llama-bench 1, quality 10, speed 4).
+
 ## [0.2.0] - 2026-12-22
 
 ### Added
