@@ -1,0 +1,9 @@
+machine = "GMKtec EVO-X2"
+apu = "AMD Ryzen AI MAX+ PRO 395"
+ram_gb = 128
+bios_uma = "64 GiB"
+os = "Windows 11"
+kernel = "Windows NT build 26300"
+backend = "vulkan"
+backend_version = "AMD Radeon 8060S driver 32.0.31007.1017"
+power_profile = "Balanced"
