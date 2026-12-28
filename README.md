@@ -33,6 +33,10 @@ The goal is to go beyond cold `tok/s` numbers and measure what matters for daily
   correct answer (1,388).
 - **The llama.cpp build matters more than the backend.** On the same build, ROCm beats Vulkan by about 20%
   through the server (24.7 vs. 20.9 on Inkling 2 Mini, master). A newer ROCm build adds about 40% on top (35.2).
+- **Update 2026-12-28: a newer llama.cpp helps most with long prompts.** With master from 2026-12-27 plus three open PRs,
+  prompt processing at 32K depth (`pp4096`, f16 KV) goes from 643 to 915 tokens/s on Qwen4-35B-A3B (+42%) and from 398 to
+  482 on NemoChonk-Nano-95B (+21%), against builds one to two weeks older. Decode at that depth gains 13% and 4%.
+  Muse Glimmer 1.5 30B changes by less than 2%.
 
 ---
 
@@ -82,6 +86,9 @@ so cells in one row can come from different setups (build, flags). Every run, se
   faster than `tg128` because several tokens are accepted per step. Method, draft length and acceptance rate are in the
   [speculative decoding chart](#speculative-decoding). It can come from a different build than **Server decode**.
 - **Decode @ ~32K**: server decode with a ~32K-token prompt; † marks runs with speculative decoding.
+- **Qwen4-35B-A3B's 79.6 and 73.9 use a local patch that is not in llama.cpp**: its MTP head drafts from a fixed list of
+  32,768 tokens instead of all 248,320, and the full model still checks every token. In a controlled test the patch alone
+  gave +12%. Before it, on an older build, these two cells read 63.7 and 46.5. Its bar in the speculative decoding chart uses the patch too.
 - **Quality v2**: items passed out of 56 with a 32K-token limit per item; **v1**: the same items with 3–6K-token limits,
   where most misses were cut-off answers. See [the quality suite](#the-quality-suite). **PPL** (perplexity) is only comparable within the same model and window.
 - Rows with the most measurements come first; each cell is the most recent `ok` run of its kind.
