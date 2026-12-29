@@ -19,5 +19,8 @@ If you find private data in the repository (a home path, IP address, email or to
 - **CI on pull requests** runs on the `pull_request` event with a read-only token and no secrets, so
   a pull request that changes the scripts cannot write to the repository. Actions are pinned to
   commit SHAs.
+- **Charts after a merge.** `update-charts.yml` runs only on `main`. The job that runs `plot.py` is read-only; a
+  separate job with write access runs no repository code, copies only `README.md` and `plots/*.svg`, and opens a
+  pull request for the maintainer to merge.
 - **Leak checks.** `import_ailab.py` refuses an import that contains home paths, IP addresses,
   emails or tokens, and `check_submission.py` applies the same patterns to community submissions.

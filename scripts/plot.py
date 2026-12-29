@@ -29,10 +29,15 @@ import matplotlib
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
+from matplotlib import font_manager  # noqa: E402
 from matplotlib.patches import Patch  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA, PLOTS, README, COMMUNITY = ROOT / "data", ROOT / "plots", ROOT / "README.md", ROOT / "community"
+
+# Fonts come from the repo and package versions from plot.py.lock, so charts match on every machine and in CI.
+for _font in sorted((ROOT / "assets" / "fonts").glob("*.ttf")):
+    font_manager.fontManager.addfont(_font)
 
 W = 8.6  # inches; at 72 pt/in this is ~826 px, the width of a GitHub README column, so nothing is scaled down
 
@@ -55,7 +60,7 @@ def apply_theme(name: str) -> None:
     t = THEMES[name]
     INK, MUTED, SUFFIX, SERIES = t["ink"], t["muted"], t["suffix"], t["series"]
     plt.rcParams.update({
-        "font.family": ["Inter", "Helvetica Neue", "Arial", "DejaVu Sans"], "font.size": 11,
+        "font.family": ["Inter", "DejaVu Sans"], "font.size": 11,
         "axes.titlesize": 12, "axes.titleweight": "bold", "axes.labelsize": 11,
         "xtick.labelsize": 10, "ytick.labelsize": 10, "legend.fontsize": 9.5,
         "axes.edgecolor": MUTED, "axes.labelcolor": INK, "text.color": INK, "axes.titlecolor": INK,
@@ -328,10 +333,10 @@ def quality_budget(runs, setups):
     a1.text(4.25, 0.03, "v1 limits", transform=a1.get_xaxis_transform(), ha="center", fontsize=8.5, color=MUTED)
     a1.set_xscale("log", base=2)
     a1.set_xticks([2, 4, 8, 16, 32], ["2K", "4K", "8K", "16K", "32K"])
-    a1.set(xlabel="output budget per item (tokens, thinking included)", ylabel=f"items passed (of {n:g})")
+    a1.set(xlabel="tokens per item, thinking included", ylabel=f"items passed (of {n:g})")
     a2.set_xscale("log")
     a2.set_xticks([0.5, 1, 2, 5, 10, 20, 40], ["0.5", "1", "2", "5", "10", "20", "40"])
-    a2.set(xlabel="time budget per item (minutes, this machine)")
+    a2.set(xlabel="minutes per item, this machine")
     a1.set_ylim(min(30, a1.get_ylim()[0]), n + 1)
     fig.legend(loc="upper center", bbox_to_anchor=(0.5, 1.1), ncol=4, handlelength=1.6, columnspacing=1.2)
     return save(fig, "quality-vs-budget")
