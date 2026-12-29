@@ -31,6 +31,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 from matplotlib import font_manager  # noqa: E402
 from matplotlib.patches import Patch  # noqa: E402
+from matplotlib.ticker import MultipleLocator  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA, PLOTS, README, COMMUNITY = ROOT / "data", ROOT / "plots", ROOT / "README.md", ROOT / "community"
@@ -435,8 +436,43 @@ def model_label(row) -> str:
     return re.sub(r"(-\d{5}-of-\d{5})?\.gguf$", "", row["model_filename"], flags=re.IGNORECASE) or row["model_type"]
 
 
+# llama-bench fields that hold a measurement; every other field is a setting
+MEASURED = {"n_prompt", "n_gen", "n_depth", "test_time", "avg_ns", "stddev_ns", "avg_ts", "stddev_ts", "samples_ns", "samples_ts"}
+
+
+def merge_community(subs) -> list[dict]:
+    """Join submissions that only add depths: same user, machine and llama-bench settings. If a point was measured
+    twice, the latest date wins. "variant" names the settings that differ from the same user's main run of that model."""
+    groups = {}
+    for s in sorted(subs, key=lambda s: (s["date"], s["path"])):
+        settings = {k: v for k, v in s["row"].items() if k not in MEASURED}
+        g = groups.setdefault(json.dumps([s["user"], s["system"], settings], sort_keys=True),
+                              {**s, "settings": settings, "cells": {}, "paths": [], "variant": ""})
+        g["cells"].update(s["cells"])
+        g["paths"].append(s["path"])
+        g["date"] = s["date"]
+    by_model = defaultdict(list)
+    for g in groups.values():
+        by_model[(g["user"], model_label(g["row"]))].append(g)
+    for same in by_model.values():
+        main = max(same, key=lambda g: len(g["cells"]))
+        a = {**main["system"], **main["settings"]}
+        for g in same:
+            b = {**g["system"], **g["settings"]}
+            diff = [f"{k}={b.get(k, 'unset')}" for k in sorted(a.keys() | b.keys()) if a.get(k) != b.get(k)]
+            # any field can end up here, so keep only characters that are plain text in Markdown
+            g["variant"] = re.sub(r"[^\w .,=+-]", "", ", ".join(diff))[:80]
+    return sorted(groups.values(), key=lambda g: (model_label(g["row"]).lower(), g["user"], g["variant"], g["date"]))
+
+
+def community_label(g) -> str:
+    return model_label(g["row"]) + (f" ({g['variant']})" if g["variant"] else "")
+
+
 def community_chart(subs) -> str | None:
-    pts = [s for s in subs if sum(t == "tg128" for t, _ in s["cells"]) >= 2]
+    # a single depth is only worth a point next to the main run it varies from
+    n = lambda s: sum(t == "tg128" for t, _ in s["cells"])
+    pts = [s for s in subs if n(s) >= 2 or (n(s) and s["variant"])]
     if not pts:
         return None
     fig, ax = plt.subplots(figsize=(W, 3.8))
@@ -446,9 +482,11 @@ def community_chart(subs) -> str | None:
         sy = s["system"]
         ax.plot([x / 1024 for x in xs], [s["cells"][("tg128", x)] for x in xs], marker="o",
                 ls="--" if sy["backend"] == "vulkan" else "-",
-                label=f"{s['user']} · {model_label(s['row'])} · {sy['backend']} · {sy['ram_gb']} GB")
+                label=f"{s['user']} · {community_label(s)} · {sy['backend']} · {sy['ram_gb']} GB")
     top = max(v for s in pts for (t, _), v in s["cells"].items() if t == "tg128")
     ax.set(xlabel="context depth (K tokens)", ylabel="tg128 (tok/s)", ylim=(0, top * 1.08))  # room for the top marker
+    deepest = max(d for s in pts for t, d in s["cells"] if t == "tg128") / 1024
+    ax.xaxis.set_major_locator(MultipleLocator(32 if deepest > 64 else 8))
     legend_right(ax, fontsize=8.5)
     return save(fig, "community")
 
@@ -458,14 +496,17 @@ def community_section(subs, chart: str | None) -> str:
         return ("*No community submissions yet. Have a Strix Halo? "
                 "See [`CONTRIBUTING.md`](CONTRIBUTING.md) and be the first.*")
     lines = ([picture(chart, "Community decode speed vs. context depth"), ""] if chart else []) + [
-        "| Contributor | Machine | RAM | Backend | Model | KV | `pp512` | `tg128` | `tg128` @ 16K | `tg128` @ 32K | Date |",
-        "| :--- | :--- | ---: | :--- | :--- | :--- | ---: | ---: | ---: | ---: | :--- |"]
-    for s in sorted(subs, key=lambda s: (model_label(s["row"]).lower(), s["user"], s["date"])):
+        "| Contributor | Machine | RAM | Backend | Model | KV | `pp512` | `tg128` | `tg128` @ 16K | `tg128` @ 32K | "
+        "`tg128` @ 64K | `tg128` @ 128K | Date |",
+        "| :--- | :--- | ---: | :--- | :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: | :--- |"]
+    for s in subs:
         sy, r, c = s["system"], s["row"], s["cells"]
         v = lambda k: f"{c[k]:,.1f}" if k in c else "—"
-        lines.append(f"| [{s['user']}]({s['path']}) | {sy['machine']} | {sy['ram_gb']} GB | "
-                     f"{sy['backend']} ({sy['backend_version']}) | {model_label(r)} | {r.get('type_k', '')} | "
-                     f"{v(('pp512', 0))} | {v(('tg128', 0))} | {v(('tg128', 16384))} | {v(('tg128', 32768))} | {s['date']} |")
+        more = "".join(f" [[{i}]]({p})" for i, p in enumerate(s["paths"][1:], 2))
+        lines.append(f"| [{s['user']}]({s['paths'][0]}){more} | {sy['machine']} | {sy['ram_gb']} GB | "
+                     f"{sy['backend']} ({sy['backend_version']}) | {community_label(s)} | {r.get('type_k', '')} | "
+                     f"{v(('pp512', 0))} | {v(('tg128', 0))} | {v(('tg128', 16384))} | {v(('tg128', 32768))} | "
+                     f"{v(('tg128', 65536))} | {v(('tg128', 131072))} | {s['date']} |")
     return "\n".join(lines)
 
 
@@ -556,7 +597,8 @@ def write_section(text: str, name: str, body: str) -> str:
 
 def main() -> None:
     runs, setups = load()
-    subs = load_community()
+    loaded = load_community()
+    subs = merge_community(loaded)
     for old in PLOTS.glob("*.svg"):
         old.unlink()  # charts that no longer have data disappear
     made, chart = [], None
@@ -568,7 +610,7 @@ def main() -> None:
     text = write_section(text, "CHARTS", charts_section(made))
     README.write_text(write_section(text, "COMMUNITY", community_section(subs, chart)))
     print(f"wrote {len(made) + bool(chart)} charts x {len(THEMES)} themes, README overview, charts and community "
-          f"({len(subs)} submissions)")
+          f"({len(loaded)} submissions, {len(subs)} rows)")
 
 
 if __name__ == "__main__":

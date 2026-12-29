@@ -159,6 +159,8 @@ The same model across llama.cpp builds and PR branches on ROCm, in the order the
 
 Results from other Strix Halo machines, any memory size and any brand, submitted through [`community/`](community/).
 They come from different machines and setups, so they are kept apart from the lab data above.
+Runs with the same machine and settings share a row; `[2]`, `[3]` link to the extra submissions. A setting in brackets after
+the model is what differs from that contributor's main run.
 
 <!-- COMMUNITY:START -->
 <picture>
@@ -166,14 +168,11 @@ They come from different machines and setups, so they are kept apart from the la
   <img alt="Community decode speed vs. context depth" src="plots/community.svg">
 </picture>
 
-| Contributor | Machine | RAM | Backend | Model | KV | `pp512` | `tg128` | `tg128` @ 16K | `tg128` @ 32K | Date |
-| :--- | :--- | ---: | :--- | :--- | :--- | ---: | ---: | ---: | ---: | :--- |
-| [grumpygeoffrey](community/grumpygeoffrey/2026-12-28_evo-x2-abliterated-vulkan) | GMKtec EVO-X2 | 128 GB | vulkan (AMD Radeon 8060S driver 32.0.31007.1017) | Qwen4-35B-A3B-Abliterated-UD-Q4_K_XL | q8_0 | 1,313.4 | 50.3 | 46.4 | 46.5 | 2026-12-28 |
-| [grumpygeoffrey](community/grumpygeoffrey/2026-12-28_evo-x2-abliterated-vulkan-128k) | GMKtec EVO-X2 | 128 GB | vulkan (AMD Radeon 8060S driver 32.0.31007.1017) | Qwen4-35B-A3B-Abliterated-UD-Q4_K_XL | q8_0 | — | — | — | — | 2026-12-28 |
-| [grumpygeoffrey](community/grumpygeoffrey/2026-12-28_evo-x2-abliterated-vulkan-64k) | GMKtec EVO-X2 | 128 GB | vulkan (AMD Radeon 8060S driver 32.0.31007.1017) | Qwen4-35B-A3B-Abliterated-UD-Q4_K_XL | q8_0 | — | — | — | — | 2026-12-28 |
-| [grumpygeoffrey](community/grumpygeoffrey/2026-12-28_evo-x2-iq3-vulkan) | GMKtec EVO-X2 | 128 GB | vulkan (AMD Radeon 8060S driver 32.0.31007.1017) | Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS | q8_0 | 1,213.0 | 56.2 | 51.6 | 50.8 | 2026-12-28 |
-| [grumpygeoffrey](community/grumpygeoffrey/2026-12-28_evo-x2-iq3-vulkan-128k-lazy) | GMKtec EVO-X2 | 128 GB | vulkan (AMD Radeon 8060S driver 32.0.31007.1017) | Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS | q8_0 | — | — | — | — | 2026-12-28 |
-| [grumpygeoffrey](community/grumpygeoffrey/2026-12-28_evo-x2-iq3-vulkan-64k) | GMKtec EVO-X2 | 128 GB | vulkan (AMD Radeon 8060S driver 32.0.31007.1017) | Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS | q8_0 | — | — | — | — | 2026-12-28 |
+| Contributor | Machine | RAM | Backend | Model | KV | `pp512` | `tg128` | `tg128` @ 16K | `tg128` @ 32K | `tg128` @ 64K | `tg128` @ 128K | Date |
+| :--- | :--- | ---: | :--- | :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: | :--- |
+| [grumpygeoffrey](community/grumpygeoffrey/2026-12-28_evo-x2-abliterated-vulkan) [[2]](community/grumpygeoffrey/2026-12-28_evo-x2-abliterated-vulkan-128k) [[3]](community/grumpygeoffrey/2026-12-28_evo-x2-abliterated-vulkan-64k) | GMKtec EVO-X2 | 128 GB | vulkan (AMD Radeon 8060S driver 32.0.31007.1017) | Qwen4-35B-A3B-Abliterated-UD-Q4_K_XL | q8_0 | 1,313.4 | 50.3 | 46.4 | 46.5 | 45.0 | 41.7 | 2026-12-28 |
+| [grumpygeoffrey](community/grumpygeoffrey/2026-12-28_evo-x2-iq3-vulkan) [[2]](community/grumpygeoffrey/2026-12-28_evo-x2-iq3-vulkan-64k) | GMKtec EVO-X2 | 128 GB | vulkan (AMD Radeon 8060S driver 32.0.31007.1017) | Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS | q8_0 | 1,213.0 | 56.2 | 51.6 | 50.8 | 49.9 | — | 2026-12-28 |
+| [grumpygeoffrey](community/grumpygeoffrey/2026-12-28_evo-x2-iq3-vulkan-128k-lazy) | GMKtec EVO-X2 | 128 GB | vulkan (AMD Radeon 8060S driver 32.0.31007.1017) | Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS (lazy_mode=on) | q8_0 | — | — | — | — | — | 45.5 | 2026-12-28 |
 <!-- COMMUNITY:END -->
 
 ---
