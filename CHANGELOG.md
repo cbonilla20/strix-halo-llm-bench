@@ -14,6 +14,8 @@ uses [Semantic Versioning](https://semver.org/) as defined in [Versioning](#vers
   redrawn charts and README.
 
 ### Changed
+- Community table and chart: 64K and 128K columns; submissions with the same machine and settings share one row and line,
+  and runs with a different setting are labelled with it.
 - Charts use the Inter font from `assets/fonts/` and locked package versions (`scripts/plot.py.lock`), so they come out
   the same on every machine.
 - Community table and chart: models are labelled by file name instead of llama-bench's `model_type`, which doesn't tell

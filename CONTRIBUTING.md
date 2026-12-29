@@ -65,6 +65,9 @@ usually contains your home directory (Linux, macOS and Windows paths). The check
 addresses, emails and tokens, and keeps the values shown in the README to plain text: no HTML, Markdown or URLs.
 Check the files yourself before pushing anyway. The README shows the file name as the model, so keep it descriptive.
 
+To add depths later (64K is `-d 65536`, 128K is `-d 131072`), submit a new folder. If the machine and settings are the same,
+it joins your existing row in the README.
+
 ### 4. Open a pull request
 
 The same check runs in CI, with a preview of the README table and charts. You don't need to redraw them:
