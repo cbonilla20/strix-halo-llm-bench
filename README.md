@@ -169,7 +169,11 @@ They come from different machines and setups, so they are kept apart from the la
 | Contributor | Machine | RAM | Backend | Model | KV | `pp512` | `tg128` | `tg128` @ 16K | `tg128` @ 32K | Date |
 | :--- | :--- | ---: | :--- | :--- | :--- | ---: | ---: | ---: | ---: | :--- |
 | [grumpygeoffrey](community/grumpygeoffrey/2026-12-28_evo-x2-abliterated-vulkan) | GMKtec EVO-X2 | 128 GB | vulkan (AMD Radeon 8060S driver 32.0.31007.1017) | Qwen4-35B-A3B-Abliterated-UD-Q4_K_XL | q8_0 | 1,313.4 | 50.3 | 46.4 | 46.5 | 2026-12-28 |
+| [grumpygeoffrey](community/grumpygeoffrey/2026-12-28_evo-x2-abliterated-vulkan-128k) | GMKtec EVO-X2 | 128 GB | vulkan (AMD Radeon 8060S driver 32.0.31007.1017) | Qwen4-35B-A3B-Abliterated-UD-Q4_K_XL | q8_0 | — | — | — | — | 2026-12-28 |
+| [grumpygeoffrey](community/grumpygeoffrey/2026-12-28_evo-x2-abliterated-vulkan-64k) | GMKtec EVO-X2 | 128 GB | vulkan (AMD Radeon 8060S driver 32.0.31007.1017) | Qwen4-35B-A3B-Abliterated-UD-Q4_K_XL | q8_0 | — | — | — | — | 2026-12-28 |
 | [grumpygeoffrey](community/grumpygeoffrey/2026-12-28_evo-x2-iq3-vulkan) | GMKtec EVO-X2 | 128 GB | vulkan (AMD Radeon 8060S driver 32.0.31007.1017) | Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS | q8_0 | 1,213.0 | 56.2 | 51.6 | 50.8 | 2026-12-28 |
+| [grumpygeoffrey](community/grumpygeoffrey/2026-12-28_evo-x2-iq3-vulkan-128k-lazy) | GMKtec EVO-X2 | 128 GB | vulkan (AMD Radeon 8060S driver 32.0.31007.1017) | Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS | q8_0 | — | — | — | — | 2026-12-28 |
+| [grumpygeoffrey](community/grumpygeoffrey/2026-12-28_evo-x2-iq3-vulkan-64k) | GMKtec EVO-X2 | 128 GB | vulkan (AMD Radeon 8060S driver 32.0.31007.1017) | Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS | q8_0 | — | — | — | — | 2026-12-28 |
 <!-- COMMUNITY:END -->
 
 ---
@@ -222,7 +226,7 @@ m[(m.status == "ok") & (m.metric == "decode_tps") & (m.test == "tg128")].pivot_t
 ```
 
 To redraw the charts and tables above after changing the data or [`scripts/plot.py`](scripts/plot.py),
-run `uv run scripts/plot.py` (matplotlib is declared inside the script). The data itself comes from the
+run `uv run scripts/plot.py` (package versions are locked in `scripts/plot.py.lock`). The data itself comes from the
 maintainer's lab pipeline described under [Methodology](#methodology); hands-on impressions that numbers
 don't capture live in [`notes/real-world-usage.md`](notes/real-world-usage.md).
 
@@ -259,6 +263,7 @@ go to private reporting ([`SECURITY.md`](SECURITY.md)).
 This repository uses a dual license:
 
 - **Code & scripts** (`scripts/`): licensed under the [MIT License](LICENSE).
+- **Inter font** (`assets/fonts/`): licensed under the [SIL Open Font License 1.1](assets/fonts/LICENSE.txt).
 - **Benchmark data, results, and documentation** (`data/`, `community/`, `plots/`, `hardware/`, `notes/`, `README.md`): licensed under [Creative Commons Attribution 4.0 International (CC BY 4.0)](LICENSE-DATA.md).
 
 You are free to share, graph, and reference these benchmarks in articles, videos, or comparisons. Just include a link back to this repository.

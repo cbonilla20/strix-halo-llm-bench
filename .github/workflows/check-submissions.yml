@@ -1,11 +1,13 @@
 # Checks community benchmark submissions on each pull request that touches them, and on main.
 # Actions are pinned to full commit SHAs (a tag can be moved, a SHA cannot); the version is in the
 # comment, and Dependabot (.github/dependabot.yml) proposes updates.
+# On pull requests it also redraws the charts and README as a preview (job summary and "charts-preview"
+# artifact). Nothing is written back: update-charts.yml does that after the merge.
 name: Check community submissions
 
 on:
   pull_request:
-    paths: ["community/**", "scripts/check_submission.py", "scripts/import_ailab.py", ".github/workflows/check-submissions.yml"]
+    paths: ["community/**", "scripts/check_submission.py", "scripts/import_ailab.py", "scripts/plot.py", "scripts/plot.py.lock", "assets/fonts/**", ".github/workflows/check-submissions.yml"]
   push:
     branches: [main]
     paths: ["community/**"]
@@ -34,3 +36,29 @@ jobs:
         with:
           python-version: "3.12"
       - run: python3 scripts/check_submission.py
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951  # v10.4.2
+        if: github.event_name == 'pull_request'
+        with:
+          version: "0.11.17"
+          enable-cache: false
+      - name: Draw a preview of the charts and README
+        if: github.event_name == 'pull_request'
+        run: |
+          uv run --locked --script scripts/plot.py
+          {
+            echo "## Community table after this pull request"
+            sed -n '/<!-- COMMUNITY:START -->/,/<!-- COMMUNITY:END -->/p' README.md | grep '^|' || true
+            echo
+            echo "Charts: download the **charts-preview** artifact below. Files that differ from this branch:"
+            echo '```'
+            git status --short README.md plots
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
+        if: github.event_name == 'pull_request'
+        with:
+          name: charts-preview
+          path: |
+            README.md
+            plots/
+          retention-days: 14

@@ -1,0 +1,99 @@
+# After community data lands on main, redraws the charts and README and opens a pull request with them.
+# Two jobs on purpose: `render` runs plot.py and its packages with a read-only token; `propose` can write,
+# but runs no repository code and only copies README.md and plots/*.svg from the first job.
+# Needs Settings > Actions > General > "Allow GitHub Actions to create and approve pull requests".
+name: Update community charts
+
+on:
+  push:
+    branches: [main]
+    paths: ["community/**"]
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: update-charts
+  cancel-in-progress: true
+
+jobs:
+  render:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    outputs:
+      base: ${{ steps.draw.outputs.base }}
+      changed: ${{ steps.draw.outputs.changed }}
+    steps:
+      # Plain git instead of actions/checkout: this is a SHA-256 repository (see check-submissions.yml).
+      - name: Checkout main
+        run: git clone --depth 1 --branch main "https://github.com/${{ github.repository }}.git" .
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
+        with:
+          python-version: "3.12"
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951  # v10.4.2
+        with:
+          version: "0.11.17"
+          enable-cache: false
+      - run: python3 scripts/check_submission.py
+      - name: Redraw
+        id: draw
+        run: |
+          uv run --locked --script scripts/plot.py
+          git status --short README.md plots
+          echo "base=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+          if [ -n "$(git status --porcelain README.md plots)" ]; then
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
+        if: steps.draw.outputs.changed == 'true'
+        with:
+          name: charts
+          path: |
+            README.md
+            plots/
+          if-no-files-found: error
+          retention-days: 7
+
+  propose:
+    needs: render
+    if: needs.render.outputs.changed == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+      pull-requests: write
+    env:
+      BASE: ${{ needs.render.outputs.base }}
+      BRANCH: automated/community-charts
+      GH_REPO: ${{ github.repository }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333  # v8.0.2
+        with:
+          name: charts
+          path: charts
+      - name: Commit the charts to a branch
+        run: |
+          git clone --no-checkout --filter=blob:none "https://github.com/$GH_REPO.git" repo
+          cd repo
+          git checkout -B "$BRANCH" "$BASE"
+          rm -f plots/*.svg
+          cp ../charts/README.md README.md
+          cp ../charts/plots/*.svg plots/
+          git add README.md plots
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update community charts and README"
+          gh auth setup-git
+          git push --force origin "$BRANCH"
+      - name: Open the pull request
+        run: |
+          if [ -n "$(gh pr list --head "$BRANCH" --base main --state open --json number --jq '.[].number')" ]; then
+            echo "The open pull request now has the new charts."
+            exit 0
+          fi
+          gh pr create --base main --head "$BRANCH" --title "Update community charts" \
+            --body "Redraws \`plots/\` and the generated README sections from the data on \`main\` ($BASE). Opened by the \`Update community charts\` workflow."

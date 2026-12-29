@@ -67,7 +67,8 @@ Check the files yourself before pushing anyway. The README shows the file name a
 
 ### 4. Open a pull request
 
-The same check runs in CI. Failed runs and OOMs are welcome too: put what happened in `notes.md`.
+The same check runs in CI, with a preview of the README table and charts. You don't need to redraw them:
+that happens after the merge. Failed runs and OOMs are welcome too: put what happened in `notes.md`.
 
 ## For maintainers
 
@@ -83,6 +84,11 @@ uv run scripts/plot.py                        # redraw plots/ and the generated 
 `import_ailab.py` finds the export via `--source DIR`, `$AILAB_OUT`, or `../ai-lab/publish-prep/out`.
 `data/`, `plots/` and the README sections between `<!-- …:START -->` / `<!-- …:END -->` markers are
 generated: change the data or the scripts, not the output. Releases follow [`CHANGELOG.md`](CHANGELOG.md#releasing).
+
+After a merge that changes `community/`, the `Update community charts` workflow redraws `plots/` and the README
+and opens a pull request (branch `automated/community-charts`). Merge it; nothing to run locally. It needs
+**Settings → Actions → General → Allow GitHub Actions to create and approve pull requests**. After changing the
+dependencies in `plot.py`, run `uv lock --script scripts/plot.py`.
 
 ## License
 

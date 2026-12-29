@@ -1,5 +1,6 @@
 # Assets
 
+- `fonts/`: Inter 4.1 (Regular, Bold), used by `scripts/plot.py`. SIL Open Font License 1.1, see `fonts/LICENSE.txt`.
 - `social-preview.png`: the repository's social preview (1280×640), uploaded in **Settings → General → Social preview**.
   Its source is `social-preview.html`; the numbers come from the README overview table, so update them by hand
   when it changes, then render it with Chrome:
